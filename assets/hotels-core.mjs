@@ -88,8 +88,13 @@ export function recommendHotels(data, answers) {
   const country = { rome: 'italy', barcelona: 'spain', paris: 'france' };
   const supportedAmenities = new Set(['ROM00800', 'BCN00281']);
   return Object.entries(country).map(([city, countryId]) => {
+    const level = dimension => {
+      const value = answers.levels?.[countryId]?.[dimension];
+      return Number.isInteger(value) && value >= 1 && value <= 5 ? value : 3;
+    };
+    const focusClean = priorities.has('clean') || level('clean') >= 4;
     const hotels = data.hotels.filter(hotel => hotel.city === city
-      && (!priorities.has('clean') || hotel.guestReview.cleanliness >= 8));
+      && (!focusClean || hotel.guestReview.cleanliness >= 8));
     const options = data.plans.filter(plan => plan.price != null && hotels.some(hotel => hotel.id === plan.hotel)
       && (!answers.avoidFixed || plan.cancellable !== false));
     const minimum = Math.min(...options.map(plan => plan.price));
@@ -97,7 +102,14 @@ export function recommendHotels(data, answers) {
       const hotel = hotels.find(candidate => candidate.id === plan.hotel);
       const mood = answers[countryId];
       const cleanliness = hotel.guestReview.cleanliness;
-      let score = cleanliness * (priorities.has('clean') ? 10 : 5);
+      let score = cleanliness * (focusClean ? 10 : 5);
+      score += (cleanliness - 8) * 2 * (level('clean') - 3);
+      score += (level('price') - 3) * 12 * minimum / plan.price;
+      if (supportedAmenities.has(hotel.id)) score += (level('amenities') - 3) * 4;
+      const convenient = ['ROM00800', 'ROM00067', 'BCN00281', 'PAR00267', 'PAR00120'].includes(hotel.id);
+      const quiet = ['ROM00070', 'BCN00281', 'PAR00267'].includes(hotel.id);
+      if (convenient) score += (level('arrival') - 3) * 3;
+      if (quiet) score += (level('quiet') - 3) * 5;
       if (hotel.guestReview.firstChoice) score += 3;
       if (answers.budget === 'save') score += 35 * minimum / plan.price;
       else if (answers.budget === 'balance') score += 12 * minimum / plan.price;
@@ -105,8 +117,8 @@ export function recommendHotels(data, answers) {
       if (priorities.has('breakfast')) score += plan.breakfast === true ? 14 : plan.breakfast === false ? -5 : 0;
       if (priorities.has('twin')) score += plan.twinConfirmed === true ? 18 : plan.bed?.includes('ツイン') ? 9 : -9;
       if ((priorities.has('arrival') || mood === 'arrival') && hotel.access) score += 3;
-      if ((priorities.has('arrival') || mood === 'arrival') && ['ROM00800', 'ROM00067', 'BCN00281', 'PAR00267', 'PAR00120'].includes(hotel.id)) score += 3;
-      if ((priorities.has('quiet') || mood === 'quiet') && ['ROM00070', 'BCN00281', 'PAR00267'].includes(hotel.id)) score += 7;
+      if ((priorities.has('arrival') || mood === 'arrival') && convenient) score += 3;
+      if ((priorities.has('quiet') || mood === 'quiet') && quiet) score += 7;
       if (mood === 'stay' && ['ROM00070', 'BCN00154', 'BCN00251', 'BCN00191', 'PAR00267'].includes(hotel.id)) score += 9;
       return { city, hotel, plan, score };
     }).sort((a, b) => b.score - a.score || a.plan.price - b.plan.price);

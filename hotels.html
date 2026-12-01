@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-quiz">
-<script type="module" src="assets/hotels.js?v=20261201-quiz"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-quiz-levels">
+<script type="module" src="assets/hotels.js?v=20261201-quiz-levels"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -17,12 +17,15 @@
 <p class="departure">2027年1月31日出発予定</p>
 <h1>ふたりのホテル選び</h1>
 <p>ホテルを選んで比較し、各都市のプランを宿泊費に追加。</p>
-<a class="quiz-jump" href="#hotel-quiz">💌 国別のホテルタイプ診断へ ↓</a>
+<a class="quiz-jump" href="#hotel-quiz">💌 ホテルタイプ診断を始める <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="list-title">
 <h2 id="list-title">🏨 都市別のホテル</h2>
 <p class="quote-note"><strong>表示料金は提供見積もり</strong> · ふたり分・1室。現在の販売価格や空室はHISで確認できます。</p>
+<div class="city-picker">
 <div id="cities" class="row cities" role="group" aria-label="都市を選択"></div>
+<a class="city-quiz-cta" id="city-quiz-cta" href="#hotel-quiz">💌 選んだ街のホテル診断 <span aria-hidden="true">→</span></a>
+</div>
 <div class="list-head">
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
 <div class="row">
@@ -67,10 +70,15 @@
 <h2 id="quiz-title">💌 ふたりのホテルタイプ診断</h2>
 <p>気になることを選ぶと、国ごとの旅のタイプと、おすすめの宿泊プランが出ます。ふたりで相談しながら選べます。</p>
 <form id="quiz-form">
+<div id="quiz-country-tabs" class="quiz-country-tabs" role="group" aria-label="診断する国"></div>
+<p class="quiz-scale-note">1 気にしない　・　3 ふつう　・　5 とても重視</p>
+<div id="quiz-country-panels"></div>
+<details class="quiz-shared">
+<summary>ふたり共通の希望も追加する</summary>
 <fieldset>
 <legend>気になること・あったら嬉しいもの</legend>
 <div class="quiz-options">
-<label><input type="checkbox" name="priority" value="clean" checked> 🧼 清潔な浴室・寝具、湿気や臭い</label>
+<label><input type="checkbox" name="priority" value="clean"> 🧼 清潔な浴室・寝具、湿気や臭い</label>
 <label><input type="checkbox" name="priority" value="arrival"> 🌙 夜の帰り道・入口までの移動</label>
 <label><input type="checkbox" name="priority" value="amenities"> 🪞 ドライヤー・ヘアケア・鏡</label>
 <label><input type="checkbox" name="priority" value="quiet"> 🤫 静かに眠れる部屋</label>
@@ -83,11 +91,10 @@
 </fieldset>
 <div class="quiz-preferences">
 <label>宿泊費の考え方<select name="budget"><option value="balance">予算と快適さのバランス</option><option value="save">費用を抑えたい</option><option value="comfort">快適さを優先したい</option></select></label>
-<label>🇮🇹 イタリアの気分<select name="italy"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
-<label>🇪🇸 スペインの気分<select name="spain"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
-<label>🇫🇷 フランスの気分<select name="france"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
 </div>
-<button type="submit" class="primary">診断結果を見る</button>
+</details>
+<div class="quiz-actions"><button type="button" id="quiz-next">次の国へ →</button><button type="submit" class="primary">ふたりに合うホテルを見る →</button></div>
+
 </form>
 <div id="quiz-results" hidden tabindex="-1"></div>
 </section>

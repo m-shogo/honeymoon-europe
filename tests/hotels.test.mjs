@@ -70,3 +70,13 @@ test('診断は都市ごとに提案し、清潔さと予約条件の希望を�
   assert.equal(recommendHotels(data, { ...answers, priorities: ['clean', 'breakfast'] })[2].plan.id, 'horset');
   assert.equal(recommendHotels(data, { ...answers, italy: 'stay' })[0].plan.id, 'metropole-his');
 });
+
+test('国別の5段階評価は同じ国のおすすめだけを変える', () => {
+  const answers = { priorities: [], budget: 'balance', levels: { italy: { clean: 4 }, spain: { clean: 4 }, france: { clean: 4 } } };
+  const ids = input => recommendHotels(data, input).map(({plan}) => plan.id);
+  assert.deepEqual(ids(answers), ['santina-base', 'moritz', 'horset']);
+  assert.deepEqual(ids({ ...answers, levels: { ...answers.levels, italy: { clean: 4, quiet: 5 } } }),
+    ['metropole-his', 'moritz', 'horset']);
+  assert.deepEqual(ids({ ...answers, levels: { ...answers.levels, spain: { clean: 4, price: 5 } } }),
+    ['santina-base', 'grupotel', 'horset']);
+});
