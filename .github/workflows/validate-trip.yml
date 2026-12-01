@@ -4,11 +4,17 @@ on:
     paths:
       - "data/**"
       - "scripts/**"
+      - "assets/hotels*"
+      - "tests/**"
+      - "hotels.html"
       - ".github/workflows/validate-trip.yml"
   pull_request:
     paths:
       - "data/**"
       - "scripts/**"
+      - "assets/hotels*"
+      - "tests/**"
+      - "hotels.html"
       - ".github/workflows/validate-trip.yml"
 jobs:
   validate:
@@ -21,3 +27,4 @@ jobs:
       - run: node scripts/validate-trip.mjs
 
       - run: node scripts/validate-duration.mjs
+      - run: node --test tests/hotels.test.mjs tests/companion.test.cjs

@@ -507,9 +507,11 @@ def hotel_chip(n, day):
     if not city:
         return f'<div class="chip"><small>🛏 宿泊</small><b>{e(day["stay"])}</b></div>'
     loc, en, lang = hotel_phrase(city)
-    return (f'<button type="button" class="chip chip--hotel" data-hotel="{city}" data-city-name="{CITY_NAMES[city]}" '
+    booked = VENICE_BOOKED if city == "venice" and ED["key"] == "0131" else {}
+    defaults = f' data-default-name="{e(booked["local"])}" data-default-addr="{e(booked["addr"])}"' if booked else ""
+    return (f'<button type="button" class="chip chip--hotel" data-hotel="{city}" data-city-name="{CITY_NAMES[city]}"{defaults} '
             f'data-phrase="{e(loc)}" data-phrase-en="{e(en)}" data-lang="{lang}"><small>🛏 {e(day["stay"])}</small>'
-            f'<b data-hotel-label>ホテルを登録する</b><em>タップで住所カード（タクシーで見せる）</em></button>')
+            f'<b data-hotel-label>{e(booked.get("local", "ホテルを登録する"))}</b><em>タップで住所カード（タクシーで見せる）</em></button>')
 
 
 HOTEL_DIALOG = """<dialog class="hdlg" id="hotel-dlg" aria-label="ホテル住所カード">
@@ -628,38 +630,27 @@ def move_panel(n):
             f'<p class="checked">{e(TRANSPORT["checked"])}時点の公式・予約サイトの掲載から。<a href="{e(m["src"])}" target="_blank" rel="noopener">出典↗</a></p>'), m["title"]
 
 
-HOTEL_CANDIDATES = json.loads((ROOT / "data/hotel-candidates.json").read_text())
+HOTELS = json.loads((ROOT / "data/hotels.json").read_text())
+VENICE_BOOKED = next(h for h in HOTELS["hotels"] if h["id"] == "VCE00570")
 
 
 def hotel_candidates_panel(n):
-    """その都市に着いた日だけ、シートのホテル候補（未決定）を並べる。"""
     city = HOTEL_CITY.get(n)
-    c = HOTEL_CANDIDATES["cities"].get(city)
+    c = HOTELS["cities"].get(city)
     if not c or HOTEL_CITY.get(n - 1) == city:
         return None
-    from urllib.parse import quote
-    cards = []
-    for h in sorted(c["hotels"], key=lambda x: x["rank"]):
-        dec = c.get("decided") == h["name"]
-        rows = [("💴", f'{h["price"]}（{c["nights"]}泊）'), ("🍳", h["meal"]), ("🛏", h["bed"]), ("🚶", h["access"]), ("⭐", "クチコミ " + h["review"])]
-        dl = "".join(f'<li><span>{a}</span>{e(b)}</li>' for a, b in rows)
-        maps = "https://www.google.com/maps/search/?api=1&query=" + quote(h["local"] + ", " + h["addr"])
-        cards.append(
-            f'<article class="hc{" hc--on" if dec else ""}" data-hc="{e(h["local"])}">'
-            f'<div class="hc__top"><span class="hc__rank">{h["rank"]}<small>位</small></span>'
-            f'<div><h4>{e(h["name"])}</h4><p class="hc__local">{e(h["local"])}</p></div><span class="hc__score">{e(h["score"])}</span></div>'
-            f'<ul class="hc__facts">{dl}</ul>'
-            f'<p class="hc__pc"><b>◎</b>{e(h["pros"])}</p><p class="hc__pc hc__pc--c"><b>△</b>{e(h["cons"])}</p>'
-            f'<p class="hc__addr">📍 {e(h["addr"])}</p>'
-            f'<div class="btns"><a class="btn" href="{e(h["url"])}" target="_blank" rel="noopener">HISで見る ↗</a>'
-            f'<a class="btn" href="{e(maps)}" target="_blank" rel="noopener">📍 地図</a>'
-            f'<button type="button" class="btn main" data-hotel-pick="{city}" data-name="{e(h["local"])}" data-addr="{e(h["addr"])}">🏨 ここに決めた</button></div>'
-            '</article>')
-    lead = (f'<p class="panel__lead">ふたりのシートにある{c["label"]}のホテル候補（<b>まだ未決定</b>）。順位はシートのランキング、点数はシートの総合評価。'
-            f'{e(c["price_note"])}。「ここに決めた」を押すと、この端末のホテル住所カード（タクシー用）に名前と住所が入ります。</p>')
-    note = (f'<p class="checked">シートは{e(HOTEL_CANDIDATES["source"].split("（")[1].split("に読み取り")[0])}時点の内容。'
-            f'住所は{e(HOTEL_CANDIDATES["address_checked"].split("。")[0])}に公式・観光局・大手予約サイトの掲載で照合。予約後は確認書の住所を正に。</p>')
-    return lead + f'<div class="hcs">{"".join(cards)}</div>' + note, f'{len(c["hotels"])}軒・未決定'
+    url = f"{ED['root']}../hotels.html?city={city}"
+    if city == "venice":
+        hotel = VENICE_BOOKED
+        lead = (f'<p class="panel__lead"><strong>{e(hotel["name"])}</strong><br>{e(hotel["addr"])}。'
+                '予約額はホテル画面の宿泊費に入力できます。</p>')
+        label = "予約済み" if ED["key"] == "0131" else "予約日程は要照合"
+    else:
+        lead = f'<p class="panel__lead">{c["label"]}の{c["nights"]}泊を比較。選んだ宿泊プランの料金は、全都市の宿泊費に反映されます。</p>'
+        label = f'{sum(h["city"] == city for h in HOTELS["hotels"])}軒'
+    if ED["key"] != "0131":
+        lead += '<p>ホテル画面の宿泊日は1/31出発案です。</p>'
+    return lead + f'<a class="btn main" href="{e(url)}">ホテル比較・宿泊費を開く →</a>', label
 
 
 WEATHER_CHIP = {"☔": ("rain", "☔ 雨でもOK"), "🌦": ("mix", "🌦 半分屋外"), "🌤": ("sun", "🌤 屋外")}
@@ -949,7 +940,7 @@ def day_page(day):
     # ---- ホテル候補（その都市に着いた日）
     hc = hotel_candidates_panel(n)
     if hc:
-        panels.append(panel("sec-hotels", "🏨", "ホテル候補", "Where to stay", hc[0], hc[1]))
+        panels.append(panel("sec-hotels", "🏨", "ホテル比較・宿泊費", "Where to stay", hc[0], hc[1]))
         nav.append(("sec-hotels", "🏨", "ホテル"))
     # ---- 寄り道
     shops = [s for s in day.get("shops", []) if s in SPOTS and not any(s == x[4] for x in day["timeline"])]
@@ -1356,6 +1347,7 @@ def index_page():
 </header>
 <div class="wrap">
 {index_edition_block()}
+<p class="btns"><a class="btn main" href="{ED['root']}../hotels.html">ホテル比較・宿泊費 →</a></p>
 <section class="todaybar" data-todaybar data-start="{DAYS[0]['date']}" data-days="{len(DAYS)}" data-depart="{date_of(DAYS[0]).month}/{date_of(DAYS[0]).day}（{WEEK_JA[date_of(DAYS[0]).weekday()]}）22:55 羽田発"></section>
 {panel("sec-book", "🎟", "予約しなきゃリスト", "To book", booking_list(), "発売の早い順", open_=True)}
 {hours_summary()}

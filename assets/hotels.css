@@ -1,0 +1,70 @@
+:root{color-scheme:light;--paper:#f9f6ef;--ink:#182742;--muted:#525a68;--gold:#caac6a;--line:#dfd8c8;--white:#fffefa;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{max-width:76rem;margin:auto;padding-inline:clamp(1rem,4vw,3.25rem)}
+.top{background:var(--ink);color:white}
+.top .wrap,.row,.list-head,.budget-head,.compare-bar{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center;justify-content:space-between}
+.top .wrap{padding-block:.9rem}
+a{color:inherit;text-underline-offset:.22em}
+button,select,input,textarea,.button{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]):not([type=file]),textarea,.button{border:1px solid var(--line);border-radius:.5rem;background:var(--white);padding:.45rem .65rem;max-width:100%}
+button,.button,summary{cursor:pointer}
+.button{display:inline-block}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a16b19;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif}
+h1{font-size:clamp(2rem,5vw,3.75rem);line-height:1.25;margin:.35rem 0 .7rem}
+h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.intro{padding-block:clamp(1.6rem,5vw,3.6rem)}
+.eyebrow{font-weight:700;color:#765622}
+.budget{padding:clamp(1rem,3vw,1.65rem);background:var(--ink);color:#fff;border-radius:1rem;margin-bottom:2rem}
+.budget h2{font-size:1.15rem}
+#budget-total{color:#f7dcaa;font-weight:700;font-size:clamp(1.5rem,4vw,2.6rem);font-variant-numeric:tabular-nums}
+.budget button,.budget input{color:var(--ink)}
+.budget-cities,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem;margin:.85rem 0}
+.budget-cities button{text-align:left;overflow-wrap:anywhere}
+.budget-cities strong,.budget-cities span,.fields label{display:block}
+.budget details{margin-top:1rem;border-top:1px solid #ffffff58;padding-top:.6rem}
+.fields input{display:block;width:100%}
+.row{justify-content:flex-start}
+.cities{margin:.7rem 0 1rem}
+button[aria-pressed=true],button.primary{background:#243858;color:white;border-color:#243858}
+.controls,.card{background:var(--white);border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin-block:.8rem;min-width:0}
+.controls > .row,.controls > p,.controls > details{margin-top:.65rem}
+.compare-bar{margin:.8rem 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.card{margin:0;box-shadow:0 4px 15px #1e294509;overflow-wrap:anywhere}
+.card.selected{border:2px solid #a78038}
+.card h3{line-height:1.45;margin:.45rem 0}
+.card label,.card details,.card .row,.card p{margin-top:.5rem}
+.card label{display:block}
+.card label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:.35rem}
+.card textarea{display:block;width:100%;resize:vertical}
+.card select{width:100%}
+.card figure{margin:0 0 .7rem}
+.card img,.compare-photo{width:100%;aspect-ratio:16/10;object-fit:contain;background:#efe8da;border-radius:.45rem}
+.gallery{display:block;padding:.8rem;background:#efe8da;border-radius:.45rem}
+.price{font-size:1.65rem;font-weight:700;font-variant-numeric:tabular-nums}
+.small,#city-stay{font-size:.9rem;color:var(--muted)}
+.status{font-size:.85rem;font-weight:700;color:#71501f}
+.card dl{margin:.55rem 0}
+.card dt{font-weight:700}
+.card dd{margin:0 0 .35rem}
+dialog{width:min(96%,71rem);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:.8rem;color:var(--ink);background:var(--white)}
+dialog::backdrop{background:#12213a9c}
+.table-wrap{overflow:auto;max-height:66dvh;margin-top:.55rem}
+table{border-collapse:separate;border-spacing:0;min-width:100%;text-align:left}
+th,td{padding:.55rem;min-width:10rem;vertical-align:top;border-bottom:1px solid var(--line);background:var(--white)}
+thead th{position:sticky;top:0;z-index:1;background:#efe8da}
+tr > th:first-child{position:sticky;left:0;min-width:6rem;max-width:8rem;background:#efe8da}
+thead th:first-child{z-index:2}
+#hotel-map{width:100%;min-height:18rem;border:1px solid var(--line);margin:.65rem 0}
+#import{position:absolute;width:1px;height:1px;opacity:0}
+label[for=import]:has(+ input:focus-visible){outline:3px solid #a16b19}
+main{padding-bottom:2rem}
+@media(max-width:58rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:39rem){.cards{grid-template-columns:1fr}.budget-cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(min-width:58.01rem){.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem;align-items:start}}
+.card-content{min-width:0}

@@ -214,7 +214,14 @@
   // ---------- ホテル住所カード
   var dlg = document.getElementById("hotel-dlg");
   function hotelKey(c) { return "techo:hotel:" + c; }
-  function readHotel(c) { try { return JSON.parse(store.get(hotelKey(c)) || "{}"); } catch (e) { return {}; } }
+  function readHotel(c) {
+    var raw = store.get(hotelKey(c));
+    if (raw) {
+      try { return JSON.parse(raw) || {}; } catch (e) { /* Use the edition default. */ }
+    }
+    var chip = document.querySelector("[data-hotel='" + c + "'][data-default-name]");
+    return chip ? { name: chip.dataset.defaultName, addr: chip.dataset.defaultAddr, tel: "" } : {};
+  }
   function labelHotels() {
     document.querySelectorAll("[data-hotel]").forEach(function (chip) {
       var h = readHotel(chip.getAttribute("data-hotel"));
@@ -224,24 +231,6 @@
     });
   }
   labelHotels();
-  function markPicks() {
-    document.querySelectorAll("[data-hc]").forEach(function (card) {
-      var b = card.querySelector("[data-hotel-pick]"); if (!b) return;
-      var on = readHotel(b.getAttribute("data-hotel-pick")).name === b.getAttribute("data-name");
-      card.classList.toggle("hc--on", on);
-      b.textContent = on ? "✓ 住所カードに登録中" : "🏨 ここに決めた";
-    });
-  }
-  document.querySelectorAll("[data-hotel-pick]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var c = b.getAttribute("data-hotel-pick"), cur = readHotel(c), name = b.getAttribute("data-name");
-      if (cur.name === name) return;
-      if (cur.name && !window.confirm("いまの「" + cur.name + "」を「" + name + "」に置き換えますか？")) return;
-      store.set(hotelKey(c), JSON.stringify({ name: name, addr: b.getAttribute("data-addr"), tel: "" }));
-      labelHotels(); markPicks();
-    });
-  });
-  markPicks();
   if (dlg) {
     var curChip = null;
     var form = dlg.querySelector("form");
@@ -280,7 +269,7 @@
       if (act === "save") {
         var h = { name: form.name.value.trim(), addr: form.addr.value.trim(), tel: form.tel.value.trim() };
         store.set(hotelKey(curChip.getAttribute("data-hotel")), JSON.stringify(h));
-        labelHotels(); markPicks(); showView();
+        labelHotels(); showView();
       }
     });
   }

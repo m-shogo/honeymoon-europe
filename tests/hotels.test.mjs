@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { amount, budgetFor, matches, restore, score, weights } from '../assets/hotels-core.mjs';
+
+const data = JSON.parse(readFileSync(new URL('../data/hotels.json', import.meta.url)));
+const hotel = id => data.hotels.find(h => h.id === id);
+const plan = id => data.plans.find(p => p.id === id);
+
+test('全都市のホテル・宿泊プランと泊数がそろい、IDが一意', () => {
+  assert.deepEqual(Object.keys(data.cities).map(city => data.hotels.filter(h => h.city === city).length), [1, 4, 7, 3]);
+  assert.deepEqual(Object.keys(data.cities).map(city => data.plans.filter(p => hotel(p.hotel).city === city).length), [1, 7, 10, 3]);
+  for (const entries of [data.hotels, data.plans]) assert.equal(new Set(entries.map(x => x.id)).size, entries.length);
+  for (const c of Object.values(data.cities)) {
+    assert.equal((Date.parse('2027-' + c.stay[1]) - Date.parse('2027-' + c.stay[0])) / 86400000, c.nights);
+  }
+});
+
+test('各プリセットの合計、差額、未計上と入力済みの泊数', () => {
+  const expected = { 最安: 188993, コスパ: 228411, バランス: 260411, 高級感: 343098 };
+  for (const [name, ids] of Object.entries(data.presets)) {
+    const selections = Object.fromEntries(ids.map(id => [hotel(plan(id).hotel).city, id]));
+    const state = restore({ selections }, data);
+    const b = budgetFor(data, state);
+    assert.deepEqual([b.subtotal, b.difference, b.missing, b.nights], [expected[name], expected[name] - expected.最安, 1, 8]);
+    state.budget.venice = 54000;
+    const full = budgetFor(data, state);
+    assert.deepEqual([full.subtotal, full.missing, full.nights], [expected[name] + 54000, 0, 10]);
+  }
+  assert.equal(budgetFor(data, restore(null, data)).missing, 4);
+});
+
+test('部屋条件をプラン単位で絞り、希望と確約を区別', () => {
+  const h = hotel('ROM00800');
+  assert.equal(matches(h, plan('santina-bf'), ['breakfast'], false), true);
+  assert.equal(matches(h, plan('santina-base'), ['breakfast'], false), false);
+  assert.equal(matches(h, plan('santina-his'), ['twin'], false), false);
+  assert.equal(matches(h, plan('santina-bf'), ['cancellable'], false), false);
+  assert.equal(matches(h, plan('santina-bf'), ['favorite', 'both'], false, [{ favorite: true }, { favorite: true }]), true);
+});
+
+test('欠けた情報は保留し、重みで結果が変わる', () => {
+  assert.equal(score(hotel('PAR00862'), plan('victoria'), 65000, weights).value, null);
+  const h = hotel('ROM00800');
+  assert.notEqual(score(h, plan('santina-bf'), 48683, weights).value, score(h, plan('santina-base'), 48683, weights).value);
+});
+
+test('保存した選択・メモを復元し、不正な選択や金額を除く', () => {
+  const raw = {
+    selections: { venice: 'victoria', rome: 'santina-bf', paris: 'metropole-bf' },
+    plans: { ROM00800: 'santina-bf' }, statuses: { ROM00800: '選択済み' },
+    notes: { ROM00800: [{ favorite: true, rating: 4, comment: '候補' }] },
+    budget: { venice: 0, tax: -1, food: '1000' }, checks: [1, 99]
+  };
+  const state = restore(raw, data);
+  assert.deepEqual(state.selections, { venice: 'venice-booked', rome: 'santina-bf' });
+  assert.deepEqual(state.budget, { venice: 0 });
+  assert.deepEqual(state.checks, [1]);
+  assert.deepEqual(restore(JSON.parse(JSON.stringify(state)), data), state);
+  assert.equal(amount(Number.NaN), null);
+});
