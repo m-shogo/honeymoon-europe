@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { amount, budgetFor, matches, restore, score, weights, recommendHotels } from '../assets/hotels-core.mjs';
+import { amount, budgetFor, matches, restore, score, weights, recommendHotels, valueForMoney } from '../assets/hotels-core.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../data/hotels.json', import.meta.url)));
 const hotel = id => data.hotels.find(h => h.id === id);
@@ -79,4 +79,11 @@ test('国別の5段階評価は同じ国のおすすめだけを変える', () =
     ['metropole-his', 'moritz', 'horset']);
   assert.deepEqual(ids({ ...answers, levels: { ...answers.levels, spain: { clean: 4, price: 5 } } }),
     ['santina-base', 'grupotel', 'horset']);
+});
+
+test('コスパは同じ都市の価格と清潔さで比較し、未入力は算出しない', () => {
+  assert.equal(valueForMoney(48683, 48683, 9.1), 4.8);
+  assert.ok(valueForMoney(66200, 48683, 9.1) < valueForMoney(48683, 48683, 9.1));
+  assert.equal(valueForMoney(null, 48683, 9.1), null);
+  assert.equal(valueForMoney(48683, 48683, 11), null);
 });

@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-yellow-stars">
-<script type="module" src="assets/hotels.js?v=20261201-yellow-stars"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-photo-gallery">
+<script type="module" src="assets/hotels.js?v=20261201-photo-gallery"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -30,7 +30,7 @@
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
 <div class="row">
 <label>表示 <select id="price-mode"><option value="stay">全泊分</option><option value="night">1泊平均</option></select></label>
-<label>並び順 <select id="sort"><option value="rank">おすすめ順</option><option value="cleanliness">清潔さ順</option><option value="price">安い順</option><option value="review">口コミ順</option><option value="areaM2">客室が広い順</option><option value="weighted">重み付き評価順</option></select></label>
+<label>並び順 <select id="sort"><option value="rank">おすすめ順</option><option value="cleanliness">清潔さ順</option><option value="value">コスパ順</option><option value="location">観光・立地順</option><option value="price">安い順</option><option value="review">口コミ順</option><option value="areaM2">客室が広い順</option><option value="weighted">重み付き評価順</option></select></label>
 </div>
 </div>
 <details class="controls"><summary>絞り込み・評価の重み</summary>
@@ -40,6 +40,7 @@
 </details>
 <div class="compare-bar"><div><strong id="compare-count" aria-live="polite"></strong><button type="button" id="compare-open">⇄ 比較表を見る</button></div><a href="#budget">🧾 <span id="quick-total" aria-live="polite">宿泊費を見る</span> ↓</a></div>
 <p class="rating-guide"><strong>星の見方</strong>　淡い星を含めて最大5つ。<span class="yellow-key">★ 黄色は高評価</span>、<span class="pink-key">★ ピンクの5つは特に高評価</span>。口コミの清潔さはBooking.comの10点満点も併記。客室・朝食などの星は元の比較資料の評価です。</p>
+<details class="score-guide"><summary>コスパ・観光の星はどう決まる？</summary><p>コスパは同じ都市の最安見積もりと比べた価格を6割、口コミの清潔さを4割で計算。観光・立地はBooking.comの宿泊者による立地評価を5点満点に換算しています。</p></details>
 <div id="cards" class="cards"></div>
 <details id="area-map" class="controls"><summary>ホテル周辺の地図・経路</summary><div id="map-controls" class="row"></div><iframe id="hotel-map" title="ホテル周辺のGoogleマップ" loading="lazy"></iframe><div id="directions" class="row"></div><p>徒歩・公共交通の所要時間はGoogleマップの経路検索で確認できます。</p></details>
 </section>
@@ -116,6 +117,24 @@
 <div class="list-head"><h2 id="compare-title">宿泊プランの比較</h2><form method="dialog"><button type="submit">閉じる</button></form></div>
 <div class="compare-tools"><label><input type="checkbox" id="differences"> 相違点のみ</label><a href="#budget" id="compare-budget">宿泊費を見る ↓</a></div>
 <div id="compare-table" class="table-wrap" tabindex="0" aria-label="ホテル比較表"></div>
+</dialog>
+<dialog id="hotel-photo-dialog" class="photo-dialog" aria-labelledby="photo-dialog-title">
+<div class="photo-dialog-header">
+<div><p class="photo-kicker">ホテルの写真</p><h2 id="photo-dialog-title"></h2></div>
+<button type="button" id="photo-dialog-close" aria-label="写真を閉じる">閉じる ×</button>
+</div>
+<div class="photo-dialog-scroll">
+<section id="photo-viewer" aria-label="掲載写真">
+<figure class="photo-stage"><img id="hotel-photo-full" alt=""><figcaption id="photo-caption"></figcaption></figure>
+<div class="photo-controls"><button type="button" id="photo-prev">← 前の写真</button><span id="photo-position" aria-live="polite"></span><button type="button" id="photo-next">次の写真 →</button></div>
+<div id="photo-thumbs" class="photo-thumbs" role="group" aria-label="写真を選ぶ"></div>
+</section>
+<section class="photo-external" aria-labelledby="photo-external-title">
+<h3 id="photo-external-title">公式サイトの写真</h3>
+<div id="photo-links" class="photo-links"></div>
+<p id="photo-external-note">同じホテルでも部屋タイプで設備や内装が違います。見積もりの客室名と公式写真を照らし合わせてください。</p>
+</section>
+</div>
 </dialog>
 </body>
 </html>

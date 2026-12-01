@@ -1,4 +1,4 @@
-import { amount, budgetFor, matches, restore, score, weights, recommendHotels } from './hotels-core.mjs?v=20261201-quiz-levels';
+import { amount, budgetFor, matches, restore, score, weights, recommendHotels, valueForMoney } from './hotels-core.mjs?v=20261201-photo-gallery';
 
 const $ = id => document.getElementById(id);
 const yen = value => value == null ? '未確認' : Math.round(value).toLocaleString('ja-JP') + '円';
@@ -53,15 +53,77 @@ function rating(h, p) {
 }
 function gallery(h, compact = false) {
   const photo = h.photos[0] ?? h.areaPhoto ?? data.cityPhotos?.[h.city];
-  const official = h.gallery ?? h.official ?? h.url;
   const nearby = !h.photos.length;
-  if (!photo) return `<div class="gallery">${link(official, '公式写真を見る')}</div>`;
+  const action = `<button type="button" class="photo-open" data-hotel-photos="${h.id}"
+    aria-haspopup="dialog" aria-label="${text(h.name)}の写真を見る">📷 写真${compact ? '' : 'を見る'}</button>`;
+  if (!photo) return `<div class="gallery">${action}</div>`;
   const caption = nearby ? `街の写真 · ${photo.subject}` : photo.subject;
   return `<figure class="hotel-photo${compact ? ' compact-photo' : ''}">
     <img src="${text(photo.url)}" alt="${text(nearby ? caption : h.name + 'の' + caption)}" loading="lazy">
-    <figcaption><span class="photo-label">${text(caption)}</span>
-    ${!compact ? `<span class="photo-credit"><a href="#photo-credits">写真出典</a></span>` : ''}</figcaption>
+    <figcaption><span class="photo-label">${text(caption)}</span>${action}</figcaption>
   </figure>`;
+}
+
+let photoHotel, photoIndex = 0, photoTrigger;
+function paintHotelPhoto() {
+  const photo = photoHotel.photos[photoIndex];
+  const image = $('hotel-photo-full');
+  image.src = photo.url;
+  image.alt = `${photoHotel.name}・${photo.subject}`;
+  $('photo-caption').innerHTML = `<strong>${text(photo.subject)}</strong> · ${link(photo.source, photo.author)} · ${link(photo.licenseUrl, photo.license)}`;
+  $('photo-position').textContent = `${photoIndex + 1} / ${photoHotel.photos.length}`;
+  $('photo-prev').disabled = photoIndex === 0;
+  $('photo-next').disabled = photoIndex === photoHotel.photos.length - 1;
+  $('photo-thumbs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.photoIndex) === photoIndex)));
+}
+function openHotelPhotos(button) {
+  photoHotel = hotelById.get(button.dataset.hotelPhotos);
+  photoTrigger = button;
+  photoIndex = 0;
+  $('photo-dialog-title').textContent = photoHotel.name;
+  $('photo-viewer').hidden = !photoHotel.photos.length;
+  $('photo-thumbs').innerHTML = photoHotel.photos.length > 1 ? photoHotel.photos.map((photo, index) => `
+    <button type="button" data-photo-index="${index}"><img src="${text(photo.url)}" alt="" loading="lazy"><span>${text(photo.subject)}</span></button>`).join('') : '';
+  $('photo-thumbs').hidden = photoHotel.photos.length < 2;
+  $('photo-prev').hidden = photoHotel.photos.length < 2;
+  $('photo-next').hidden = photoHotel.photos.length < 2;
+  if (photoHotel.photos.length) paintHotelPhoto();
+  const galleries = photoHotel.photoLinks ?? [{ label: 'ホテル公式サイト', url: photoHotel.gallery ?? photoHotel.official ?? photoHotel.url }];
+  $('photo-links').innerHTML = galleries.map(({url, label}) => link(url, label)).join('');
+  $('hotel-photo-dialog').showModal();
+  $('hotel-photo-dialog').querySelector('.photo-dialog-scroll').scrollTop = 0;
+}
+function bindHotelPhotos() {
+  const dialog = $('hotel-photo-dialog');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-hotel-photos]');
+    if (trigger) openHotelPhotos(trigger);
+  });
+  $('photo-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    $('hotel-photo-full').removeAttribute('src');
+    photoTrigger?.focus({ preventScroll: true });
+  });
+  function step(delta) {
+    const next = photoIndex + delta;
+    if (next >= 0 && next < photoHotel.photos.length) {
+      photoIndex = next;
+      paintHotelPhoto();
+    }
+  }
+  $('photo-prev').addEventListener('click', () => step(-1));
+  $('photo-next').addEventListener('click', () => step(1));
+  $('photo-thumbs').addEventListener('click', event => {
+    const button = event.target.closest('[data-photo-index]');
+    if (!button) return;
+    photoIndex = Number(button.dataset.photoIndex);
+    paintHotelPhoto();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  });
 }
 const cityIcons = { venice: '🛶', rome: '🏛', barcelona: '☀', paris: '🗼' };
 const ratingIcons = {
@@ -90,6 +152,27 @@ function reviewLinks(review) {
 }
 function cleanlinessRating(value) {
   return `<span class="cleanliness-score">${stars(value / 2)} <span>${value.toFixed(1)} / 10</span></span>`;
+}
+function hotelValue(h, p) {
+  return valueForMoney(price(p), minByCity.get(h.city), h.guestReview.cleanliness);
+}
+function fivePointScore(value) {
+  return value == null ? '算出なし' : `<span class="hotel-score-value">${stars(value)} <b>${value.toFixed(1)}</b><small> / 5</small></span>`;
+}
+function sightLinks(h) {
+  const origin = encodeURIComponent(query(h));
+  return data.cities[h.city].sights.map(sight =>
+    link(`${mapBase}dir/?api=1&origin=${origin}&destination=${encodeURIComponent(sight.query)}&travelmode=walking`, sight.label)
+  ).join(' ');
+}
+function hotelHighlights(h, p) {
+  return `<div class="hotel-highlights">
+    <div><strong>🧾 コスパ</strong>${fivePointScore(hotelValue(h, p))}</div>
+    <div><strong>📍 観光・立地</strong>${fivePointScore(h.guestReview.location / 2)}</div>
+  </div>
+  <div class="sight-routes"><strong>${text(h.locationArea)}</strong>
+    <div>ホテルから徒歩で ${sightLinks(h)}</div>
+  </div>`;
 }
 function guestReviewCard(review, hotel) {
   return `<section class="guest-review${review.firstChoice ? ' guest-review--pick' : ''}">
@@ -150,6 +233,7 @@ ${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" da
     <h3>${text(h.name)}</h3>
     <p class="price">${shown == null ? '金額未計上' : yen(shown)}</p>
     <p class="small">${shown == null ? '予約額は宿泊費の内訳から入力' : `1室 · ${$('price-mode').value === 'night' ? '1泊平均' : info.nights + '泊分'} · ${h.city === 'venice' ? '入力した予約額' : '提供見積もり'}`}</p>
+    ${hotelHighlights(h, p)}
     <ul class="facts"><li>☕ ${text(meal(p))}</li><li>🛏 ${text(p.bed ?? 'ベッド未確認')}</li></ul>
     ${h.access ? `<p class="small">📍 ${text(h.access.split('・').slice(0, 2).join('・'))}${h.city !== 'venice' ? '（目安）' : ''}</p>` : ''}
     ${p.note ? `<p class="small plan-note">${text(p.note)}</p>` : ''}
@@ -192,6 +276,8 @@ function renderCards(focus) {
   const order = {
     rank: ({ h }) => h.rank ?? Infinity, price: ({ p }) => price(p) ?? Infinity,
     cleanliness: ({ h }) => -h.guestReview.cleanliness,
+    value: ({ h, p }) => -(hotelValue(h, p) ?? -1),
+    location: ({ h }) => -h.guestReview.location,
     review: ({ h }) => -(rate(h) ?? -Infinity), areaM2: ({ p }) => -(p.areaM2 ?? -Infinity),
     weighted: ({ h, p }) => -(rating(h, p).value ?? -Infinity)
   }[sort];
@@ -249,6 +335,9 @@ function comparison() {
   const min = priced.length ? Math.min(...priced) : null;
   const get = key => h => h[key];
   const rows = [
+    ['コスパ', (h,p) => hotelValue(h, p), 'score5'],
+    ['観光・立地', h => h.guestReview.location / 2, 'score5'],
+    ['ホテルの場所', h => h.locationArea],
     ['口コミの清潔さ', h => h.guestReview.cleanliness, 'cleanliness'],
     ['清潔さ重視の判断', h => h.guestReview.verdict],
     ['良かった声', h => h.guestReview.good],
@@ -275,6 +364,7 @@ function renderComparison() {
   const cell = (value, kind, hotel) => {
     if (kind === 'cleanliness') return cleanlinessRating(value);
     if (kind === 'grade') return gradeRating(value);
+    if (kind === 'score5') return fivePointScore(typeof value === 'number' ? value : null);
     if (kind === 'sources') return reviewLinks(hotel.guestReview);
     return text(value);
   };
@@ -448,6 +538,7 @@ function openQuiz(event) {
 
 function bind() {
   buildQuiz();
+  bindHotelPhotos();
   document.querySelectorAll('[data-open-quiz]').forEach(button => button.addEventListener('click', openQuiz));
   $('hotel-quiz').addEventListener('close', () => quizTrigger?.focus({ preventScroll: true }));
   $('quiz-close').addEventListener('click', () => $('hotel-quiz').close());
@@ -573,9 +664,6 @@ function bind() {
   $('compare-open').addEventListener('click', () => { renderComparison(); $('comparison').showModal(); });
   $('differences').addEventListener('change', renderComparison);
   $('compare-budget').addEventListener('click', () => $('comparison').close());
-  $('cards').addEventListener('click', event => {
-    if (event.target.closest('.photo-credit a')) $('photo-credits').open = true;
-  });
   $('extras').addEventListener('input', ({target}) => {
     if (!target.validity.valid) return;
     if (target.value === '') delete state.budget[target.dataset.extra];

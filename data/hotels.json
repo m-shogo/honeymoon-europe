@@ -11,6 +11,16 @@
         "Venezia Santa Lucia",
         "Aeroporto Marco Polo Venezia",
         "Piazza San Marco"
+      ],
+      "sights": [
+        {
+          "label": "リアルト橋",
+          "query": "Rialto Bridge Venice"
+        },
+        {
+          "label": "サン・マルコ広場",
+          "query": "Piazza San Marco Venice"
+        }
       ]
     },
     "rome": {
@@ -24,6 +34,16 @@
         "Roma Termini",
         "Aeroporto di Fiumicino",
         "Colosseo"
+      ],
+      "sights": [
+        {
+          "label": "コロッセオ",
+          "query": "Colosseum Rome"
+        },
+        {
+          "label": "トレビの泉",
+          "query": "Trevi Fountain Rome"
+        }
       ]
     },
     "barcelona": {
@@ -37,6 +57,16 @@
         "Passeig de Gràcia",
         "Aeroport de Barcelona",
         "Sagrada Família"
+      ],
+      "sights": [
+        {
+          "label": "カサ・バトリョ",
+          "query": "Casa Batlló Barcelona"
+        },
+        {
+          "label": "サグラダ・ファミリア",
+          "query": "Sagrada Família Barcelona"
+        }
       ]
     },
     "paris": {
@@ -50,6 +80,16 @@
         "Gare du Nord Paris",
         "Aéroport Charles de Gaulle",
         "Musée du Louvre"
+      ],
+      "sights": [
+        {
+          "label": "オペラ座",
+          "query": "Palais Garnier Paris"
+        },
+        {
+          "label": "ルーヴル美術館",
+          "query": "Louvre Museum Paris"
+        }
       ]
     }
   },
@@ -76,6 +116,15 @@
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
           "source": "https://commons.wikimedia.org/wiki/File:(Venice)_Hotel_Continental_-_facades_seen_from_the_Grand_Canal.jpg",
+          "room": null
+        },
+        {
+          "url": "assets/hotel-VCE00570-canal.webp",
+          "subject": "運河沿いの外観・テラス",
+          "author": "Abxbay",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Hotel_Continental_Venice.jpg",
           "room": null
         }
       ],
@@ -109,12 +158,28 @@
             "label": "Hotels.comの宿泊者レビュー（英語）",
             "url": "https://www.hoteles.com/en/ho111939/chc-continental-bw-premier-collection-by-best-western-venice-italy/"
           }
-        ]
+        ],
+        "location": 9.4
       },
       "roomCare": {
         "note": "公式案内では暖房・空調・セーフティボックスあり。階段のみで行く客室もあるため、予約した部屋へのエレベーター利用を確認。",
         "url": "https://www.hotelcontinentalvenice.com/en/rooms-hotel-venice-canal-grande/"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・タイプ別",
+          "url": "https://www.hotelcontinentalvenice.com/en/rooms-hotel-venice-canal-grande/"
+        },
+        {
+          "label": "レストラン・運河側の席",
+          "url": "https://www.hotelcontinentalvenice.com/en/restaurant-hotel-venice/"
+        },
+        {
+          "label": "外観・館内",
+          "url": "https://www.hotelcontinentalvenice.com/en/"
+        }
+      ],
+      "locationArea": "カンナレージョ・サンタ・ルチア駅周辺"
     },
     {
       "city": "rome",
@@ -172,8 +237,24 @@
             "label": "Expediaの宿泊者レビュー（英語）",
             "url": "https://www.expedia.com/Rome-Hotels-Starhotels-Metropole.h10085.Hotel-Information?equalTargetTab=tab-4"
           }
-        ]
-      }
+        ],
+        "location": 9.2
+      },
+      "photoLinks": [
+        {
+          "label": "客室・スイート",
+          "url": "https://www.starhotels.com/en/our-hotels/metropole-rome/rooms/"
+        },
+        {
+          "label": "デラックス客室",
+          "url": "https://www.starhotels.com/en/our-hotels/metropole-rome/rooms/deluxe-room.html"
+        },
+        {
+          "label": "外観・館内",
+          "url": "https://www.starhotels.com/en/our-hotels/metropole-rome/"
+        }
+      ],
+      "locationArea": "テルミニ駅・レプッブリカ広場周辺"
     },
     {
       "city": "rome",
@@ -230,12 +311,28 @@
             "label": "公式の客室案内（英語）",
             "url": "https://www.hotelroyalsantina.com/en/rooms/"
           }
-        ]
+        ],
+        "location": 9.4
       },
       "roomCare": {
         "note": "公式FAQにドライヤー、コンディショナー、拡大鏡、バスローブ、スリッパを掲載。歯ブラシ・歯磨き粉は希望時に無料。",
         "url": "https://www.hotelroyalsantina.com/en/faq/"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・ツインの選択肢",
+          "url": "https://www.hotelroyalsantina.com/en/rooms/"
+        },
+        {
+          "label": "レストラン・朝食",
+          "url": "https://www.hotelroyalsantina.com/en/food-beverage/"
+        },
+        {
+          "label": "外観・館内の写真入り案内",
+          "url": "https://www.hotelroyalsantina.com/wp-content/uploads/sites/50/2025/12/HOTEL-ROYAL-SANTINA-Brochure_inclusive_ENG.pdf#page=3"
+        }
+      ],
+      "locationArea": "テルミニ駅北側"
     },
     {
       "city": "rome",
@@ -292,12 +389,28 @@
         ],
         "firstChoice": false,
         "honeymoon": "清潔さの評価はローマ上位と僅差。Expediaにもきれいな客室と浴室を評価する声。寝具を分けたいなら、提供見積もりのツインが確約かを先に確認。",
-        "moreSources": []
+        "moreSources": [],
+        "location": 9.2
       },
       "roomCare": {
         "note": "宿泊者にドライヤー、コンディショナー、スリッパがあったとの声。予約する部屋での提供は要確認。",
         "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d203093-Reviews-or80-Best_Western_Plus_Hotel_Universo-Rome_Lazio.html"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・タイプ別",
+          "url": "https://www.hoteluniverso.com/en/rooms/"
+        },
+        {
+          "label": "屋上テラス",
+          "url": "https://www.hoteluniverso.com/en/the-rooftop/"
+        },
+        {
+          "label": "バー・ラウンジ",
+          "url": "https://www.hoteluniverso.com/en/food-service/bar-lounge/"
+        }
+      ],
+      "locationArea": "テルミニ駅・ローマ歌劇場周辺"
     },
     {
       "city": "rome",
@@ -350,8 +463,20 @@
             "label": "Hotels.comの宿泊者レビュー（英語）",
             "url": "https://uk.hotels.com/ho110810/bettoja-hotel-massimo-d-azeglio-rome-italy/?equalTargetTab=tab-0"
           }
-        ]
-      }
+        ],
+        "location": 9.3
+      },
+      "photoLinks": [
+        {
+          "label": "客室・館内ギャラリー",
+          "url": "https://www.romehoteldazeglio.it/en/gallery/"
+        },
+        {
+          "label": "クラシック・改装客室",
+          "url": "https://www.romehoteldazeglio.it/en/rooms/"
+        }
+      ],
+      "locationArea": "テルミニ駅南側"
     },
     {
       "city": "barcelona",
@@ -413,8 +538,20 @@
             "label": "Expediaの宿泊者レビュー（スペイン語）",
             "url": "https://www.expedia.es/Barcelona-Hoteles-Hotel-Roger-De-Lluria-Barcelona.h601060.Informacion-Hotel?equalTargetTab=tab-3"
           }
-        ]
-      }
+        ],
+        "location": 9.3
+      },
+      "photoLinks": [
+        {
+          "label": "客室・スイート一覧",
+          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/"
+        },
+        {
+          "label": "クラシックツイン・浴室",
+          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/classic-twin-or-matrimonial/"
+        }
+      ],
+      "locationArea": "アシャンプラ地区・グラシア通り方面"
     },
     {
       "city": "barcelona",
@@ -489,12 +626,20 @@
             "label": "KAYAKのレビュー（英語）",
             "url": "https://www.kayak.com/Barcelona-Hotels-Grupotel-Gran-Via-678.314432.ksp"
           }
-        ]
+        ],
+        "location": 9.4
       },
       "roomCare": {
         "note": "公式のテラス付き客室にはバスローブとスリッパ付きのプランがあります。今回の見積もりに付くかは要確認。",
         "url": "https://grupotel.com/en/hotels/barcelona/barcelona/gran-via-678?hotel_id=37&isOnlyAdults=0"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・テラス・プール",
+          "url": "https://grupotel.com/en/hotels/barcelona/barcelona/gran-via-678?hotel_id=37&isOnlyAdults=0"
+        }
+      ],
+      "locationArea": "アシャンプラ地区・グラン・ビア沿い"
     },
     {
       "city": "barcelona",
@@ -555,12 +700,28 @@
             "label": "公式の客室・写真（英語）",
             "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/"
           }
-        ]
+        ],
+        "location": 9.6
       },
       "roomCare": {
         "note": "公式の客室案内にドライヤー、拡大鏡、バスローブ、スリッパ、セーフティボックスを掲載。高出力ドライヤーは受付で案内。",
         "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/standard-room-extra-bed-13180/"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "外観・客室・館内ギャラリー",
+          "url": "https://www.hcchotels.com/fr/st-moritz/galerie-st-moritz/"
+        },
+        {
+          "label": "客室・タイプ別",
+          "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/"
+        },
+        {
+          "label": "レストラン",
+          "url": "https://www.hcchotels.com/en/st-moritz/restaurant-st-moritz/"
+        }
+      ],
+      "locationArea": "アシャンプラ地区・グラシア通り近く"
     },
     {
       "city": "barcelona",
@@ -631,8 +792,20 @@
             "label": "Marriottの宿泊者レビュー（スペイン語ページ）",
             "url": "https://www.marriott.com/es/hotels/bcndm-renaissance-barcelona-hotel/"
           }
-        ]
-      }
+        ],
+        "location": 9.5
+      },
+      "photoLinks": [
+        {
+          "label": "ホテル・客室ギャラリー",
+          "url": "https://www.marriott.com/en-us/hotels/bcndm-renaissance-barcelona-hotel/photos/"
+        },
+        {
+          "label": "プレミアム客室",
+          "url": "https://www.marriott.com/en-us/hotels/bcndm-renaissance-barcelona-hotel/rooms/premium-accommodations/"
+        }
+      ],
+      "locationArea": "アシャンプラ地区・グラシア通り近く"
     },
     {
       "city": "barcelona",
@@ -707,8 +880,20 @@
             "label": "現地宿泊レポート（英語）",
             "url": "https://frequentmiler.com/le-meridien-barcelona-bottom-line-review-a-mixed-bag/"
           }
-        ]
-      }
+        ],
+        "location": 9.0
+      },
+      "photoLinks": [
+        {
+          "label": "客室・館内ギャラリー",
+          "url": "https://www.marriott.com/en-us/hotels/bcnmd-le-meridien-barcelona/photos/"
+        },
+        {
+          "label": "客室・スイート",
+          "url": "https://www.marriott.com/en-us/hotels/bcnmd-le-meridien-barcelona/rooms/"
+        }
+      ],
+      "locationArea": "旧市街・ランブラス通り沿い"
     },
     {
       "city": "barcelona",
@@ -730,6 +915,15 @@
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
           "source": "https://commons.wikimedia.org/wiki/File:Hotel_Continental_%28Barcelona_-_2014%29.JPG",
+          "room": null
+        },
+        {
+          "url": "assets/hotel-bcn-continental-historic.webp",
+          "subject": "ランブラス通り側の外観（2008年）",
+          "author": "FormerIP",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Hotel_Continental,_Barcelona.jpg",
           "room": null
         }
       ],
@@ -758,8 +952,20 @@
             "label": "Trip.comの宿泊者レビュー（英語）",
             "url": "https://www.trip.com/hotels/barcelona-hotel-detail-754210/hotel-continental-barcelona/review.html"
           }
-        ]
-      }
+        ],
+        "location": 9.3
+      },
+      "photoLinks": [
+        {
+          "label": "客室・館内ギャラリー",
+          "url": "https://www.hotelcontinental.com/hotel-continental-barcelona/gallery"
+        },
+        {
+          "label": "ホテル・設備",
+          "url": "https://www.hotelcontinental.com/hotel-continental-barcelona/"
+        }
+      ],
+      "locationArea": "旧市街・ランブラス通り沿い"
     },
     {
       "city": "barcelona",
@@ -810,8 +1016,20 @@
             "label": "Expediaの宿泊者レビュー（英語）",
             "url": "https://www.expedia.co.in/Barcelona-Hotels-NH-Collection-Barcelona-Gran-Hotel-Calderon.h523278.Hotel-Information?rfrr=HOT.HIS.question.link.click"
           }
-        ]
-      }
+        ],
+        "location": 9.5
+      },
+      "photoLinks": [
+        {
+          "label": "客室・館内・屋上のギャラリー",
+          "url": "https://nh-collection-barcelona-gran-hotel-calderon.firstview.us/en/imagenes-multimedia"
+        },
+        {
+          "label": "公式の客室・設備案内",
+          "url": "https://www.nh-collection.com/en/hotel/nh-collection-barcelona-gran-hotel-calderon"
+        }
+      ],
+      "locationArea": "アシャンプラ地区・ランブラ・デ・カタルーニャ沿い"
     },
     {
       "city": "paris",
@@ -851,12 +1069,24 @@
             "label": "Expediaの宿泊者レビュー（英語）",
             "url": "https://www.expedia.com/Paris-Hotels-Hotel-Victoria-Paris.h14777624.Hotel-Information"
           }
-        ]
+        ],
+        "location": 8.9
       },
       "roomCare": {
         "note": "公式客室案内ではドライヤーはリクエスト制。室内常備が必要なら事前確認。",
         "url": "https://hotelvictoriaparis.com/en/rooms.html"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・館内ギャラリー",
+          "url": "https://hotelvictoriaparis.com/en/photo-gallery.html"
+        },
+        {
+          "label": "客室・浴室",
+          "url": "https://hotelvictoriaparis.com/en/rooms.html"
+        }
+      ],
+      "locationArea": "パリ9区・グラン・ブルヴァール周辺"
     },
     {
       "city": "paris",
@@ -902,8 +1132,20 @@
             "label": "Expediaの宿泊者レビュー（英語）",
             "url": "https://www.expedia.com/Paris-Hotels-Lautrec-Opera.h562160.Hotel-Information?equalTargetTab=tab-2"
           }
-        ]
-      }
+        ],
+        "location": 9.2
+      },
+      "photoLinks": [
+        {
+          "label": "客室・タイプ別",
+          "url": "https://paris-hotel-lautrec.com/en/rooms.html"
+        },
+        {
+          "label": "ホテル・館内",
+          "url": "https://paris-hotel-lautrec.com/en/hotel.html"
+        }
+      ],
+      "locationArea": "パリ2区・リシュリュー＝ドルオ周辺"
     },
     {
       "city": "paris",
@@ -947,12 +1189,24 @@
             "label": "公式のツイン客室・浴室写真（英語）",
             "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
           }
-        ]
+        ],
+        "location": 9.5
       },
       "roomCare": {
         "note": "公式にツイン客室と浴室の写真あり。中庭側を希望できるか、ドライヤーやヘアケア用品は対象客室で何が付くかを確認。",
         "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
-      }
+      },
+      "photoLinks": [
+        {
+          "label": "客室・朝食・ラウンジ",
+          "url": "https://www.hotelhorsetopera.com/en/photos/"
+        },
+        {
+          "label": "ツイン客室・浴室",
+          "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
+        }
+      ],
+      "locationArea": "パリ2区・オペラ座周辺"
     }
   ],
   "plans": [

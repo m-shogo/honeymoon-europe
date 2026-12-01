@@ -125,3 +125,9 @@ export function recommendHotels(data, answers) {
     return ranked[0] ?? { city, hotel: null, plan: null };
   });
 }
+
+export function valueForMoney(price, minimum, cleanliness) {
+  if (![price, minimum, cleanliness].every(Number.isFinite) || price <= 0 || minimum <= 0 || cleanliness < 0 || cleanliness > 10) return null;
+  const priceScore = Math.min(1, minimum / price) * 5;
+  return Math.round((priceScore * .6 + cleanliness / 2 * .4) * 10) / 10;
+}
