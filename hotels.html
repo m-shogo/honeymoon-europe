@@ -5,31 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
-<link rel="stylesheet" href="assets/hotels.css">
-<script type="module" src="assets/hotels.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="assets/hotels.css?v=20261201">
+<script type="module" src="assets/hotels.js?v=20261201"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="./">ふたりの旅手帖</a><a href="magazine/">1/31出発の旅程案 ↗</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
 <main class="wrap">
 <section class="intro">
-<p class="eyebrow">2027年1月31日出発予定</p>
+<p class="eyebrow">Hotels in Europe</p>
+<p class="departure">2027年1月31日出発予定</p>
 <h1>ふたりのホテル選び</h1>
-<p>朝食・ベッド・立地を見比べて、泊まりたいプランを選べます。</p>
-</section>
-<section class="budget" aria-labelledby="budget-title">
-<div class="budget-head"><div><h2 id="budget-title">宿泊費</h2><p id="budget-total" aria-live="polite">―</p></div><div id="budget-stats"></div></div>
-<div id="budget-cities" class="budget-cities"></div>
-<div id="presets" class="row"></div>
-<details><summary>宿泊費の内訳・旅行全体の予算</summary>
-<p>金額はふたり分・1室。朝食追加分と宿泊税は、見積もりに含まれない分を入力できます。</p>
-<div id="extras" class="fields"></div>
-<p><button type="button" id="sight-estimate">既存の観光費の概算を入力</button> <a href="docs/2027-af-jan31-all-86-sightseeing-prices.md">観光費の内訳（旧1/31案） ↗</a></p>
-<p id="trip-total" aria-live="polite"></p>
-<p><a href="magazine/flights.html">航空ページ ↗</a> · <a href="magazine/#sec-money">旅先の支出メモ ↗</a></p>
-</details>
+<p>ホテルを選んで比較し、各都市のプランを宿泊費に追加。</p>
 </section>
 <section aria-labelledby="list-title">
-<h2 id="list-title">都市別のホテル</h2>
+<h2 id="list-title">🏨 都市別のホテル</h2>
+<p class="quote-note"><strong>表示料金は提供見積もり</strong> · ふたり分・1室。現在の販売価格や空室はHISで確認できます。</p>
 <div id="cities" class="row cities" role="group" aria-label="都市を選択"></div>
 <div class="list-head">
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
@@ -43,9 +34,21 @@
 <p>客室・取消条件は、選択中のプランで確認できた項目が対象です。</p>
 <div id="weights" class="fields"></div>
 </details>
-<div class="compare-bar"><span id="compare-count" aria-live="polite"></span><button type="button" id="compare-open">比較表を見る</button></div>
+<div class="compare-bar"><div><strong id="compare-count" aria-live="polite"></strong><button type="button" id="compare-open">⇄ 比較表を見る</button></div><a href="#budget">🧾 <span id="quick-total" aria-live="polite">宿泊費を見る</span> ↓</a></div>
 <div id="cards" class="cards"></div>
 <details id="area-map" class="controls"><summary>ホテル周辺の地図・経路</summary><div id="map-controls" class="row"></div><iframe id="hotel-map" title="ホテル周辺のGoogleマップ" loading="lazy"></iframe><div id="directions" class="row"></div><p>徒歩・公共交通の所要時間はGoogleマップの経路検索で確認できます。</p></details>
+</section>
+<section id="budget" class="budget" aria-labelledby="budget-title">
+<div class="budget-head"><div><h2 id="budget-title">🧾 選んだプランの宿泊費</h2><p id="budget-total" aria-live="polite">―</p></div><div id="budget-stats"></div></div>
+<div id="budget-cities" class="budget-cities"></div>
+<div id="presets" class="row"></div>
+<details><summary>宿泊費の内訳・旅行全体の予算</summary>
+<p>金額はふたり分・1室。朝食追加分と宿泊税は、見積もりに含まれない分を入力できます。</p>
+<div id="extras" class="fields"></div>
+<p><button type="button" id="sight-estimate">既存の観光費の概算を入力</button> <a href="docs/2027-af-jan31-all-86-sightseeing-prices.md">観光費の内訳（旧1/31案） ↗</a></p>
+<p id="trip-total" aria-live="polite"></p>
+<p><a href="magazine/flights.html">航空ページ ↗</a> · <a href="magazine/#sec-money">旅先の支出メモ ↗</a></p>
+</details>
 </section>
 <section class="controls" aria-labelledby="share-title">
 <h2 id="share-title">ふたりの検討メモ</h2>
@@ -58,11 +61,12 @@
 </div>
 <p id="notice" role="status"></p>
 </section>
+<details class="controls" id="photo-credits"><summary>写真の出典</summary><ul id="photo-credit-list"></ul></details>
 <div id="load-status" role="status">ホテル候補を読み込み中…</div>
 </main>
 <dialog id="comparison" aria-labelledby="compare-title">
 <div class="list-head"><h2 id="compare-title">宿泊プランの比較</h2><form method="dialog"><button type="submit">閉じる</button></form></div>
-<label><input type="checkbox" id="differences"> 相違点のみ</label>
+<div class="compare-tools"><label><input type="checkbox" id="differences"> 相違点のみ</label><a href="#budget" id="compare-budget">宿泊費を見る ↓</a></div>
 <div id="compare-table" class="table-wrap" tabindex="0" aria-label="ホテル比較表"></div>
 </dialog>
 </body>

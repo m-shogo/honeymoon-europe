@@ -112,6 +112,15 @@
         "観光のしやすさ": "◎",
         "移動のしやすさ": "◎",
         "新婚旅行向き": "◎"
+      },
+      "areaPhoto": {
+        "url": "assets/hotel-ROM00070-photo.webp",
+        "subject": "レプッブリカ広場",
+        "author": "Giuseppe Cipressa",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Piazza_della_Repubblica_e_Fontana_delle_Naiadi.jpg",
+        "room": null
       }
     },
     {
@@ -172,6 +181,15 @@
         "観光のしやすさ": "◎",
         "移動のしやすさ": "◎",
         "新婚旅行向き": "◎"
+      },
+      "areaPhoto": {
+        "url": "assets/hotel-ROM00094-photo.webp",
+        "subject": "サンタ・マリア・マッジョーレ大聖堂",
+        "author": "NateBergin",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:01_Santa_Maria_Maggiore_Facade.jpg",
+        "room": null
       }
     },
     {
@@ -260,7 +278,17 @@
       "other": "60日前割の価格",
       "area": "アシャンブラ地区",
       "reviewCount": null,
-      "photos": [],
+      "photos": [
+        {
+          "url": "assets/hotel-BCN00522-photo.webp",
+          "subject": "ホテル外観",
+          "author": "Cataleirxs",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Grupotel_Gran_Via_678.jpg",
+          "room": null
+        }
+      ],
       "ratingSource": "提供された比較表・HIS掲載の参考値",
       "reviewAsOf": "2026-11-25のシート読み取り時点",
       "ratings": {
@@ -336,7 +364,17 @@
       "other": "マリオット系",
       "area": "グラシア通り",
       "reviewCount": null,
-      "photos": [],
+      "photos": [
+        {
+          "url": "assets/hotel-BCN00191-photo.webp",
+          "subject": "ホテル外観（2012年）",
+          "author": "Jordiferrer",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Hotel_Renaissance_Barcelona_%28Pau_Claris_122%29.JPG",
+          "room": null
+        }
+      ],
       "ratingSource": "提供された比較表・HIS掲載の参考値",
       "reviewAsOf": "2026-11-25のシート読み取り時点",
       "ratings": {
@@ -417,7 +455,17 @@
       "official": "https://www.hotelcontinental.com/hotel-continental-barcelona/",
       "area": "ランブラス通り",
       "reviewCount": null,
-      "photos": [],
+      "photos": [
+        {
+          "url": "assets/hotel-bcn-continental-photo.webp",
+          "subject": "ホテル外観（2014年）",
+          "author": "Jordiferrer",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Hotel_Continental_%28Barcelona_-_2014%29.JPG",
+          "room": null
+        }
+      ],
       "ratingSource": null,
       "reviewAsOf": null,
       "ratings": {}
@@ -434,7 +482,17 @@
       "official": "https://www.nh-collection.com/en/hotel/nh-collection-barcelona-gran-hotel-calderon",
       "area": null,
       "reviewCount": null,
-      "photos": [],
+      "photos": [
+        {
+          "url": "assets/hotel-BCN00251-photo.webp",
+          "subject": "ホテルの屋上プール",
+          "author": "Jvhertum",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Barcelona_rooftops_rooftop_pool_nh_calderon.jpg",
+          "room": null
+        }
+      ],
       "ratingSource": null,
       "reviewAsOf": null,
       "ratings": {},
@@ -794,5 +852,34 @@
       "nh",
       "horset"
     ]
+  },
+  "cityPhotos": {
+    "rome": {
+      "url": "assets/hotel-rome-photo.webp",
+      "subject": "ローマ・テルミニ駅",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Roma_Termini_railway_station%2C_2022.jpg",
+      "room": null
+    },
+    "barcelona": {
+      "url": "assets/hotel-barcelona-photo.webp",
+      "subject": "アシャンブラ地区",
+      "author": "Otger Cataló",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eixample_de_Barcelona_-_panoramio_%281%29.jpg",
+      "room": null
+    },
+    "paris": {
+      "url": "assets/hotel-paris-photo.webp",
+      "subject": "オペラ座周辺",
+      "author": "Pratyeka",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Palais_Garnier_%28Paris%29%2C_Eastern_Exterior_%282014-07-05%2C_Morning%29.jpg",
+      "room": null
+    }
   }
 }

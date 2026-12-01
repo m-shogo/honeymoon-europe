@@ -50,15 +50,34 @@ function rating(h, p) {
   const min = minByCity.get(h.city);
   return score(h, p, min, state.weights);
 }
-function gallery(h) {
-  const photo = h.photos[0];
-  return photo
-    ? `<figure><img class="compare-photo" src="${text(photo.url)}" alt="${text(h.name + ' ' + photo.subject)}" loading="lazy"><figcaption>${link(photo.source, photo.subject + '・' + photo.author)} · ${link(photo.licenseUrl, photo.license)}（WebPに変換）</figcaption></figure>`
-    : `<div class="gallery">${link(h.gallery ?? h.official ?? h.url, '掲載写真を見る')}</div>`;
+function gallery(h, compact = false) {
+  const photo = h.photos[0] ?? h.areaPhoto ?? data.cityPhotos?.[h.city];
+  const official = h.gallery ?? h.official ?? h.url;
+  const nearby = !h.photos.length;
+  if (!photo) return `<div class="gallery">${link(official, '公式写真を見る')}</div>`;
+  const caption = nearby ? `街の写真 · ${photo.subject}` : photo.subject;
+  return `<figure class="hotel-photo${compact ? ' compact-photo' : ''}">
+    <img src="${text(photo.url)}" alt="${text(nearby ? caption : h.name + 'の' + caption)}" loading="lazy">
+    <figcaption><span class="photo-label">${text(caption)}</span>
+    ${!compact ? `<span class="photo-credit"><a href="#photo-credits">写真出典</a></span>` : ''}</figcaption>
+  </figure>`;
+}
+const cityIcons = { venice: '🛶', rome: '🏛', barcelona: '☀', paris: '🗼' };
+const ratingIcons = {
+  '清潔感': '✦', '客室の快適さ': '🛏', '水まわり': '🚿', '朝食': '☕', '観光のしやすさ': '📷',
+  '移動のしやすさ': '🚆', '新婚旅行向き': '♡', '立地': '📍', '高級感': '✧', '客室の広さ': '▣',
+  '防音性': '◔', '設備の新しさ': '✧', '徒歩観光の利便性': '📷', '駅へのアクセス': '🚆'
+};
+function ratingGrid(entries) {
+  if (!entries.length) return '';
+  return `<dl class="ratings">${entries.map(([label, value]) => `<div><dt><span aria-hidden="true">${ratingIcons[label] ?? '•'}</span> ${text(label)}</dt><dd>${text(value)}</dd></div>`).join('')}</dl>`;
 }
 function renderBudget() {
   const b = budgetFor(data, state);
   $('budget-total').textContent = b.nights ? `${b.missing ? '計上済み ' : '合計 '}${yen(b.subtotal)}` : '金額未計上';
+  $('quick-total').textContent = b.nights
+    ? `${b.missing ? '小計' : '合計'} ${yen(b.subtotal)}`
+    : '宿泊費を見る';
   $('budget-stats').textContent = [
     b.missing ? `${b.missing}都市が未計上` : '全都市を計上',
     b.nights ? `1人 ${yen(b.subtotal / 2)} ／ 1泊平均 ${yen(b.subtotal / b.nights)}` : '',
@@ -85,29 +104,34 @@ function hotelCard(h, p) {
   const weighted = rating(h, p);
   const review = h.review ? h.review + (h.reviewCount ? '' : '・件数未確認') : '未確認';
   const planOptions = plansByHotel.get(h.id).map(plan => pick(`${yen(price(plan))} · ${meal(plan)} · ${plan.bed ?? 'ベッド未確認'}`, plan.id, p.id)).join('');
+  const entries = Object.entries(h.ratings);
   const statusOptions = statusLabels.map(s => pick(s, s, status(h))).join('');
   return `<article id="hotel-${h.id}" class="card${current ? ' selected' : ''}">
-    ${gallery(h)}<div class="card-content"><p class="status">${status(h)}${h.rank ? ' · おすすめ ' + h.rank + '位' : ''}${notes.filter(n => n.favorite).length === 2 ? ' · ふたり共通のお気に入り' : ''}</p>
-    <h3>${text(h.name)}</h3><p class="small">${text(h.local)}${h.area ? ' · ' + text(h.area) : ''}</p>
+    <div class="card-media">${gallery(h)}${h.rank ? `<span class="rank">おすすめ <b>${h.rank}</b> 位</span>` : ''}
+${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" data-compare="${h.id}" ${compared.has(h.id) ? 'checked' : ''}> 比較に追加</label>` : ''}</div>
+    <div class="card-content">
+    <div class="card-meta"><span class="status">${status(h)}${notes.filter(n => n.favorite).length === 2 ? ' · 共通の♡' : ''}</span>${h.review ? `<span title="${text(review)}">★ ${text(rate(h))}${h.reviewCount ? `（${h.reviewCount}件）` : ''}</span>` : ''}</div>
+    <h3>${text(h.name)}</h3>
     <p class="price">${shown == null ? '金額未計上' : yen(shown)}</p>
-    <p class="small">${shown == null ? '予約額は上の宿泊費の内訳から入力' : `1室 · ${$('price-mode').value === 'night' ? '1泊平均' : info.nights + '泊分'} · ${h.city === 'venice' ? '入力した予約額' : '提供見積もり'}`}</p>
-    <p>${text(meal(p))} · ${text(p.bed ?? 'ベッド未確認')}${p.note ? '<br>' + text(p.note) : ''}</p>
-    ${h.access ? `<p class="small">${text(h.access.split('・').slice(0, 2).join('・'))}${h.city !== 'venice' ? '（目安）' : ''}</p>` : ''}
-    <p class="small">口コミ ${text(review)}${h.score ? ' ／ 提供資料の総合評価 ' + text(h.score) : ''}</p>
+    <p class="small">${shown == null ? '予約額は宿泊費の内訳から入力' : `1室 · ${$('price-mode').value === 'night' ? '1泊平均' : info.nights + '泊分'} · ${h.city === 'venice' ? '入力した予約額' : '提供見積もり'}`}</p>
+    <ul class="facts"><li>☕ ${text(meal(p))}</li><li>🛏 ${text(p.bed ?? 'ベッド未確認')}</li></ul>
+    ${h.access ? `<p class="small">📍 ${text(h.access.split('・').slice(0, 2).join('・'))}${h.city !== 'venice' ? '（目安）' : ''}</p>` : ''}
+    ${p.note ? `<p class="small plan-note">${text(p.note)}</p>` : ''}
     ${plansByHotel.get(h.id).length > 1 ? `<label>宿泊プラン<select data-plan="${h.id}">${planOptions}</select></label>` : ''}
     <div class="row">
-    ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを予算に入れる'}</button>` : ''}
-    <label><input type="checkbox" data-compare="${h.id}" ${compared.has(h.id) ? 'checked' : ''}> 比較</label>
+    ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを宿泊費に追加'}</button>` : ''}
     </div>
-    ${h.city !== 'venice' ? `<label>検討状況<select data-status="${h.id}">${statusOptions}</select></label>` : ''}
+    ${ratingGrid(entries.slice(0, 7))}
     <details data-details="facts"><summary>客室・立地・評価の詳細</summary>
       <dl><dt>メリット</dt><dd>${text(h.pros)}</dd><dt>気になる点</dt><dd>${text(h.cons)}</dd>
       <dt>住所</dt><dd>${text(h.addr)}</dd><dt>アクセス${h.city === 'venice' ? '（公式）' : '（目安）'}</dt><dd>${text(h.access)}</dd><dt>取消・変更</dt><dd>${conditions(p)}</dd>
       <dt>面積・バスタブ・ツイン確約</dt><dd>${room(p)} ／ ${p.bathtub === true ? 'あり' : '未確認'} ／ ${p.twinConfirmed === true ? '確約' : '未確認'}</dd>
       <dt>重み付き評価</dt><dd>${weighted.value ?? '採点保留'}${weighted.value == null ? '' : '点'} · 根拠のある重み ${weighted.coverage}% · 未確認 ${weighted.missing}項目</dd>
-      ${Object.entries(h.ratings).map(([k, v]) => `<dt>${k}</dt><dd>${text(v)}</dd>`).join('')}
+
       ${h.facilityNotes ? `<dt>公式の施設情報</dt><dd>${text(h.facilityNotes)} ${link(h.official, '出典')}</dd>` : ''}
       <dt>口コミの出典</dt><dd>${text(h.ratingSource)}${h.reviewAsOf ? ' · ' + text(h.reviewAsOf) : ''}</dd></dl>
+      ${ratingGrid(entries.slice(7))}
+      ${h.city !== 'venice' ? `<label>検討状況<select data-status="${h.id}">${statusOptions}</select></label>` : ''}
     </details>
     <details data-details="notes"><summary>ふたりの評価・メモ</summary>
     ${[0, 1].map(i => `<fieldset><legend>${i + 1}人目</legend>
@@ -115,7 +139,7 @@ function hotelCard(h, p) {
       <label>評価<select data-note="rating" data-person="${i}">${pick('未評価', '', notes[i]?.rating ?? '')}${[1,2,3,4,5].map(n => pick(n + ' / 5', n, notes[i]?.rating)).join('')}</select></label>
       <label>コメント<textarea data-note="comment" data-person="${i}" maxlength="1000" rows="2">${text(notes[i]?.comment ?? '')}</textarea></label>
     </fieldset>`).join('')}</details>
-    <div class="row">${link(h.url, 'HIS')}${link(h.official, '公式')}${link(searchMap(query(h)), 'Googleマップ')}<button data-map="${h.id}">周辺の経路</button></div>
+    <div class="row">${link(h.url, 'HIS')}${link(h.gallery ?? h.official, '公式写真')}${link(searchMap(query(h)), 'Googleマップ')}<button data-map="${h.id}">周辺の経路</button></div>
     </div>
   </article>`;
 }
@@ -143,7 +167,7 @@ function renderCards(focus) {
   setCompareCount();
 }
 function setCompareCount() {
-  $('compare-count').textContent = `比較 ${compared.size}件（2〜4件選択）`;
+  $('compare-count').textContent = compared.size ? `比較中 ${compared.size}件 / 4件` : '比較したいホテルを選択';
   $('compare-open').disabled = compared.size < 2;
 }
 function setCity(next) {
@@ -153,6 +177,7 @@ function setCity(next) {
     mapHotel = null;
   }
   city = next;
+  document.body.dataset.city = next;
   const c = data.cities[city];
   $('city-name').textContent = c.label;
   $('city-stay').textContent = c.stay.map(d => d.replace(/^(0)(\d)-(0?)(\d+)$/, '$2/$4')).join('〜') + ` · ${c.nights}泊`;
@@ -195,7 +220,9 @@ function comparison() {
 function renderComparison() {
   const { items, rows } = comparison();
   const visible = rows.filter(([, values]) => !$('differences').checked || new Set(values).size > 1);
-  $('compare-table').innerHTML = `<table><thead><tr><th scope="col">比較項目</th>${items.map(({h}) => `<th scope="col">${gallery(h)}${text(h.name)}</th>`).join('')}</tr></thead>
+  $('compare-table').innerHTML = `<table><thead><tr><th scope="col">比較項目</th>${items.map(({h,p}) => `<th scope="col">${gallery(h, true)}<span class="compare-name">${text(h.name)}</span>
+      <strong class="compare-price">${yen(price(p))}</strong>
+      <button class="primary" data-comparison-pick="${h.id}" ${state.selections[h.city] === p.id ? 'disabled' : ''}>${state.selections[h.city] === p.id ? '宿泊費に追加済み' : 'このプランを追加'}</button></th>`).join('')}</tr></thead>
     <tbody>${visible.map(([label, values]) => `<tr><th scope="row">${text(label)}</th>${values.map(value => `<td>${text(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function choose(h, p, selectedStatus = '選択済み') {
@@ -243,6 +270,14 @@ function bind() {
       }
     }
     if (button.dataset.map) showMap(button.dataset.map);
+    if (button.dataset.comparisonPick) {
+      const h = hotelById.get(button.dataset.comparisonPick);
+      const current = hotelById.get(planById.get(state.selections[h.city])?.hotel);
+      if (current && status(current) === '予約済み' && !confirm('予約済みのプランの記録を変更しますか？')) return;
+      choose(h, activePlan(h));
+      $('comparison').close();
+      update([h.id, '[data-select]']);
+    }
     if (button.dataset.select) {
       const h = hotelById.get(button.dataset.select);
       const p = activePlan(h);
@@ -310,6 +345,10 @@ function bind() {
   $('area-map').addEventListener('toggle', renderMap);
   $('compare-open').addEventListener('click', () => { renderComparison(); $('comparison').showModal(); });
   $('differences').addEventListener('change', renderComparison);
+  $('compare-budget').addEventListener('click', () => $('comparison').close());
+  $('cards').addEventListener('click', event => {
+    if (event.target.closest('.photo-credit a')) $('photo-credits').open = true;
+  });
   $('extras').addEventListener('input', ({target}) => {
     if (!target.validity.valid) return;
     if (target.value === '') delete state.budget[target.dataset.extra];
@@ -385,14 +424,22 @@ async function load() {
   plansByHotel = new Map(data.hotels.map(h => [h.id, data.plans.filter(p => p.hotel === h.id)]));
   state = restore(saved(key), data);
   minByCity = new Map(budgetFor(data, state).rows.map(r => [r.city, r.minimum]));
-  $('cities').innerHTML = Object.entries(data.cities).map(([id, c]) => `<button data-city="${id}">${c.label}</button>`).join('');
+  $('cities').innerHTML = Object.entries(data.cities).map(([id, c]) => `<button data-city="${id}"><span aria-hidden="true">${cityIcons[id]}</span> ${c.label}</button>`).join('');
   $('presets').innerHTML = Object.entries(data.presets).map(([name, plans]) => {
     const total = plans.reduce((acc, id) => acc + planById.get(id).price, 0);
     return `<button data-preset="${name}" title="ヴェネツィアを除く3都市の見積もり">${name} · ${yen(total)}</button>`;
   }).join('') + '<span>プリセットはヴェネツィアを除く3都市の候補です。</span>';
   $('filters').innerHTML = Object.entries(filterLabels).map(([k, label]) => `<label><input type="checkbox" value="${k}"> ${label}</label>`).join('');
+  const credits = [
+    { subject: '表紙・ヴェネツィアの大運河', author: 'Didier Descouens', license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg' },
+    ...Object.values(data.cityPhotos ?? {}),
+    ...data.hotels.flatMap(h => h.areaPhoto ? [h.areaPhoto] : []),
+    ...data.hotels.flatMap(h => h.photos.map(photo => ({ ...photo, subject: h.name + '・' + photo.subject })))
+  ];
+  $('photo-credit-list').innerHTML = credits.map(photo => `<li>${link(photo.source, photo.subject + ' ／ ' + photo.author)} · ${link(photo.licenseUrl, photo.license)}（表示用に縮小・トリミング）</li>`).join('');
   renderInputs(); renderBudget(); bind();
-  setCity(new URLSearchParams(location.search).get('city') ?? 'venice');
+  setCity(new URLSearchParams(location.search).get('city') ?? 'rome');
   if (!city) setCity('venice');
   $('load-status').hidden = true;
 }
