@@ -532,3 +532,14 @@ html:has(#hotel-photo-dialog[open]) { overflow: hidden; }
   .photo-dialog-scroll { padding-bottom: calc(.85rem + env(safe-area-inset-bottom)); }
   .photo-stage img { height: clamp(12rem, 34dvh, 23rem); }
 }
+
+.photo-swipe-hint { color: var(--muted); font-size: .85rem; margin-bottom: .35rem; }
+.photo-strip { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.photo-strip .photo-stage { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.photo-controls { margin-top: .3rem; }
+.photo-links button { min-height: 44px; font-weight: 700; border-color: var(--city); }
+.photo-links small { display: block; font-size: .72rem; }
+#photo-preview-panel { margin-top: .6rem; }
+.photo-preview-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem .65rem; }
+.photo-preview-heading a { font-size: .8rem; }
+#photo-preview { width: 100%; height: min(55dvh, 32rem); background: white; border: 1px solid var(--line); border-radius: .5rem; margin-top: .35rem; }

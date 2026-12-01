@@ -65,64 +65,94 @@ function gallery(h, compact = false) {
 }
 
 let photoHotel, photoIndex = 0, photoTrigger;
-function paintHotelPhoto() {
-  const photo = photoHotel.photos[photoIndex];
-  const image = $('hotel-photo-full');
-  image.src = photo.url;
-  image.alt = `${photoHotel.name}・${photo.subject}`;
-  $('photo-caption').innerHTML = `<strong>${text(photo.subject)}</strong> · ${link(photo.source, photo.author)} · ${link(photo.licenseUrl, photo.license)}`;
-  $('photo-position').textContent = `${photoIndex + 1} / ${photoHotel.photos.length}`;
-  $('photo-prev').disabled = photoIndex === 0;
-  $('photo-next').disabled = photoIndex === photoHotel.photos.length - 1;
-  $('photo-thumbs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.photoIndex) === photoIndex)));
+function paintPhotoPosition(index) {
+  if (index === photoIndex && $('photo-position').textContent) return;
+  photoIndex = index;
+  $('photo-position').textContent = `${index + 1} / ${photoHotel.photos.length}`;
+  $('photo-prev').disabled = index === 0;
+  $('photo-next').disabled = index === photoHotel.photos.length - 1;
+  $('photo-thumbs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.photoIndex) === index)));
+}
+function scrollToHotelPhoto(index) {
+  const strip = $('hotel-photo-strip');
+  const slide = strip.children[index];
+  if (!slide) return;
+  const left = slide.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
+  strip.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function openHotelPhotos(button) {
   photoHotel = hotelById.get(button.dataset.hotelPhotos);
   photoTrigger = button;
-  photoIndex = 0;
+  const photos = photoHotel.photos;
+  const strip = $('hotel-photo-strip');
+  $('photo-position').textContent = '';
   $('photo-dialog-title').textContent = photoHotel.name;
-  $('photo-viewer').hidden = !photoHotel.photos.length;
-  $('photo-thumbs').innerHTML = photoHotel.photos.length > 1 ? photoHotel.photos.map((photo, index) => `
+  $('photo-viewer').hidden = !photos.length;
+  $('photo-swipe-hint').hidden = photos.length < 2;
+  strip.innerHTML = photos.map(photo => `<figure class="photo-stage">
+    <img src="${text(photo.url)}" alt="${text(photoHotel.name + '・' + photo.subject)}" loading="lazy">
+    <figcaption><strong>${text(photo.subject)}</strong> · ${link(photo.source, photo.author)} · ${link(photo.licenseUrl, photo.license)}</figcaption>
+  </figure>`).join('');
+  $('photo-thumbs').innerHTML = photos.length > 1 ? photos.map((photo, index) => `
     <button type="button" data-photo-index="${index}"><img src="${text(photo.url)}" alt="" loading="lazy"><span>${text(photo.subject)}</span></button>`).join('') : '';
-  $('photo-thumbs').hidden = photoHotel.photos.length < 2;
-  $('photo-prev').hidden = photoHotel.photos.length < 2;
-  $('photo-next').hidden = photoHotel.photos.length < 2;
-  if (photoHotel.photos.length) paintHotelPhoto();
+  $('photo-thumbs').hidden = photos.length < 2;
+  $('photo-prev').hidden = photos.length < 2;
+  $('photo-next').hidden = photos.length < 2;
+  if (photos.length) paintPhotoPosition(0);
   const galleries = photoHotel.photoLinks ?? [{ label: 'ホテル公式サイト', url: photoHotel.gallery ?? photoHotel.official ?? photoHotel.url }];
-  $('photo-links').innerHTML = galleries.map(({url, label}) => link(url, label)).join('');
-  $('hotel-photo-dialog').showModal();
-  $('hotel-photo-dialog').querySelector('.photo-dialog-scroll').scrollTop = 0;
+  $('photo-links').innerHTML = galleries.map(({url, label, preview}, index) => preview
+    ? `<button type="button" data-photo-preview="${index}" aria-pressed="false">${text(label)} <small>この画面で見る</small></button>`
+    : link(url, label)).join('');
+  const dialog = $('hotel-photo-dialog');
+  dialog.showModal();
+  strip.scrollLeft = 0;
+  dialog.querySelector('.photo-dialog-scroll').scrollTop = 0;
 }
 function bindHotelPhotos() {
   const dialog = $('hotel-photo-dialog');
+  const strip = $('hotel-photo-strip');
+  const preview = $('photo-preview');
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-hotel-photos]');
     if (trigger) openHotelPhotos(trigger);
   });
   $('photo-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    $('hotel-photo-full').removeAttribute('src');
+    preview.removeAttribute('src');
+    $('photo-preview-panel').hidden = true;
     photoTrigger?.focus({ preventScroll: true });
   });
-  function step(delta) {
-    const next = photoIndex + delta;
-    if (next >= 0 && next < photoHotel.photos.length) {
-      photoIndex = next;
-      paintHotelPhoto();
+  strip.addEventListener('scroll', () => {
+    if (!dialog.open || !strip.children.length) return;
+    const left = strip.getBoundingClientRect().left;
+    let nearest = 0;
+    for (let index = 1; index < strip.children.length; index++) {
+      if (Math.abs(strip.children[index].getBoundingClientRect().left - left) <
+          Math.abs(strip.children[nearest].getBoundingClientRect().left - left)) nearest = index;
     }
-  }
-  $('photo-prev').addEventListener('click', () => step(-1));
-  $('photo-next').addEventListener('click', () => step(1));
+    paintPhotoPosition(nearest);
+  }, { passive: true });
+  $('photo-prev').addEventListener('click', () => scrollToHotelPhoto(photoIndex - 1));
+  $('photo-next').addEventListener('click', () => scrollToHotelPhoto(photoIndex + 1));
   $('photo-thumbs').addEventListener('click', event => {
     const button = event.target.closest('[data-photo-index]');
+    if (button) scrollToHotelPhoto(Number(button.dataset.photoIndex));
+  });
+  $('photo-links').addEventListener('click', event => {
+    const button = event.target.closest('[data-photo-preview]');
     if (!button) return;
-    photoIndex = Number(button.dataset.photoIndex);
-    paintHotelPhoto();
+    const source = photoHotel.photoLinks[Number(button.dataset.photoPreview)];
+    $('photo-links').querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    $('photo-preview-label').textContent = source.label + ' · ホテル公式サイト';
+    $('photo-preview-source').href = source.url;
+    preview.src = source.url;
+    $('photo-preview-panel').hidden = false;
+    $('photo-preview-panel').scrollIntoView({ block: 'nearest' });
   });
   dialog.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if ($('photo-viewer').hidden || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
-    step(event.key === 'ArrowLeft' ? -1 : 1);
+    scrollToHotelPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 }
 const cityIcons = { venice: '🛶', rome: '🏛', barcelona: '☀', paris: '🗼' };

@@ -243,7 +243,8 @@
       "photoLinks": [
         {
           "label": "客室・スイート",
-          "url": "https://www.starhotels.com/en/our-hotels/metropole-rome/rooms/"
+          "url": "https://www.starhotels.com/en/our-hotels/metropole-rome/rooms/",
+          "preview": true
         },
         {
           "label": "デラックス客室",
@@ -544,11 +545,13 @@
       "photoLinks": [
         {
           "label": "客室・スイート一覧",
-          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/"
+          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/",
+          "preview": true
         },
         {
           "label": "クラシックツイン・浴室",
-          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/classic-twin-or-matrimonial/"
+          "url": "https://www.rogerdelluria.com/en/hotel/rooms-and-suites/classic-twin-or-matrimonial/",
+          "preview": true
         }
       ],
       "locationArea": "アシャンプラ地区・グラシア通り方面"
@@ -636,7 +639,8 @@
       "photoLinks": [
         {
           "label": "客室・テラス・プール",
-          "url": "https://grupotel.com/en/hotels/barcelona/barcelona/gran-via-678?hotel_id=37&isOnlyAdults=0"
+          "url": "https://grupotel.com/en/hotels/barcelona/barcelona/gran-via-678?hotel_id=37&isOnlyAdults=0",
+          "preview": true
         }
       ],
       "locationArea": "アシャンプラ地区・グラン・ビア沿い"
@@ -1022,7 +1026,8 @@
       "photoLinks": [
         {
           "label": "客室・館内・屋上のギャラリー",
-          "url": "https://nh-collection-barcelona-gran-hotel-calderon.firstview.us/en/imagenes-multimedia"
+          "url": "https://nh-collection-barcelona-gran-hotel-calderon.firstview.us/en/imagenes-multimedia",
+          "preview": true
         },
         {
           "label": "公式の客室・設備案内",
@@ -1138,7 +1143,8 @@
       "photoLinks": [
         {
           "label": "客室・タイプ別",
-          "url": "https://paris-hotel-lautrec.com/en/rooms.html"
+          "url": "https://paris-hotel-lautrec.com/en/rooms.html",
+          "preview": true
         },
         {
           "label": "ホテル・館内",

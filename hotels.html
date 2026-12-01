@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-photo-gallery">
-<script type="module" src="assets/hotels.js?v=20261201-photo-gallery"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-photo-scroll">
+<script type="module" src="assets/hotels.js?v=20261201-photo-scroll"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -125,13 +125,18 @@
 </div>
 <div class="photo-dialog-scroll">
 <section id="photo-viewer" aria-label="掲載写真">
-<figure class="photo-stage"><img id="hotel-photo-full" alt=""><figcaption id="photo-caption"></figcaption></figure>
+<p id="photo-swipe-hint" class="photo-swipe-hint">← 横にスワイプして写真を見る →</p>
+<div id="hotel-photo-strip" class="photo-strip" tabindex="0" aria-label="ホテル写真を横にスクロール"></div>
 <div class="photo-controls"><button type="button" id="photo-prev">← 前の写真</button><span id="photo-position" aria-live="polite"></span><button type="button" id="photo-next">次の写真 →</button></div>
 <div id="photo-thumbs" class="photo-thumbs" role="group" aria-label="写真を選ぶ"></div>
 </section>
 <section class="photo-external" aria-labelledby="photo-external-title">
-<h3 id="photo-external-title">公式サイトの写真</h3>
+<h3 id="photo-external-title">客室・浴室などの公式写真</h3>
 <div id="photo-links" class="photo-links"></div>
+<div id="photo-preview-panel" hidden>
+<p class="photo-preview-heading"><strong id="photo-preview-label"></strong><a id="photo-preview-source" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a></p>
+<iframe id="photo-preview" title="ホテルの公式写真ページ" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+</div>
 <p id="photo-external-note">同じホテルでも部屋タイプで設備や内装が違います。見積もりの客室名と公式写真を照らし合わせてください。</p>
 </section>
 </div>
