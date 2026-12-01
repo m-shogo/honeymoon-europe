@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { amount, budgetFor, matches, restore, score, weights } from '../assets/hotels-core.mjs';
+import { amount, budgetFor, matches, restore, score, weights, recommendHotels } from '../assets/hotels-core.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../data/hotels.json', import.meta.url)));
 const hotel = id => data.hotels.find(h => h.id === id);
@@ -58,4 +58,15 @@ test('保存した選択・メモを復元し、不正な選択や金額を除�
   assert.deepEqual(state.checks, [1]);
   assert.deepEqual(restore(JSON.parse(JSON.stringify(state)), data), state);
   assert.equal(amount(Number.NaN), null);
+});
+
+test('診断は都市ごとに提案し、清潔さと予約条件の希望を反映', () => {
+  const answers = { priorities: ['clean'], budget: 'balance', italy: 'balanced', spain: 'balanced', france: 'balanced' };
+  const base = recommendHotels(data, answers);
+  assert.deepEqual(base.map(({city, plan}) => [city, plan.id]), [['rome', 'santina-base'], ['barcelona', 'moritz'], ['paris', 'horset']]);
+  const flexible = recommendHotels(data, { ...answers, avoidFixed: true });
+  assert.equal(flexible[1].plan.id, 'grupotel');
+  assert.ok(flexible.every(({plan}) => plan.cancellable !== false));
+  assert.equal(recommendHotels(data, { ...answers, priorities: ['clean', 'breakfast'] })[2].plan.id, 'horset');
+  assert.equal(recommendHotels(data, { ...answers, italy: 'stay' })[0].plan.id, 'metropole-his');
 });

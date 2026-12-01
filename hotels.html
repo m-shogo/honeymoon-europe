@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-overseas">
-<script type="module" src="assets/hotels.js?v=20261201-overseas"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-quiz">
+<script type="module" src="assets/hotels.js?v=20261201-quiz"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -17,6 +17,7 @@
 <p class="departure">2027年1月31日出発予定</p>
 <h1>ふたりのホテル選び</h1>
 <p>ホテルを選んで比較し、各都市のプランを宿泊費に追加。</p>
+<a class="quiz-jump" href="#hotel-quiz">💌 国別のホテルタイプ診断へ ↓</a>
 </section>
 <section aria-labelledby="list-title">
 <h2 id="list-title">🏨 都市別のホテル</h2>
@@ -61,6 +62,34 @@
 <label class="button" for="import">JSONを読み込む</label><input id="import" type="file" accept=".json,application/json">
 </div>
 <p id="notice" role="status"></p>
+</section>
+<section class="controls quiz" id="hotel-quiz" aria-labelledby="quiz-title">
+<h2 id="quiz-title">💌 ふたりのホテルタイプ診断</h2>
+<p>気になることを選ぶと、国ごとの旅のタイプと、おすすめの宿泊プランが出ます。ふたりで相談しながら選べます。</p>
+<form id="quiz-form">
+<fieldset>
+<legend>気になること・あったら嬉しいもの</legend>
+<div class="quiz-options">
+<label><input type="checkbox" name="priority" value="clean" checked> 🧼 清潔な浴室・寝具、湿気や臭い</label>
+<label><input type="checkbox" name="priority" value="arrival"> 🌙 夜の帰り道・入口までの移動</label>
+<label><input type="checkbox" name="priority" value="amenities"> 🪞 ドライヤー・ヘアケア・鏡</label>
+<label><input type="checkbox" name="priority" value="quiet"> 🤫 静かに眠れる部屋</label>
+<label><input type="checkbox" name="priority" value="twin"> 🛏 ツインベッド</label>
+<label><input type="checkbox" name="priority" value="breakfast"> ☕ 朝食付き</label>
+<label><input type="checkbox" name="priority" value="privacy"> 🚿 浴室のプライバシー・身支度のしやすさ</label>
+<label><input type="checkbox" name="priority" value="pharmacy"> 🛍 生理用品を買える店・薬局</label>
+<label><input type="checkbox" name="avoidFixed" value="yes"> 📅 取消変更不可の見積もりを外す</label>
+</div>
+</fieldset>
+<div class="quiz-preferences">
+<label>宿泊費の考え方<select name="budget"><option value="balance">予算と快適さのバランス</option><option value="save">費用を抑えたい</option><option value="comfort">快適さを優先したい</option></select></label>
+<label>🇮🇹 イタリアの気分<select name="italy"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
+<label>🇪🇸 スペインの気分<select name="spain"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
+<label>🇫🇷 フランスの気分<select name="france"><option value="balanced">街歩きとホテルの両方</option><option value="arrival">移動を身軽に</option><option value="quiet">静かな部屋でひと休み</option><option value="stay">ホテル時間も楽しむ</option></select></label>
+</div>
+<button type="submit" class="primary">診断結果を見る</button>
+</form>
+<div id="quiz-results" hidden tabindex="-1"></div>
 </section>
 <details class="controls" id="photo-credits"><summary>写真の出典</summary><ul id="photo-credit-list"></ul></details>
 <div id="load-status" role="status">ホテル候補を読み込み中…</div>

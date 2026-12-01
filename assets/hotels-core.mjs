@@ -81,3 +81,35 @@ export function score(h, plan, minimum, preferences) {
   return { value: used && used >= total / 2 && known.length >= 2 ? Math.round(known.reduce((sum, i) => sum + values[i] * active[i], 0) / used) : null,
     missing: values.filter(v => !Number.isFinite(v)).length, coverage: total ? Math.round(100 * used / total) : 0 };
 }
+
+// A preference score for the questionnaire. It does not rate personal safety.
+export function recommendHotels(data, answers) {
+  const priorities = new Set(answers.priorities);
+  const country = { rome: 'italy', barcelona: 'spain', paris: 'france' };
+  const supportedAmenities = new Set(['ROM00800', 'BCN00281']);
+  return Object.entries(country).map(([city, countryId]) => {
+    const hotels = data.hotels.filter(hotel => hotel.city === city
+      && (!priorities.has('clean') || hotel.guestReview.cleanliness >= 8));
+    const options = data.plans.filter(plan => plan.price != null && hotels.some(hotel => hotel.id === plan.hotel)
+      && (!answers.avoidFixed || plan.cancellable !== false));
+    const minimum = Math.min(...options.map(plan => plan.price));
+    const ranked = options.map(plan => {
+      const hotel = hotels.find(candidate => candidate.id === plan.hotel);
+      const mood = answers[countryId];
+      const cleanliness = hotel.guestReview.cleanliness;
+      let score = cleanliness * (priorities.has('clean') ? 10 : 5);
+      if (hotel.guestReview.firstChoice) score += 3;
+      if (answers.budget === 'save') score += 35 * minimum / plan.price;
+      else if (answers.budget === 'balance') score += 12 * minimum / plan.price;
+      if (priorities.has('amenities') && supportedAmenities.has(hotel.id)) score += 5;
+      if (priorities.has('breakfast')) score += plan.breakfast === true ? 14 : plan.breakfast === false ? -5 : 0;
+      if (priorities.has('twin')) score += plan.twinConfirmed === true ? 18 : plan.bed?.includes('ツイン') ? 9 : -9;
+      if ((priorities.has('arrival') || mood === 'arrival') && hotel.access) score += 3;
+      if ((priorities.has('arrival') || mood === 'arrival') && ['ROM00800', 'ROM00067', 'BCN00281', 'PAR00267', 'PAR00120'].includes(hotel.id)) score += 3;
+      if ((priorities.has('quiet') || mood === 'quiet') && ['ROM00070', 'BCN00281', 'PAR00267'].includes(hotel.id)) score += 7;
+      if (mood === 'stay' && ['ROM00070', 'BCN00154', 'BCN00251', 'BCN00191', 'PAR00267'].includes(hotel.id)) score += 9;
+      return { city, hotel, plan, score };
+    }).sort((a, b) => b.score - a.score || a.plan.price - b.plan.price);
+    return ranked[0] ?? { city, hotel: null, plan: null };
+  });
+}

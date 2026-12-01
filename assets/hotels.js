@@ -1,4 +1,4 @@
-import { amount, budgetFor, matches, restore, score, weights } from './hotels-core.mjs';
+import { amount, budgetFor, matches, restore, score, weights, recommendHotels } from './hotels-core.mjs?v=20261201-quiz';
 
 const $ = id => document.getElementById(id);
 const yen = value => value == null ? '未確認' : Math.round(value).toLocaleString('ja-JP') + '円';
@@ -19,6 +19,7 @@ const mapBase = 'https://www.google.com/maps/';
 const searchMap = query => mapBase + 'search/?api=1&query=' + encodeURIComponent(query);
 let data, state, hotelById, planById, plansByHotel, minByCity, city, mapHotel;
 const compared = new Set();
+let quizSelection = [];
 
 function saved(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
@@ -157,6 +158,10 @@ ${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" da
     ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを宿泊費に追加'}</button>` : ''}
     </div>
     ${guestReviewCard(h.guestReview, h)}
+    <details data-details="room-care"><summary>🪞 アメニティ・身支度</summary>
+      ${h.roomCare ? `<p>${text(h.roomCare.note)} ${link(h.roomCare.url, '出典')}</p>` : '<p>この見積もりで使えるアメニティは未確認です。</p>'}
+      <p>確認したいもの：ドライヤーの風量、コンディショナー、鏡と照明、浴室の扉・鍵、必要なものを買える店。</p>
+    </details>
     ${ratingGrid(entries.slice(0, 7))}
     <details data-details="facts"><summary>客室・立地・評価の詳細</summary>
       <dl><dt>メリット</dt><dd>${text(h.pros)}</dd><dt>気になる点</dt><dd>${text(h.cons)}</dd>
@@ -308,7 +313,81 @@ function saveNote(target) {
   n[k] = k === 'favorite' ? target.checked : k === 'rating' ? Number(target.value) || null : target.value;
   save();
 }
+const quizCountries = [
+  ['italy', '🇮🇹 イタリア', '街を巡って、部屋でひと息タイプ'],
+  ['spain', '🇪🇸 スペイン', '街歩きと心地よい休息タイプ'],
+  ['france', '🇫🇷 フランス', '観光もふたり時間も楽しむタイプ']
+];
+const moodTitles = { arrival: '身軽に街を楽しむタイプ', quiet: '静かな部屋で充電するタイプ', stay: 'ホテル時間も楽しむタイプ' };
+
+function runQuiz(event) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const priorities = form.getAll('priority');
+  const answers = Object.fromEntries(form.entries());
+  answers.priorities = priorities;
+  quizSelection = recommendHotels(data, answers);
+  const total = quizSelection.reduce((sum, item) => sum + (item.plan?.price ?? 0), 0);
+  const selectedCount = quizSelection.filter(item => item.plan).length;
+  const venice = hotelById.get('VCE00570');
+  const venicePrice = state.budget.venice;
+  const checks = [
+    priorities.includes('arrival') && '夜に到着する日は、駅やタクシー降車地点から入口までの道と、遅い時間の受付を確認。行きやすさはルートの目安です。',
+    (priorities.includes('quiet') || quizCountries.some(([id]) => answers[id] === 'quiet')) && '通り側・中庭側、エレベーターやバーからの距離、客室の防音を確認。',
+    priorities.includes('privacy') && '客室写真で浴室の扉・鍵、すりガラスや透け方、着替えのスペース、鏡・照明を確認。',
+    priorities.includes('pharmacy') && '日中・夜間の薬局やスーパー、必要な生理用品の在庫と営業を確認。肌に合うものは日本から持参する選択肢も。',
+    priorities.includes('amenities') && 'ドライヤーの風量、コンディショナー、拡大鏡、バスローブが希望の客室で提供されるか確認。'
+  ].filter(Boolean);
+  const result = $('quiz-results');
+  result.innerHTML = `<h3>ふたりの旅に合いそうなプラン</h3>
+    <div class="quiz-country-grid">${quizCountries.map(([id, country, fallback], index) => {
+      const { city, hotel, plan } = quizSelection[index];
+      return `<article class="quiz-country"><p class="eyebrow">${country}</p><h4>${moodTitles[answers[id]] ?? fallback}</h4>
+        ${id === 'italy' ? `<p><strong>ヴェネツィア・予約済み</strong> ${text(venice.name)}</p><p class="small">${text(venice.roomCare.note)} ${link(venice.roomCare.url, '公式客室案内')}</p>` : ''}
+        ${hotel ? `<p><strong>${text(data.cities[city].label)} · ${text(hotel.name)}</strong></p>
+          <p class="quiz-amount">${yen(plan.price)} <small>ふたり分・見積もり</small></p>
+          <p>清潔さ ${cleanlinessRating(hotel.guestReview.cleanliness)} · ${text(meal(plan))} · ${text(plan.bed ?? 'ベッド未確認')}</p>
+          <p>${text(hotel.guestReview.good)}</p>
+          <p class="small">${text(hotel.guestReview.caution)}</p>
+          ${priorities.includes('twin') && plan.twinConfirmed !== true ? '<p class="small">ツイン希望の場合は確約を確認。</p>' : ''}
+          ${plan.cancellable === null ? '<p class="small">取消条件は未確認。</p>' : plan.cancellable === false ? '<p class="small">この見積もりは取消変更不可。</p>' : ''}
+          ${priorities.includes('amenities') ? `<p class="small">${text(hotel.roomCare?.note ?? '客室のアメニティは未確認。')} ${link(hotel.roomCare?.url, '出典')}</p>` : ''}
+          <p class="small">${link(hotel.url ?? hotel.official, 'ホテルの詳細')} · ${reviewLinks(hotel.guestReview)}</p>`
+          : '<p>選んだ条件に合う見積もりがありません。</p>'}
+      </article>`;
+    }).join('')}</div>
+    ${checks.length ? `<h4>予約前にふたりで確認</h4><ul>${checks.map(check => `<li>${text(check)}</li>`).join('')}</ul>` : ''}
+    <p class="quiz-amount">${selectedCount === quizSelection.length && venicePrice != null ? '見積もり合計' : '見積もり小計'} ${yen(total + (venicePrice ?? 0))}</p>
+    ${venicePrice == null ? '<p class="small">ヴェネツィアの予約額は未入力。上の小計に含まれません。</p>' : ''}
+    <p class="small">口コミの清潔さ、選んだ条件、旅の気分、見積もり価格を使った候補です。${priorities.includes('clean') ? ' 清潔さ重視では、口コミ評価が8点未満の候補を外しています。' : ''}口コミは宿泊者の体験で、客室や周辺の状況は確認が必要です。</p>
+    <button type="button" class="primary" id="quiz-apply" ${selectedCount ? '' : 'disabled'}>この候補を宿泊費に入れる</button> <a href="#budget">宿泊費を見る ↑</a>
+    <p id="quiz-applied" role="status"></p>`;
+  result.hidden = false;
+  result.focus();
+}
+
+function applyQuiz() {
+  const choices = quizSelection.filter(({plan}) => plan);
+  if (choices.some(({city, plan}) => {
+    const current = planById.get(state.selections[city]);
+    return current && current.id !== plan.id && status(hotelById.get(current.hotel)) === '予約済み';
+  }) && !confirm('予約済みとして入力した都市のプランを変更しますか？')) return;
+  for (const { city, hotel, plan } of choices) {
+    if (state.selections[city] !== plan.id) choose(hotel, plan);
+  }
+  update();
+  $('quiz-applied').textContent = '宿泊費に反映しました。';
+}
+
 function bind() {
+  $('quiz-form').addEventListener('submit', runQuiz);
+  $('quiz-form').addEventListener('change', () => {
+    $('quiz-results').hidden = true;
+    quizSelection = [];
+  });
+  $('quiz-results').addEventListener('click', event => {
+    if (event.target.closest('#quiz-apply')) applyQuiz();
+  });
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;

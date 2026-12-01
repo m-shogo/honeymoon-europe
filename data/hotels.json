@@ -110,6 +110,10 @@
             "url": "https://www.hoteles.com/en/ho111939/chc-continental-bw-premier-collection-by-best-western-venice-italy/"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式案内では暖房・空調・セーフティボックスあり。階段のみで行く客室もあるため、予約した部屋へのエレベーター利用を確認。",
+        "url": "https://www.hotelcontinentalvenice.com/en/rooms-hotel-venice-canal-grande/"
       }
     },
     {
@@ -227,6 +231,10 @@
             "url": "https://www.hotelroyalsantina.com/en/rooms/"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式FAQにドライヤー、コンディショナー、拡大鏡、バスローブ、スリッパを掲載。歯ブラシ・歯磨き粉は希望時に無料。",
+        "url": "https://www.hotelroyalsantina.com/en/faq/"
       }
     },
     {
@@ -285,6 +293,10 @@
         "firstChoice": false,
         "honeymoon": "清潔さの評価はローマ上位と僅差。Expediaにもきれいな客室と浴室を評価する声。寝具を分けたいなら、提供見積もりのツインが確約かを先に確認。",
         "moreSources": []
+      },
+      "roomCare": {
+        "note": "宿泊者にドライヤー、コンディショナー、スリッパがあったとの声。予約する部屋での提供は要確認。",
+        "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d203093-Reviews-or80-Best_Western_Plus_Hotel_Universo-Rome_Lazio.html"
       }
     },
     {
@@ -478,6 +490,10 @@
             "url": "https://www.kayak.com/Barcelona-Hotels-Grupotel-Gran-Via-678.314432.ksp"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式のテラス付き客室にはバスローブとスリッパ付きのプランがあります。今回の見積もりに付くかは要確認。",
+        "url": "https://grupotel.com/en/hotels/barcelona/barcelona/gran-via-678?hotel_id=37&isOnlyAdults=0"
       }
     },
     {
@@ -540,6 +556,10 @@
             "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式の客室案内にドライヤー、拡大鏡、バスローブ、スリッパ、セーフティボックスを掲載。高出力ドライヤーは受付で案内。",
+        "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/standard-room-extra-bed-13180/"
       }
     },
     {
@@ -832,6 +852,10 @@
             "url": "https://www.expedia.com/Paris-Hotels-Hotel-Victoria-Paris.h14777624.Hotel-Information"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式客室案内ではドライヤーはリクエスト制。室内常備が必要なら事前確認。",
+        "url": "https://hotelvictoriaparis.com/en/rooms.html"
       }
     },
     {
@@ -924,6 +948,10 @@
             "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
           }
         ]
+      },
+      "roomCare": {
+        "note": "公式にツイン客室と浴室の写真あり。中庭側を希望できるか、ドライヤーやヘアケア用品は対象客室で何が付くかを確認。",
+        "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
       }
     }
   ],
