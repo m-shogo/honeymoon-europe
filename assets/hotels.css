@@ -543,3 +543,29 @@ html:has(#hotel-photo-dialog[open]) { overflow: hidden; }
 .photo-preview-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem .65rem; }
 .photo-preview-heading a { font-size: .8rem; }
 #photo-preview { width: 100%; height: min(55dvh, 32rem); background: white; border: 1px solid var(--line); border-radius: .5rem; margin-top: .35rem; }
+
+.city-booking-status { display: block; margin: .16rem 0 0; font-size: .7rem; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.city-booking-status[data-booking-status=booked] { color: #087459; }
+.city-booking-status[data-booking-status=selected] { color: var(--city); }
+.cities button[aria-pressed=true] .city-booking-status { color: #fff; }
+.city-plan-summary:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .45rem .75rem; padding: .55rem .75rem; margin: -.25rem 0 .7rem;
+  border: 1px solid var(--line); border-radius: .65rem; background: var(--soft);
+}
+.city-plan-summary small, .city-plan-summary strong { display: block; }
+.city-plan-summary span { font-size: .85rem; }
+.plan-check-open { border-color: var(--city); color: var(--city); font-weight: 900; font-size: .9rem; min-height: 44px; margin-top: .35rem; }
+.plan-check-open span { margin-inline-start: .3rem; font-variant-numeric: tabular-nums; }
+#plan-check-dialog { width: min(calc(100% - 2rem), 35rem); padding: 0; }
+.plan-check-content { padding: .8rem; }
+#plan-check-summary { font-weight: 700; margin-bottom: .22rem; }
+#plan-check-list { display: grid; gap: .4rem; margin-block: .65rem; }
+#plan-check-list label { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: .35rem .55rem; background: var(--cream); border-radius: .4rem; cursor: pointer; }
+#plan-check-list label:has(:checked) { background: var(--soft); }
+#plan-check-text { width: 100%; margin-top: .35rem; }
+#plan-check-notice { margin-top: .25rem; font-size: .88rem; }
+@media (max-width: 42rem) {
+  #plan-check-dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 100%; margin: 0; border-radius: 1rem 1rem 0 0; }
+  .plan-check-content { padding-bottom: calc(.85rem + env(safe-area-inset-bottom)); }
+}

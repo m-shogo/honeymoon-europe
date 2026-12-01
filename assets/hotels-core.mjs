@@ -3,13 +3,22 @@ export const weights = {
   '新婚旅行らしい高級感': 15, '予約条件・ベッド確約': 10, '朝食': 5
 };
 
+export const bookingChecks = {
+  stay: '宿泊日・人数と、最終支払額',
+  bed: '客室名・ベッド構成の確約',
+  cancel: '取消・変更の期限と手数料',
+  included: '朝食・宿泊税・現地支払い',
+  bathroom: '浴室の状態・客室の静かさ',
+  arrival: '到着予定時刻・入口までの移動'
+};
+
 export function amount(value) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 999999999 ? value : null;
 }
 
 export function restore(raw, data) {
   const safe = raw && typeof raw === 'object' ? raw : {};
-  const state = { selections: {}, plans: {}, notes: {}, statuses: {}, budget: {}, checks: [], weights: { ...weights } };
+  const state = { selections: {}, plans: {}, notes: {}, statuses: {}, budget: {}, checks: [], planChecks: {}, weights: { ...weights } };
   const statuses = ['候補', '保留', '選択済み', '予約済み', '見送り'];
   for (const h of data.hotels) {
     const plans = data.plans.filter(p => p.hotel === h.id);
@@ -22,6 +31,12 @@ export function restore(raw, data) {
       rating: [1, 2, 3, 4, 5].includes(notes[i]?.rating) ? notes[i].rating : null,
       comment: typeof notes[i]?.comment === 'string' ? notes[i].comment.slice(0, 1000) : ''
     }));
+  }
+  for (const plan of data.plans) {
+    const checked = safe.planChecks?.[plan.id];
+    if (!Array.isArray(checked)) continue;
+    const valid = Object.keys(bookingChecks).filter(id => checked.includes(id));
+    if (valid.length) state.planChecks[plan.id] = valid;
   }
   for (const k of ['venice', 'breakfast', 'tax', 'flight', 'rail', 'sights', 'food']) {
     if (amount(safe.budget?.[k]) !== null) state.budget[k] = safe.budget[k];

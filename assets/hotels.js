@@ -1,4 +1,4 @@
-import { amount, budgetFor, matches, restore, score, weights, recommendHotels, valueForMoney } from './hotels-core.mjs?v=20261201-photo-gallery';
+import { amount, budgetFor, matches, restore, score, weights, recommendHotels, valueForMoney, bookingChecks } from './hotels-core.mjs?v=20261201-booking-checks';
 
 const $ = id => document.getElementById(id);
 const yen = value => value == null ? '未確認' : Math.round(value).toLocaleString('ja-JP') + '円';
@@ -221,8 +221,90 @@ function guestReviewCard(review, hotel) {
     </details>
   </section>`;
 }
+function checkCount(plan) {
+  return state.planChecks[plan.id]?.length ?? 0;
+}
+function checkButton(plan) {
+  return `<button type="button" class="plan-check-open" data-plan-check="${plan.id}" aria-haspopup="dialog">✓ 予約前チェック <span data-plan-check-count="${plan.id}">${checkCount(plan)}/${Object.keys(bookingChecks).length}</span></button>`;
+}
+function renderCityProgress() {
+  for (const button of $('cities').querySelectorAll('button')) {
+    const plan = planById.get(state.selections[button.dataset.city]);
+    const hotel = hotelById.get(plan?.hotel);
+    const label = !hotel ? '未選択' : status(hotel) === '予約済み' ? '予約済み' : '見積もり選択済み';
+    const badge = button.querySelector('.city-booking-status');
+    badge.textContent = label;
+    badge.dataset.bookingStatus = !hotel ? 'empty' : label === '予約済み' ? 'booked' : 'selected';
+  }
+  if (!city) return;
+  const plan = planById.get(state.selections[city]);
+  const hotel = hotelById.get(plan?.hotel);
+  const summary = $('city-plan-summary');
+  summary.hidden = !plan;
+  if (!plan) return;
+  const booked = status(hotel) === '予約済み';
+  summary.innerHTML = `<div><small>${booked ? '予約済みのホテル' : '比較中の選択プラン'}</small><strong>${text(hotel.name)}</strong>
+    <span>${price(plan) == null ? '予約額未入力' : yen(price(plan)) + (plan.id === 'venice-booked' ? '' : ' · 見積もり')}</span></div>${checkButton(plan)}`;
+}
+
+let checkedPlan, checkTrigger;
+function updateCheckProgress() {
+  const total = Object.keys(bookingChecks).length;
+  $('plan-check-progress').textContent = `${checkCount(checkedPlan)} / ${total} 項目を確認済み`;
+  $('plan-check-copy').disabled = checkCount(checkedPlan) === total;
+  document.querySelectorAll(`[data-plan-check-count="${checkedPlan.id}"]`).forEach(el => {
+    el.textContent = `${checkCount(checkedPlan)}/${total}`;
+  });
+}
+function openPlanCheck(trigger) {
+  checkedPlan = planById.get(trigger.dataset.planCheck);
+  checkTrigger = trigger;
+  const hotel = hotelById.get(checkedPlan.hotel);
+  const stay = data.cities[hotel.city].stay.map(date => date.replace('-', '/')).join('〜');
+  $('plan-check-title').textContent = hotel.name;
+  $('plan-check-summary').textContent = `2027年 ${stay} · ${checkedPlan.bed ?? 'ベッド未確認'} · ${price(checkedPlan) == null ? '予約額未入力' : yen(price(checkedPlan))}`;
+  const checked = state.planChecks[checkedPlan.id] ?? [];
+  $('plan-check-list').innerHTML = Object.entries(bookingChecks).map(([id, label]) =>
+    `<label><input type="checkbox" value="${id}" ${checked.includes(id) ? 'checked' : ''}> ${label}</label>`).join('');
+  $('plan-check-notice').textContent = '';
+  $('plan-check-text').hidden = true;
+  updateCheckProgress();
+  $('plan-check-dialog').showModal();
+}
+function bindPlanChecks() {
+  const dialog = $('plan-check-dialog');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-plan-check]');
+    if (trigger) openPlanCheck(trigger);
+  });
+  $('plan-check-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => checkTrigger?.focus({ preventScroll: true }));
+  $('plan-check-list').addEventListener('change', () => {
+    state.planChecks[checkedPlan.id] = Array.from($('plan-check-list').querySelectorAll('input:checked'), input => input.value);
+    save();
+    updateCheckProgress();
+    $('plan-check-text').hidden = true;
+    $('plan-check-notice').textContent = '';
+  });
+  $('plan-check-copy').addEventListener('click', async () => {
+    const checked = state.planChecks[checkedPlan.id] ?? [];
+    const missing = Object.entries(bookingChecks).filter(([id]) => !checked.includes(id)).map(([, label]) => '・' + label);
+    const enquiry = ['ホテルの宿泊プランについて、次の項目を教えてください。', $('plan-check-title').textContent, $('plan-check-summary').textContent, ...missing].join('\n');
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      $('plan-check-notice').textContent = '未確認の質問をコピーしました。';
+    } catch {
+      const field = $('plan-check-text');
+      field.value = enquiry;
+      field.hidden = false;
+      field.select();
+      $('plan-check-notice').textContent = '下の文を選んでコピーできます。';
+    }
+  });
+}
 function renderBudget() {
   const b = budgetFor(data, state);
+  renderCityProgress();
   $('budget-total').textContent = b.nights ? `${b.missing ? '計上済み ' : '合計 '}${yen(b.subtotal)}` : '金額未計上';
   $('quick-total').textContent = b.nights
     ? `${b.missing ? '小計' : '合計'} ${yen(b.subtotal)}`
@@ -271,6 +353,7 @@ ${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" da
     <div class="row">
     ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを宿泊費に追加'}</button>` : ''}
     </div>
+    ${checkButton(p)}
     ${guestReviewCard(h.guestReview, h)}
     <details data-details="room-care"><summary>🪞 アメニティ・身支度</summary>
       ${h.roomCare ? `<p>${text(h.roomCare.note)} ${link(h.roomCare.url, '出典')}</p>` : '<p>この見積もりで使えるアメニティは未確認です。</p>'}
@@ -344,6 +427,7 @@ function setCity(next) {
   $('city-name').textContent = c.label;
   $('city-stay').textContent = c.stay.map(d => d.replace(/^(0)(\d)-(0?)(\d+)$/, '$2/$4')).join('〜') + ` · ${c.nights}泊`;
   $('cities').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.city === city)));
+  renderCityProgress();
   renderCards();
   renderMap();
 }
@@ -569,6 +653,7 @@ function openQuiz(event) {
 function bind() {
   buildQuiz();
   bindHotelPhotos();
+  bindPlanChecks();
   document.querySelectorAll('[data-open-quiz]').forEach(button => button.addEventListener('click', openQuiz));
   $('hotel-quiz').addEventListener('close', () => quizTrigger?.focus({ preventScroll: true }));
   $('quiz-close').addEventListener('click', () => $('hotel-quiz').close());
@@ -771,7 +856,7 @@ async function load() {
   plansByHotel = new Map(data.hotels.map(h => [h.id, data.plans.filter(p => p.hotel === h.id)]));
   state = restore(saved(key), data);
   minByCity = new Map(budgetFor(data, state).rows.map(r => [r.city, r.minimum]));
-  $('cities').innerHTML = Object.entries(data.cities).map(([id, c]) => `<button data-city="${id}"><span aria-hidden="true">${cityIcons[id]}</span> ${c.label}</button>`).join('');
+  $('cities').innerHTML = Object.entries(data.cities).map(([id, c]) => `<button data-city="${id}"><span aria-hidden="true">${cityIcons[id]}</span> ${c.label}<small class="city-booking-status"></small></button>`).join('');
   $('presets').innerHTML = Object.entries(data.presets).map(([name, plans]) => {
     const total = plans.reduce((acc, id) => acc + planById.get(id).price, 0);
     return `<button data-preset="${name}" title="ヴェネツィアを除く3都市の見積もり">${name} · ${yen(total)}</button>`;

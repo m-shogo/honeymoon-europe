@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-photo-scroll">
-<script type="module" src="assets/hotels.js?v=20261201-photo-scroll"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-booking-checks">
+<script type="module" src="assets/hotels.js?v=20261201-booking-checks"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -26,6 +26,7 @@
 <div id="cities" class="row cities" role="group" aria-label="都市を選択"></div>
 <button type="button" class="city-quiz-cta" id="city-quiz-cta" data-open-quiz aria-haspopup="dialog">💌 選んだ街のホテル診断 <span aria-hidden="true">→</span></button>
 </div>
+<div id="city-plan-summary" class="city-plan-summary"></div>
 <div class="list-head">
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
 <div class="row">
@@ -139,6 +140,17 @@
 </div>
 <p id="photo-external-note">同じホテルでも部屋タイプで設備や内装が違います。見積もりの客室名と公式写真を照らし合わせてください。</p>
 </section>
+</div>
+</dialog>
+<dialog id="plan-check-dialog" aria-labelledby="plan-check-title">
+<header class="photo-dialog-header"><div><p class="photo-kicker">ふたりの予約前チェック</p><h2 id="plan-check-title"></h2></div><button type="button" id="plan-check-close">閉じる ×</button></header>
+<div class="plan-check-content">
+<p id="plan-check-summary"></p>
+<p class="small">確認できた項目にチェック。別の客室・料金プランのチェックは個別に保存されます。</p>
+<div id="plan-check-list"></div>
+<div class="row"><button type="button" class="primary" id="plan-check-copy">未確認の質問をコピー</button><span id="plan-check-progress" aria-live="polite"></span></div>
+<p id="plan-check-notice" role="status"></p>
+<textarea id="plan-check-text" aria-label="問い合わせ文" rows="7" hidden readonly></textarea>
 </div>
 </dialog>
 </body>

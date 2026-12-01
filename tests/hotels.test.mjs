@@ -87,3 +87,9 @@ test('コスパは同じ都市の価格と清潔さで比較し、未入力は�
   assert.equal(valueForMoney(null, 48683, 9.1), null);
   assert.equal(valueForMoney(48683, 48683, 11), null);
 });
+
+test('予約前チェックはプランごとに復元し、未知の項目と重複を除く', () => {
+  const state = restore({ planChecks: { 'santina-base': ['bed', 'bed', 'missing'], 'santina-his': ['cancel'], invented: ['bed'] } }, data);
+  assert.deepEqual(state.planChecks, { 'santina-base': ['bed'], 'santina-his': ['cancel'] });
+  assert.deepEqual(restore(null, data).planChecks, {});
+});
