@@ -221,8 +221,8 @@ main { padding-bottom: 2rem; }
   color: var(--muted);
   font-size: .82rem;
 }
-.blue-key, .pink-key { font-weight: 900; }
-.blue-key { color: #2254c7; }
+.yellow-key, .pink-key { font-weight: 900; }
+.yellow-key { color: #7b5900; }
 .pink-key { color: #b32472; }
 .stars {
   position: relative;
@@ -239,7 +239,10 @@ main { padding-bottom: 2rem; }
   inset-inline-start: 0;
   overflow: hidden;
 }
-.stars--blue > :last-child { color: #2254c7; }
+.stars--yellow > :last-child {
+  color: #ffce33;
+  -webkit-text-stroke: .55px #896200;
+}
 .stars--teal > :last-child { color: #00756c; }
 .stars--slate > :last-child { color: #58647c; }
 .stars--standout > :last-child { color: #b32472; }
