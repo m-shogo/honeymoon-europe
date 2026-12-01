@@ -221,6 +221,8 @@ function setCity(next) {
   }
   city = next;
   $('city-quiz-cta').innerHTML = `💌 ${text(data.cities[next].label)}のホテル診断 <span aria-hidden="true">→</span>`;
+  $('mobile-quiz-city').textContent = data.cities[next].label;
+  if (lastQuizCity && lastQuizCity !== next) $('mobile-quiz-label').textContent = 'この街のホテル診断を開く';
   document.body.dataset.city = next;
   const c = data.cities[city];
   $('city-name').textContent = c.label;
@@ -330,6 +332,8 @@ const quizDimensions = [
   ['price', '🧾 宿泊費を抑える']
 ];
 let quizCountry = 'italy';
+let lastQuizCity;
+let quizTrigger;
 
 function showQuizCountry(id, focus = false) {
   quizCountry = id;
@@ -377,7 +381,8 @@ function runQuiz(event) {
     (priorities.includes('amenities') || highlyRated('amenities')) && 'ドライヤーの風量、コンディショナー、拡大鏡、バスローブが希望の客室で提供されるか確認。'
   ].filter(Boolean);
   const result = $('quiz-results');
-  result.innerHTML = `<h3>ふたりの旅に合いそうなプラン</h3>
+  result.innerHTML = `<div class="quiz-results-head"><h3>ふたりの旅に合いそうなプラン</h3>
+    <button type="button" id="quiz-edit">回答を見直す</button></div>
     <div class="quiz-country-grid">${quizCountries.map(([id, country, fallback], index) => {
       const { city, hotel, plan } = quizSelection[index];
       const focus = quizDimensions.filter(([dimension]) => answers.levels[id][dimension] >= 4).map(([, label]) => label);
@@ -397,13 +402,18 @@ function runQuiz(event) {
       </article>`;
     }).join('')}</div>
     ${checks.length ? `<h4>予約前にふたりで確認</h4><ul>${checks.map(check => `<li>${text(check)}</li>`).join('')}</ul>` : ''}
+    <p class="small">口コミの清潔さ、選んだ条件、旅の気分、見積もり価格を使った候補です。${priorities.includes('clean') || highlyRated('clean') ? ' 清潔さを重視した国では、口コミ評価が8点未満の候補を外しています。' : ''}口コミは宿泊者の体験で、客室や周辺の状況は確認が必要です。</p>
+    <div class="quiz-result-footer">
     <p class="quiz-amount">${selectedCount === quizSelection.length && venicePrice != null ? '見積もり合計' : '見積もり小計'} ${yen(total + (venicePrice ?? 0))}</p>
     ${venicePrice == null ? '<p class="small">ヴェネツィアの予約額は未入力。上の小計に含まれません。</p>' : ''}
-    <p class="small">口コミの清潔さ、選んだ条件、旅の気分、見積もり価格を使った候補です。${priorities.includes('clean') || highlyRated('clean') ? ' 清潔さを重視した国では、口コミ評価が8点未満の候補を外しています。' : ''}口コミは宿泊者の体験で、客室や周辺の状況は確認が必要です。</p>
-    <button type="button" class="primary" id="quiz-apply" ${selectedCount ? '' : 'disabled'}>この候補を宿泊費に入れる</button> <a href="#budget">宿泊費を見る ↑</a>
-    <p id="quiz-applied" role="status"></p>`;
+
+    <button type="button" class="primary" id="quiz-apply" ${selectedCount ? '' : 'disabled'}>この候補を宿泊費に入れる</button> <a href="#budget" id="quiz-budget">宿泊費を見る ↑</a>
+    <p id="quiz-applied" role="status"></p></div>`;
+  $('quiz-form').hidden = true;
   result.hidden = false;
-  result.focus();
+  $('mobile-quiz-label').textContent = 'ホテル診断の結果を見る';
+  $('quiz-scroll').scrollTop = 0;
+  result.focus({ preventScroll: true });
 }
 
 function applyQuiz() {
@@ -419,9 +429,36 @@ function applyQuiz() {
   $('quiz-applied').textContent = '宿泊費に反映しました。';
 }
 
+function openQuiz(event) {
+  const dialog = $('hotel-quiz');
+  if (dialog.open) return;
+  if (lastQuizCity !== city) {
+    // Changing cities opens that country's questions while keeping all answers.
+    $('quiz-form').hidden = false;
+    $('quiz-results').hidden = true;
+    showQuizCountry(quizCityCountry[city]);
+  }
+  lastQuizCity = city;
+  quizTrigger = event?.currentTarget;
+  dialog.showModal();
+  $('quiz-scroll').scrollTop = 0;
+  if (!$('quiz-results').hidden) $('quiz-results').focus({ preventScroll: true });
+  else showQuizCountry(quizCountry, true);
+}
+
 function bind() {
   buildQuiz();
-  $('city-quiz-cta').addEventListener('click', () => showQuizCountry(quizCityCountry[city], true));
+  document.querySelectorAll('[data-open-quiz]').forEach(button => button.addEventListener('click', openQuiz));
+  $('hotel-quiz').addEventListener('close', () => quizTrigger?.focus({ preventScroll: true }));
+  $('quiz-close').addEventListener('click', () => $('hotel-quiz').close());
+  $('hotel-quiz').addEventListener('click', event => {
+    if (event.target === $('hotel-quiz')) {
+      const bounds = event.target.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close();
+    }
+  });
+  if (location.hash === '#hotel-quiz') openQuiz();
   $('quiz-country-tabs').addEventListener('click', event => {
     const button = event.target.closest('[data-quiz-country]');
     if (button) showQuizCountry(button.dataset.quizCountry);
@@ -437,9 +474,17 @@ function bind() {
   $('quiz-form').addEventListener('change', () => {
     $('quiz-results').hidden = true;
     quizSelection = [];
+    $('mobile-quiz-label').textContent = 'ホテル診断を続ける';
   });
   $('quiz-results').addEventListener('click', event => {
     if (event.target.closest('#quiz-apply')) applyQuiz();
+    if (event.target.closest('#quiz-budget')) $('hotel-quiz').close();
+    if (event.target.closest('#quiz-edit')) {
+      $('quiz-results').hidden = true;
+      $('quiz-form').hidden = false;
+      $('quiz-scroll').scrollTop = 0;
+      showQuizCountry(quizCountry, true);
+    }
   });
   document.addEventListener('click', event => {
     const button = event.target.closest('button');

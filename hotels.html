@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201-quiz-levels">
-<script type="module" src="assets/hotels.js?v=20261201-quiz-levels"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-quiz-popup">
+<script type="module" src="assets/hotels.js?v=20261201-quiz-popup"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -17,14 +17,14 @@
 <p class="departure">2027年1月31日出発予定</p>
 <h1>ふたりのホテル選び</h1>
 <p>ホテルを選んで比較し、各都市のプランを宿泊費に追加。</p>
-<a class="quiz-jump" href="#hotel-quiz">💌 ホテルタイプ診断を始める <span aria-hidden="true">→</span></a>
+<button type="button" class="quiz-jump" data-open-quiz aria-haspopup="dialog">💌 ホテルタイプ診断 <span aria-hidden="true">→</span></button>
 </section>
 <section aria-labelledby="list-title">
 <h2 id="list-title">🏨 都市別のホテル</h2>
 <p class="quote-note"><strong>表示料金は提供見積もり</strong> · ふたり分・1室。現在の販売価格や空室はHISで確認できます。</p>
 <div class="city-picker">
 <div id="cities" class="row cities" role="group" aria-label="都市を選択"></div>
-<a class="city-quiz-cta" id="city-quiz-cta" href="#hotel-quiz">💌 選んだ街のホテル診断 <span aria-hidden="true">→</span></a>
+<button type="button" class="city-quiz-cta" id="city-quiz-cta" data-open-quiz aria-haspopup="dialog">💌 選んだ街のホテル診断 <span aria-hidden="true">→</span></button>
 </div>
 <div class="list-head">
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
@@ -66,9 +66,22 @@
 </div>
 <p id="notice" role="status"></p>
 </section>
-<section class="controls quiz" id="hotel-quiz" aria-labelledby="quiz-title">
+
+<details class="controls" id="photo-credits"><summary>写真の出典</summary><ul id="photo-credit-list"></ul></details>
+<div id="load-status" role="status">ホテル候補を読み込み中…</div>
+</main>
+<div class="mobile-quiz-bar">
+<button type="button" data-open-quiz aria-haspopup="dialog" id="mobile-quiz-cta">
+<span><small id="mobile-quiz-city">選択中の街</small><strong id="mobile-quiz-label">ホテル診断を始める</strong></span><span aria-hidden="true">→</span>
+</button>
+</div>
+<dialog class="quiz" id="hotel-quiz" aria-labelledby="quiz-title">
+<div class="quiz-header">
 <h2 id="quiz-title">💌 ふたりのホテルタイプ診断</h2>
-<p>気になることを選ぶと、国ごとの旅のタイプと、おすすめの宿泊プランが出ます。ふたりで相談しながら選べます。</p>
+<button type="button" id="quiz-close" aria-label="診断を閉じる">閉じる <span aria-hidden="true">×</span></button>
+</div>
+<div class="quiz-scroll" id="quiz-scroll">
+<p>ふたりで大切にしたいことを、国ごとに1〜5で選んでください。</p>
 <form id="quiz-form">
 <div id="quiz-country-tabs" class="quiz-country-tabs" role="group" aria-label="診断する国"></div>
 <p class="quiz-scale-note">1 気にしない　・　3 ふつう　・　5 とても重視</p>
@@ -97,10 +110,8 @@
 
 </form>
 <div id="quiz-results" hidden tabindex="-1"></div>
-</section>
-<details class="controls" id="photo-credits"><summary>写真の出典</summary><ul id="photo-credit-list"></ul></details>
-<div id="load-status" role="status">ホテル候補を読み込み中…</div>
-</main>
+</div>
+</dialog>
 <dialog id="comparison" aria-labelledby="compare-title">
 <div class="list-head"><h2 id="compare-title">宿泊プランの比較</h2><form method="dialog"><button type="submit">閉じる</button></form></div>
 <div class="compare-tools"><label><input type="checkbox" id="differences"> 相違点のみ</label><a href="#budget" id="compare-budget">宿泊費を見る ↓</a></div>

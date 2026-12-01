@@ -289,7 +289,6 @@ main { padding-bottom: 2rem; }
 .quiz-country p + p { margin-top: .35rem; }
 .quiz-amount { font-weight: 900; color: var(--city); font-size: 1.22rem; }
 .quiz-amount small { font-size: .75rem; color: var(--muted); }
-#quiz-results > button { margin-top: .55rem; }
 @media (max-width: 52rem) { .quiz-country-grid { grid-template-columns: 1fr; } }
 @media (max-width: 34rem) { .quiz-options, .quiz-preferences { grid-template-columns: 1fr; } }
 
@@ -362,4 +361,118 @@ main { padding-bottom: 2rem; }
 }
 @media (max-width: 42rem) {
   .city-picker, .quiz-rating-grid { grid-template-columns: 1fr; }
+}
+
+.mobile-quiz-bar { display: none; }
+html:has(#hotel-quiz[open]) { overflow: hidden; scrollbar-gutter: stable; }
+#hotel-quiz {
+  width: min(calc(100% - 2rem), 67rem);
+  max-height: min(88dvh, 58rem);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+#hotel-quiz[open] { display: flex; flex-direction: column; }
+#hotel-quiz::backdrop { background: #201a29a6; }
+.quiz-header, .quiz-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.quiz-header {
+  flex: 0 0 auto;
+  padding: .8rem 1rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.quiz-header h2 { font-size: clamp(1.06rem,3vw,1.6rem); line-height: 1.3; }
+.quiz-header button { flex: none; min-height: 44px; }
+.quiz-scroll {
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scroll-padding-block: .5rem 4.5rem;
+}
+.quiz-scroll:has(#quiz-form[hidden]) { padding-top: .7rem; }
+.quiz-scroll #quiz-results { margin-top: 0; }
+.quiz-results-head { align-items: flex-start; flex-wrap: wrap; }
+.quiz-actions, .quiz-result-footer {
+  position: sticky;
+  bottom: -1rem;
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  margin-inline: -1rem;
+  padding: .65rem 1rem;
+  z-index: 1;
+}
+.quiz-actions button, .quiz-result-footer button { min-height: 44px; }
+.quiz-result-footer { margin-top: .75rem; }
+.quiz-result-footer button { margin-top: .35rem; }
+#quiz-applied:empty { display: none; }
+.quiz-jump, .city-quiz-cta { justify-content: space-between; }
+@media (max-width: 42rem) {
+  .quiz-jump, .city-quiz-cta { display: none; }
+  body > main { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .mobile-quiz-bar {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 8;
+    padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 -6px 20px #30221714;
+  }
+  #mobile-quiz-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 48px;
+    padding: .42rem .85rem;
+    border-color: var(--navy);
+    background: var(--navy);
+    color: white;
+    text-align: left;
+  }
+  #mobile-quiz-cta small, #mobile-quiz-cta strong { display: block; line-height: 1.25; }
+  #mobile-quiz-cta small { color: #ffe276; font-weight: 700; }
+  #mobile-quiz-cta > :last-child { font-size: 1.3rem; }
+  #hotel-quiz {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 89dvh;
+    margin: 0;
+    border-radius: 1.1rem 1.1rem 0 0;
+  }
+  .quiz-scroll { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .quiz-actions, .quiz-result-footer {
+    bottom: calc(-1rem - env(safe-area-inset-bottom));
+    padding-bottom: calc(.65rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 42rem) {
+  .quiz-panel { padding: .65rem; }
+  .quiz-rating-grid { gap: .5rem; }
+  .quiz .quiz-rating { padding: .33rem .4rem .4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes quiz-enter {
+    from { opacity: 0; transform: translateY(.65rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #hotel-quiz[open] { animation: quiz-enter .2s ease-out; }
+  @media (max-width: 42rem) {
+    @keyframes quiz-sheet-enter {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    #hotel-quiz[open] { animation: quiz-sheet-enter .22s ease-out; }
+  }
 }
