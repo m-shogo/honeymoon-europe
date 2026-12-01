@@ -68,9 +68,36 @@ const ratingIcons = {
   '移動のしやすさ': '🚆', '新婚旅行向き': '♡', '立地': '📍', '高級感': '✧', '客室の広さ': '▣',
   '防音性': '◔', '設備の新しさ': '✧', '徒歩観光の利便性': '📷', '駅へのアクセス': '🚆'
 };
+const gradeStars = { '◎+': 5, '◎': 5, '◯': 4, '△〜◯': 3, '△': 2 };
+function stars(value, standout = false) {
+  if (!Number.isFinite(value)) return '未確認';
+  const label = standout ? '5段階の5・特に高評価' : `5段階の${value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}`;
+  const tone = standout ? 'standout' : value >= 4.5 ? 'gold' : value >= 4 ? 'green' : 'amber';
+  return `<span class="stars stars--${tone}" role="img" aria-label="${label}" title="${label}">
+    <span aria-hidden="true">★★★★★</span><span aria-hidden="true" style="width:${value * 20}%">★★★★★</span>
+  </span>`;
+}
+function gradeRating(grade) {
+  return stars(gradeStars[grade], grade === '◎+');
+}
 function ratingGrid(entries) {
   if (!entries.length) return '';
-  return `<dl class="ratings">${entries.map(([label, value]) => `<div><dt><span aria-hidden="true">${ratingIcons[label] ?? '•'}</span> ${text(label)}</dt><dd>${text(value)}</dd></div>`).join('')}</dl>`;
+  return `<dl class="ratings">${entries.map(([label, value]) => `<div><dt><span aria-hidden="true">${ratingIcons[label] ?? '•'}</span> ${text(label)}</dt><dd>${gradeRating(value)}</dd></div>`).join('')}</dl>`;
+}
+function reviewLinks(review) {
+  return review.sources.map(source => link(source.url, source.label)).join(' · ');
+}
+function cleanlinessRating(value) {
+  return `<span class="cleanliness-score">${stars(value / 2)} <span>${value.toFixed(1)} / 10</span></span>`;
+}
+function guestReviewCard(review) {
+  return `<section class="guest-review${review.firstChoice ? ' guest-review--pick' : ''}">
+    <div class="guest-review-heading"><strong>✦ 口コミの清潔さ</strong>${cleanlinessRating(review.cleanliness)}</div>
+    <p class="guest-verdict">${text(review.verdict)}</p>
+    <p><b>良かった声</b> ${text(review.good)}</p>
+    <p><b>気になる声・条件</b> ${text(review.caution)}</p>
+    <p class="small">${reviewLinks(review)}</p>
+  </section>`;
 }
 function renderBudget() {
   const b = budgetFor(data, state);
@@ -121,6 +148,7 @@ ${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" da
     <div class="row">
     ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを宿泊費に追加'}</button>` : ''}
     </div>
+    ${guestReviewCard(h.guestReview)}
     ${ratingGrid(entries.slice(0, 7))}
     <details data-details="facts"><summary>客室・立地・評価の詳細</summary>
       <dl><dt>メリット</dt><dd>${text(h.pros)}</dd><dt>気になる点</dt><dd>${text(h.cons)}</dd>
@@ -150,11 +178,13 @@ function renderCards(focus) {
   const cards = data.hotels.filter(h => h.city === city).map(h => ({ h, p: activePlan(h) }));
   const order = {
     rank: ({ h }) => h.rank ?? Infinity, price: ({ p }) => price(p) ?? Infinity,
+    cleanliness: ({ h }) => -h.guestReview.cleanliness,
     review: ({ h }) => -(rate(h) ?? -Infinity), areaM2: ({ p }) => -(p.areaM2 ?? -Infinity),
     weighted: ({ h, p }) => -(rating(h, p).value ?? -Infinity)
   }[sort];
   const visible = cards.filter(({h,p}) => matches(h, p, filters, isSelected(h), state.notes[h.id]))
-    .sort((a, b) => order(a) - order(b) || a.h.name.localeCompare(b.h.name, 'ja'));
+    .sort((a, b) => order(a) - order(b) || (sort === 'cleanliness' ? Number(b.h.guestReview.firstChoice) - Number(a.h.guestReview.firstChoice) : 0)
+      || a.h.name.localeCompare(b.h.name, 'ja'));
   $('cards').innerHTML = visible.length ? visible.map(({ h, p }) => hotelCard(h, p)).join('') : '<p>条件に合う確認済みプランがありません。</p>';
   for (const [id, section] of currentDetails) {
     const detail = $(id)?.querySelector(`[data-details="${section}"]`);
@@ -203,6 +233,11 @@ function comparison() {
   const min = priced.length ? Math.min(...priced) : null;
   const get = key => h => h[key];
   const rows = [
+    ['口コミの清潔さ', h => h.guestReview.cleanliness, 'cleanliness'],
+    ['清潔さ重視の判断', h => h.guestReview.verdict],
+    ['良かった声', h => h.guestReview.good],
+    ['気になる声・条件', h => h.guestReview.caution],
+    ['口コミの出典', h => h.guestReview.sources.map(source => source.url).join(' · '), 'sources'],
     ['全泊分', (h,p) => yen(price(p))],
     ['最安との差', (h,p) => price(p) == null ? '未確認' : '+' + yen(price(p) - min)],
     ['1泊平均', (h,p) => price(p) == null ? '未確認' : yen(price(p) / data.cities[h.city].nights)],
@@ -213,17 +248,23 @@ function comparison() {
     ['総合評価（提供資料）', get('score')], ['おすすめ順位（提供資料）', get('rank')],
     ['重み付き評価', (h,p) => { const s = rating(h,p); return `${s.value == null ? '採点保留' : s.value + '点'}（確認済みの重み ${s.coverage}%・未確認 ${s.missing}項目）`; }],
     ['公式の施設情報', get('facilityNotes')], ['メリット', get('pros')], ['気になる点', get('cons')],
-    ...Array.from(new Set(items.flatMap(({h}) => Object.keys(h.ratings))), k => [k, h => h.ratings[k]])
+    ...Array.from(new Set(items.flatMap(({h}) => Object.keys(h.ratings))), k => [k, h => h.ratings[k], 'grade'])
   ];
-  return { items, rows: rows.map(([label, value]) => [label, items.map(({h,p}) => value(h,p) ?? '未確認')]) };
+  return { items, rows: rows.map(([label, value, kind]) => [label, items.map(({h,p}) => value(h,p) ?? '未確認'), kind]) };
 }
 function renderComparison() {
   const { items, rows } = comparison();
   const visible = rows.filter(([, values]) => !$('differences').checked || new Set(values).size > 1);
+  const cell = (value, kind, hotel) => {
+    if (kind === 'cleanliness') return cleanlinessRating(value);
+    if (kind === 'grade') return gradeRating(value);
+    if (kind === 'sources') return reviewLinks(hotel.guestReview);
+    return text(value);
+  };
   $('compare-table').innerHTML = `<table><thead><tr><th scope="col">比較項目</th>${items.map(({h,p}) => `<th scope="col">${gallery(h, true)}<span class="compare-name">${text(h.name)}</span>
       <strong class="compare-price">${yen(price(p))}</strong>
       <button class="primary" data-comparison-pick="${h.id}" ${state.selections[h.city] === p.id ? 'disabled' : ''}>${state.selections[h.city] === p.id ? '宿泊費に追加済み' : 'このプランを追加'}</button></th>`).join('')}</tr></thead>
-    <tbody>${visible.map(([label, values]) => `<tr><th scope="row">${text(label)}</th>${values.map(value => `<td>${text(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    <tbody>${visible.map(([label, values, kind]) => `<tr><th scope="row">${text(label)}</th>${values.map((value, i) => `<td>${cell(value, kind, items[i].h)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function choose(h, p, selectedStatus = '選択済み') {
   const previous = hotelById.get(planById.get(state.selections[h.city])?.hotel);
@@ -416,7 +457,9 @@ function bind() {
 }
 
 async function load() {
-  const result = await fetch(new URL('../data/hotels.json', import.meta.url));
+  const dataUrl = new URL('../data/hotels.json', import.meta.url);
+  dataUrl.search = new URL(import.meta.url).search;
+  const result = await fetch(dataUrl);
   if (!result.ok) throw Error('Hotel data unavailable');
   data = await result.json();
   hotelById = new Map(data.hotels.map(h => [h.id, h]));

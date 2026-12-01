@@ -82,7 +82,24 @@
       "ratingSource": null,
       "reviewAsOf": null,
       "ratings": {},
-      "gallery": "https://www.hotelcontinentalvenice.com/en/"
+      "gallery": "https://www.hotelcontinentalvenice.com/en/",
+      "guestReview": {
+        "cleanliness": 8.8,
+        "verdict": "予約済み・部屋の希望を伝える",
+        "good": "客室とシャワーを清潔と評価する声あり。",
+        "caution": "低層階の部屋に強いこもり臭があり、部屋の変更後は快適だったとの投稿。別サイトにも湿気臭の指摘あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/it/continental-venezia.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.expedia.ie/Venice-Hotels-CHC-Continental.h12855.Hotel-Information?equalTargetTab=tab-5"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "rome",
@@ -121,6 +138,19 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Piazza_della_Repubblica_e_Fontana_delle_Naiadi.jpg",
         "room": null
+      },
+      "guestReview": {
+        "cleanliness": 9.1,
+        "verdict": "清潔さと客室の快適さ",
+        "good": "清潔で広めの客室や、寝具の快適さを評価する声。",
+        "caution": "比較時は朝食の有無と対象客室を確認。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/it/metropolehotel.html"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -151,6 +181,19 @@
         "観光のしやすさ": "◯",
         "移動のしやすさ": "◎+",
         "新婚旅行向き": "◯"
+      },
+      "guestReview": {
+        "cleanliness": 9.1,
+        "verdict": "清潔さ重視の第一候補",
+        "good": "客室や館内が清潔で、内装もモダンとの声。",
+        "caution": "ツイン希望なら対象プランで確約できるか確認。最安見積もりはダブル。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/it/hotel-royal-santina.html"
+          }
+        ],
+        "firstChoice": true
       }
     },
     {
@@ -190,6 +233,23 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "source": "https://commons.wikimedia.org/wiki/File:01_Santa_Maria_Maggiore_Facade.jpg",
         "room": null
+      },
+      "guestReview": {
+        "cleanliness": 9.0,
+        "verdict": "ツイン希望の有力候補",
+        "good": "客室が清潔で快適との声が複数。広いシャワー・浴室を評価した投稿も。",
+        "caution": "提供見積もりのツインが確約かは未確認。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/it/best-western-plus-universo.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.expedia.com/Rome-Hotels-Best-Western-Plus-Hotel-Universo.h21157.Hotel-Information"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -220,6 +280,23 @@
         "観光のしやすさ": "◎",
         "移動のしやすさ": "◎",
         "新婚旅行向き": "◯"
+      },
+      "guestReview": {
+        "cleanliness": 9.0,
+        "verdict": "クラシックな内装",
+        "good": "清潔な客室や広めの浴室を評価する声。",
+        "caution": "シャワー器具に修理・更新が必要だったとの投稿あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/it/hotelmassimodazeglioroma.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.expedia.se/en/Rome-Hotels-Bettoja-Hotel-Massimo-DAzeglio.h176440.Hotel-Information"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -259,7 +336,24 @@
         "空港へのアクセス": "◎",
         "新婚旅行向き": "◎"
       },
-      "facilityNotes": "クラシック・ツイン／マトリモニアルは公式で22〜26㎡、バスタブ付き。見積もりの対象客室とは未照合。"
+      "facilityNotes": "クラシック・ツイン／マトリモニアルは公式で22〜26㎡、バスタブ付き。見積もりの対象客室とは未照合。",
+      "guestReview": {
+        "cleanliness": 8.6,
+        "verdict": "浴室の状態を確認",
+        "good": "浴室が広く清潔だったとの声。",
+        "caution": "別の宿泊者はシャワー扉、排水、床への水漏れを指摘。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/rogerdelluria.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://ca.hotels.com/ho193206/hotel-roger-de-lluria-barcelona-barcelona-spain/"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "barcelona",
@@ -307,6 +401,23 @@
         "徒歩観光の利便性": "◎",
         "空港へのアクセス": "◎",
         "新婚旅行向き": "◎"
+      },
+      "guestReview": {
+        "cleanliness": 8.9,
+        "verdict": "朝食と予算を重視",
+        "good": "客室が清潔でモダンという声が複数。",
+        "caution": "シャワーのカビ、客室清掃を忘れられたという別々の投稿あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/gran-via-678.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://en.planetofhotels.com/spain/barcelona/grupotel-gran-678"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -345,6 +456,23 @@
         "徒歩観光の利便性": "◎+",
         "空港へのアクセス": "◎",
         "新婚旅行向き": "◎+"
+      },
+      "guestReview": {
+        "cleanliness": 8.9,
+        "verdict": "清潔さ重視の第一候補",
+        "good": "2026年夏〜秋に清潔な客室を評価する声が複数あり、浴室まできれいだったとの投稿も。",
+        "caution": "今回の提供見積もりは朝食なし・取消変更不可。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/stmoritz.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.expedia.com/Barcelona-Hotels-Hotel-HCC-St-Moritz.h26568.Hotel-Information?equalTargetTab=tab-1"
+          }
+        ],
+        "firstChoice": true
       }
     },
     {
@@ -393,6 +521,23 @@
         "徒歩観光の利便性": "◎",
         "空港へのアクセス": "◎",
         "新婚旅行向き": "◎+"
+      },
+      "guestReview": {
+        "cleanliness": 8.5,
+        "verdict": "水まわりの状態を確認",
+        "good": "清潔な客室や浴室のデザインを評価する声。",
+        "caution": "シャワーから水が漏れ、床にさび跡があったとの投稿あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/acdiplomatic.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d228512-Reviews-Renaissance_Barcelona_Hotel-Barcelona_Catalonia.html"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -441,6 +586,27 @@
         "徒歩観光の利便性": "◎+",
         "空港へのアクセス": "◎",
         "新婚旅行向き": "◎+"
+      },
+      "guestReview": {
+        "cleanliness": 8.2,
+        "verdict": "清潔さ重視なら優先度低め",
+        "good": "広さや静かさを評価する声。",
+        "caution": "浴室床のべたつきやカーペットの汚れ、別の投稿ではシャワーのカビと湿気を指摘。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/le-meridien-barcelona.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.marriott.com/de/hotels/bcnmd-le-meridien-barcelona/reviews/"
+          },
+          {
+            "label": "Marriottの口コミ",
+            "url": "https://www.marriott.com/hotels/travel/bcnmd-le-meridien-barcelona/"
+          }
+        ],
+        "firstChoice": false
       }
     },
     {
@@ -468,7 +634,24 @@
       ],
       "ratingSource": null,
       "reviewAsOf": null,
-      "ratings": {}
+      "ratings": {},
+      "guestReview": {
+        "cleanliness": 8.2,
+        "verdict": "臭いが気になるなら優先度低め",
+        "good": "古い内装でも清潔だったという声。",
+        "caution": "カーペットの臭いや部屋の湿気臭を指摘する投稿あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/continental-barcelona.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://gateera.com/hotels/hotel-continental-barcelona"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "barcelona",
@@ -496,7 +679,24 @@
       "ratingSource": null,
       "reviewAsOf": null,
       "ratings": {},
-      "gallery": "https://nh-collection-barcelona-gran-hotel-calderon.firstview.us/en/imagenes-multimedia"
+      "gallery": "https://nh-collection-barcelona-gran-hotel-calderon.firstview.us/en/imagenes-multimedia",
+      "guestReview": {
+        "cleanliness": 8.5,
+        "verdict": "清掃のばらつきに注意",
+        "good": "客室が清潔で快適だったという声。",
+        "caution": "滞在中のほこりや、タオル交換・清掃のばらつきを指摘する投稿あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/es/nhcalderon.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d206921-Reviews-NH_Collection_Barcelona_Gran_Hotel_Calderon-Barcelona_Catalonia.html"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "paris",
@@ -513,7 +713,24 @@
       "photos": [],
       "ratingSource": null,
       "reviewAsOf": null,
-      "ratings": {}
+      "ratings": {},
+      "guestReview": {
+        "cleanliness": 7.2,
+        "verdict": "清潔さ重視なら見送り",
+        "good": "清潔だったという宿泊者の声あり。",
+        "caution": "シーツに髪の毛、浴室にカビという別々の指摘あり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/fr/victoria-paris.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.travelocity.com/Paris-Hotels-Hotel-Victoria-Paris.h14777624.Hotel-Information"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "paris",
@@ -532,7 +749,24 @@
       "reviewAsOf": null,
       "ratings": {},
       "access": "リシュリュー・ドルオ駅（地下鉄8・9号線）徒歩2分（HIS）",
-      "facilityNotes": "公式にダブル／ツイン客室の暖房、シャワーまたはバスタブ、朝食ビュッフェを掲載。提供見積もりへの朝食の付帯は未確認。"
+      "facilityNotes": "公式にダブル／ツイン客室の暖房、シャワーまたはバスタブ、朝食ビュッフェを掲載。提供見積もりへの朝食の付帯は未確認。",
+      "guestReview": {
+        "cleanliness": 8.2,
+        "verdict": "水まわりにばらつき",
+        "good": "浴室が清潔で水圧もよかったとの声。",
+        "caution": "浴室のカビや清掃不足を指摘する投稿もあり。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/fr/lautrec-opera.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://en.planetofhotels.com/france/paris/lautrec-opera"
+          }
+        ],
+        "firstChoice": false
+      }
     },
     {
       "city": "paris",
@@ -549,7 +783,24 @@
       "photos": [],
       "ratingSource": null,
       "reviewAsOf": null,
-      "ratings": {}
+      "ratings": {},
+      "guestReview": {
+        "cleanliness": 8.8,
+        "verdict": "清潔さ重視の第一候補",
+        "good": "日々の清掃、寝具の快適さ、浴室の手入れを評価する声。",
+        "caution": "清潔さを重視する場合の第一候補。少し差がある別掲載の評価は8.7。",
+        "sources": [
+          {
+            "label": "Booking.com",
+            "url": "https://www.booking.com/hotel/fr/hotel-horset-opera.html"
+          },
+          {
+            "label": "個別口コミ",
+            "url": "https://www.expedia.co.uk/Paris-Hotels-Hotel-Horset-Opera.h8235.Hotel-Information?equalTargetTab=tab-2"
+          }
+        ],
+        "firstChoice": true
+      }
     }
   ],
   "plans": [

@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ホテル比較・宿泊費｜ふたりの旅手帖</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/hotels.css?v=20261201">
-<script type="module" src="assets/hotels.js?v=20261201"></script>
+<link rel="stylesheet" href="assets/hotels.css?v=20261201-reviews">
+<script type="module" src="assets/hotels.js?v=20261201-reviews"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="magazine/">ふたりの欧州手帖</a><a href="magazine/">🗓 1/31出発の旅程 ↗</a></div></header>
@@ -26,7 +26,7 @@
 <div><h3 id="city-name"></h3><p id="city-stay"></p></div>
 <div class="row">
 <label>表示 <select id="price-mode"><option value="stay">全泊分</option><option value="night">1泊平均</option></select></label>
-<label>並び順 <select id="sort"><option value="rank">おすすめ順</option><option value="price">安い順</option><option value="review">口コミ順</option><option value="areaM2">客室が広い順</option><option value="weighted">重み付き評価順</option></select></label>
+<label>並び順 <select id="sort"><option value="rank">おすすめ順</option><option value="cleanliness">清潔さ順</option><option value="price">安い順</option><option value="review">口コミ順</option><option value="areaM2">客室が広い順</option><option value="weighted">重み付き評価順</option></select></label>
 </div>
 </div>
 <details class="controls"><summary>絞り込み・評価の重み</summary>
@@ -35,6 +35,7 @@
 <div id="weights" class="fields"></div>
 </details>
 <div class="compare-bar"><div><strong id="compare-count" aria-live="polite"></strong><button type="button" id="compare-open">⇄ 比較表を見る</button></div><a href="#budget">🧾 <span id="quick-total" aria-live="polite">宿泊費を見る</span> ↓</a></div>
+<p class="rating-guide"><strong>星の見方</strong>　淡い星を含めて最大5つ。<span class="pink-key">★ ピンクの5つは特に高評価</span>。口コミの清潔さはBooking.comの10点満点も併記。客室・朝食などの星は元の比較資料の評価です。</p>
 <div id="cards" class="cards"></div>
 <details id="area-map" class="controls"><summary>ホテル周辺の地図・経路</summary><div id="map-controls" class="row"></div><iframe id="hotel-map" title="ホテル周辺のGoogleマップ" loading="lazy"></iframe><div id="directions" class="row"></div><p>徒歩・公共交通の所要時間はGoogleマップの経路検索で確認できます。</p></details>
 </section>
