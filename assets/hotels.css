@@ -221,12 +221,14 @@ main { padding-bottom: 2rem; }
   color: var(--muted);
   font-size: .82rem;
 }
-.pink-key { color: #a82e65; font-weight: 900; }
+.blue-key, .pink-key { font-weight: 900; }
+.blue-key { color: #2254c7; }
+.pink-key { color: #b32472; }
 .stars {
   position: relative;
   display: inline-block;
   width: max-content;
-  color: #c8bdaf;
+  color: #bcc5d4;
   font: 700 1em/1.15 system-ui, sans-serif;
   letter-spacing: .08em;
   white-space: nowrap;
@@ -237,10 +239,10 @@ main { padding-bottom: 2rem; }
   inset-inline-start: 0;
   overflow: hidden;
 }
-.stars--gold > :last-child { color: #8b5a00; }
-.stars--green > :last-child { color: #237357; }
-.stars--amber > :last-child { color: #a65020; }
-.stars--standout > :last-child { color: #bd3672; }
+.stars--blue > :last-child { color: #2254c7; }
+.stars--teal > :last-child { color: #00756c; }
+.stars--slate > :last-child { color: #58647c; }
+.stars--standout > :last-child { color: #b32472; }
 .ratings .stars { font-size: .76rem; }
 .ratings dd:has(.stars) { line-height: 1; }
 .guest-review {

@@ -73,7 +73,7 @@ const gradeStars = { '◎+': 5, '◎': 5, '◯': 4, '△〜◯': 3, '△': 2 };
 function stars(value, standout = false) {
   if (!Number.isFinite(value)) return '未確認';
   const label = standout ? '5段階の5・特に高評価' : `5段階の${value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}`;
-  const tone = standout ? 'standout' : value >= 4.5 ? 'gold' : value >= 4 ? 'green' : 'amber';
+  const tone = standout ? 'standout' : value >= 4.5 ? 'blue' : value >= 4 ? 'teal' : 'slate';
   return `<span class="stars stars--${tone}" role="img" aria-label="${label}" title="${label}">
     <span aria-hidden="true">★★★★★</span><span aria-hidden="true" style="width:${value * 20}%">★★★★★</span>
   </span>`;
