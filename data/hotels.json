@@ -98,7 +98,18 @@
             "url": "https://www.expedia.ie/Venice-Hotels-CHC-Continental.h12855.Hotel-Information?equalTargetTab=tab-5"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "予約は維持。客室によっては階段のみと公式に案内があるので、予約した客室の階とエレベーター利用可否を確認。湿気・排水の臭いがなく、浴室の状態がよい部屋を希望すると具体的です。",
+        "moreSources": [
+          {
+            "label": "公式の客室・設備（英語）",
+            "url": "https://www.hotelcontinentalvenice.com/en/rooms-hotel-venice-canal-grande/"
+          },
+          {
+            "label": "Hotels.comの宿泊者レビュー（英語）",
+            "url": "https://www.hoteles.com/en/ho111939/chc-continental-bw-premier-collection-by-best-western-venice-italy/"
+          }
+        ]
       }
     },
     {
@@ -150,7 +161,14 @@
             "url": "https://www.booking.com/hotel/it/metropolehotel.html"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "客室の広さや寝具も重視するならサンティナと比較。Expediaにも客室とベッドの快適さを評価する声があります。朝食の有無はプランごとに確認。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（英語）",
+            "url": "https://www.expedia.com/Rome-Hotels-Starhotels-Metropole.h10085.Hotel-Information?equalTargetTab=tab-4"
+          }
+        ]
       }
     },
     {
@@ -193,7 +211,22 @@
             "url": "https://www.booking.com/hotel/it/hotel-royal-santina.html"
           }
         ],
-        "firstChoice": true
+        "firstChoice": true,
+        "honeymoon": "駅近と清潔さを両立しやすい第一候補。ゆとりやツインが大事なら、公式が案内するComfort Roomのツインを指定できる見積もりを確認。最安の見積もりはダブルです。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（英語）",
+            "url": "https://www.expedia.com/Rome-Hotels-Best-Western-Premier-Hotel-Royal-Santina.h6562.Hotel-Information?equalTargetTab=tab-4"
+          },
+          {
+            "label": "公式の客室案内（イタリア語）",
+            "url": "https://www.hotelroyalsantina.com/camere/"
+          },
+          {
+            "label": "公式の客室案内（英語）",
+            "url": "https://www.hotelroyalsantina.com/en/rooms/"
+          }
+        ]
       }
     },
     {
@@ -249,7 +282,9 @@
             "url": "https://www.expedia.com/Rome-Hotels-Best-Western-Plus-Hotel-Universo.h21157.Hotel-Information"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "清潔さの評価はローマ上位と僅差。Expediaにもきれいな客室と浴室を評価する声。寝具を分けたいなら、提供見積もりのツインが確約かを先に確認。",
+        "moreSources": []
       }
     },
     {
@@ -296,7 +331,14 @@
             "url": "https://www.expedia.se/en/Rome-Hotels-Bettoja-Hotel-Massimo-DAzeglio.h176440.Hotel-Information"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "歴史ある内装を好むなら候補。清潔な客室や快適なベッドを評価する声もある一方、設備の更新やシャワー器具を気にする投稿があるため、新しさ重視では優先度を下げます。",
+        "moreSources": [
+          {
+            "label": "Hotels.comの宿泊者レビュー（英語）",
+            "url": "https://uk.hotels.com/ho110810/bettoja-hotel-massimo-d-azeglio-rome-italy/?equalTargetTab=tab-0"
+          }
+        ]
       }
     },
     {
@@ -352,7 +394,14 @@
             "url": "https://ca.hotels.com/ho193206/hotel-roger-de-lluria-barcelona-barcelona-spain/"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "広めの浴室やクラシカルな内装に魅力。Hotels.comに水漏れ・排水の指摘があるので、予約前に候補の客室タイプと浴室写真を照合したいホテル。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（スペイン語）",
+            "url": "https://www.expedia.es/Barcelona-Hoteles-Hotel-Roger-De-Lluria-Barcelona.h601060.Informacion-Hotel?equalTargetTab=tab-3"
+          }
+        ]
       }
     },
     {
@@ -417,7 +466,18 @@
             "url": "https://en.planetofhotels.com/spain/barcelona/grupotel-gran-678"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "朝食込みで費用を抑えたいときの候補。部屋の狭さや騒音への声もあり、大きな荷物を広げるなら対象客室の面積、浴室の手入れが気になるなら改装時期も確認。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（スペイン語）",
+            "url": "https://www.expedia.es/Barcelona-Hoteles-Grupotel-Gran-Via-678.h3045791.Informacion-Hotel"
+          },
+          {
+            "label": "KAYAKのレビュー（英語）",
+            "url": "https://www.kayak.com/Barcelona-Hotels-Grupotel-Gran-Via-678.314432.ksp"
+          }
+        ]
       }
     },
     {
@@ -472,7 +532,14 @@
             "url": "https://www.expedia.com/Barcelona-Hotels-Hotel-HCC-St-Moritz.h26568.Hotel-Information?equalTargetTab=tab-1"
           }
         ],
-        "firstChoice": true
+        "firstChoice": true,
+        "honeymoon": "浴室を評価する口コミがあり、清潔さを重視するなら第一候補。公式客室ページで写真とベッドの構成を確認し、見積もりは取消変更不可なので日程とツイン確約を先に確認。",
+        "moreSources": [
+          {
+            "label": "公式の客室・写真（英語）",
+            "url": "https://www.hcchotels.com/en/st-moritz/rooms-st-moritz/"
+          }
+        ]
       }
     },
     {
@@ -537,7 +604,14 @@
             "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d228512-Reviews-Renaissance_Barcelona_Hotel-Barcelona_Catalonia.html"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "高級感や内装を楽しむ候補。Marriott掲載の口コミで清潔な部屋と浴室を評価する声もあります。シャワーの水漏れや換気への指摘があるので、清潔さだけを理由とする予算増は優先しません。",
+        "moreSources": [
+          {
+            "label": "Marriottの宿泊者レビュー（スペイン語ページ）",
+            "url": "https://www.marriott.com/es/hotels/bcndm-renaissance-barcelona-hotel/"
+          }
+        ]
       }
     },
     {
@@ -606,7 +680,14 @@
             "url": "https://www.marriott.com/hotels/travel/bcnmd-le-meridien-barcelona/"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "立地や設備には魅力がありますが、浴室床・カーペット・湿気に関する具体的な投稿があるため、今回の清潔さ重視では優先度を下げます。",
+        "moreSources": [
+          {
+            "label": "現地宿泊レポート（英語）",
+            "url": "https://frequentmiler.com/le-meridien-barcelona-bottom-line-review-a-mixed-bag/"
+          }
+        ]
       }
     },
     {
@@ -650,7 +731,14 @@
             "url": "https://gateera.com/hotels/hotel-continental-barcelona"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "ランブラス通りの便利さと軽食を重視する候補。湿気臭やカーペットの臭いに加え、内側の客室が暗かったとの投稿も。部屋でゆっくり過ごす新婚旅行なら優先度は低め。",
+        "moreSources": [
+          {
+            "label": "Trip.comの宿泊者レビュー（英語）",
+            "url": "https://www.trip.com/hotels/barcelona-hotel-detail-754210/hotel-continental-barcelona/review.html"
+          }
+        ]
       }
     },
     {
@@ -695,7 +783,14 @@
             "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d206921-Reviews-NH_Collection_Barcelona_Gran_Hotel_Calderon-Barcelona_Catalonia.html"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "屋上や立地を楽しみたい場合の候補。Expediaでは客室の清潔さを評価する声もある一方、別のサイトでは滞在中の清掃やタオル交換に不満があり、清掃の安定感を優先するならHCCを上に。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（英語）",
+            "url": "https://www.expedia.co.in/Barcelona-Hotels-NH-Collection-Barcelona-Gran-Hotel-Calderon.h523278.Hotel-Information?rfrr=HOT.HIS.question.link.click"
+          }
+        ]
       }
     },
     {
@@ -729,7 +824,14 @@
             "url": "https://www.travelocity.com/Paris-Hotels-Hotel-Victoria-Paris.h14777624.Hotel-Information"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "価格と駅への近さは魅力。寝具の髪の毛と浴室のカビを指摘する別々の投稿があり、今回は見送り寄り。清潔だった宿泊者の声も原文で確認できます。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（英語）",
+            "url": "https://www.expedia.com/Paris-Hotels-Hotel-Victoria-Paris.h14777624.Hotel-Information"
+          }
+        ]
       }
     },
     {
@@ -765,7 +867,18 @@
             "url": "https://en.planetofhotels.com/france/paris/lautrec-opera"
           }
         ],
-        "firstChoice": false
+        "firstChoice": false,
+        "honeymoon": "立地と予算のバランスで候補に残せます。客室がきれいだったという直近の英語口コミと浴室のカビへの指摘の両方があり、清潔さに不安を残したくないならロルセオペラを優先。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（フランス語）",
+            "url": "https://www.expedia.fr/Paris-Hotel-Lautrec-Opera.h562160.Description-Hotel?equalTargetTab=tab-3"
+          },
+          {
+            "label": "Expediaの宿泊者レビュー（英語）",
+            "url": "https://www.expedia.com/Paris-Hotels-Lautrec-Opera.h562160.Hotel-Information?equalTargetTab=tab-2"
+          }
+        ]
       }
     },
     {
@@ -799,7 +912,18 @@
             "url": "https://www.expedia.co.uk/Paris-Hotels-Hotel-Horset-Opera.h8235.Hotel-Information?equalTargetTab=tab-2"
           }
         ],
-        "firstChoice": true
+        "firstChoice": true,
+        "honeymoon": "パリの第一候補。公式には中庭に面するツインも掲載。静かさと寝具を重視するなら、中庭側のツインと浴室タイプを希望できるか確認。掲載写真と予約客室の一致は要確認です。",
+        "moreSources": [
+          {
+            "label": "Expediaの宿泊者レビュー（フランス語）",
+            "url": "https://www.expedia.fr/Paris-Hotel-Hotel-Horset-Opera.h8235.Description-Hotel"
+          },
+          {
+            "label": "公式のツイン客室・浴室写真（英語）",
+            "url": "https://www.hotelhorsetopera.com/en/rooms/twin-bedded-rooms/"
+          }
+        ]
       }
     }
   ],

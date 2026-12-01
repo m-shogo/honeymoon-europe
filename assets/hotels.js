@@ -90,13 +90,21 @@ function reviewLinks(review) {
 function cleanlinessRating(value) {
   return `<span class="cleanliness-score">${stars(value / 2)} <span>${value.toFixed(1)} / 10</span></span>`;
 }
-function guestReviewCard(review) {
+function guestReviewCard(review, hotel) {
   return `<section class="guest-review${review.firstChoice ? ' guest-review--pick' : ''}">
     <div class="guest-review-heading"><strong>✦ 口コミの清潔さ</strong>${cleanlinessRating(review.cleanliness)}</div>
     <p class="guest-verdict">${text(review.verdict)}</p>
     <p><b>良かった声</b> ${text(review.good)}</p>
     <p><b>気になる声・条件</b> ${text(review.caution)}</p>
     <p class="small">${reviewLinks(review)}</p>
+    <details data-details="overseas-reviews">
+      <summary>海外の原文・新婚旅行での確認ポイント</summary>
+      <p>${text(review.honeymoon)}</p>
+      <ul class="review-sources">
+        ${review.moreSources.map(source => `<li>${link(source.url, source.label)}</li>`).join('')}
+        ${hotel.official ? `<li>${link(hotel.official, 'ホテル公式サイト')}</li>` : ''}
+      </ul>
+    </details>
   </section>`;
 }
 function renderBudget() {
@@ -148,7 +156,7 @@ ${h.city !== 'venice' ? `<label class="compare-toggle"><input type="checkbox" da
     <div class="row">
     ${h.city !== 'venice' ? `<button class="primary" data-select="${h.id}">${state.selections[h.city] === p.id ? '選択を解除' : 'このプランを宿泊費に追加'}</button>` : ''}
     </div>
-    ${guestReviewCard(h.guestReview)}
+    ${guestReviewCard(h.guestReview, h)}
     ${ratingGrid(entries.slice(0, 7))}
     <details data-details="facts"><summary>客室・立地・評価の詳細</summary>
       <dl><dt>メリット</dt><dd>${text(h.pros)}</dd><dt>気になる点</dt><dd>${text(h.cons)}</dd>
@@ -238,6 +246,7 @@ function comparison() {
     ['良かった声', h => h.guestReview.good],
     ['気になる声・条件', h => h.guestReview.caution],
     ['口コミの出典', h => h.guestReview.sources.map(source => source.url).join(' · '), 'sources'],
+    ['新婚旅行での確認ポイント', h => h.guestReview.honeymoon],
     ['全泊分', (h,p) => yen(price(p))],
     ['最安との差', (h,p) => price(p) == null ? '未確認' : '+' + yen(price(p) - min)],
     ['1泊平均', (h,p) => price(p) == null ? '未確認' : yen(price(p) / data.cities[h.city].nights)],
