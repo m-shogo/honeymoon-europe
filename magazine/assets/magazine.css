@@ -415,6 +415,14 @@ p { margin: 0 0 1em; }
 .subnav__in::-webkit-scrollbar { display: none; }
 .subnav a { flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-family: var(--f-round); font-weight: 900; font-size: 13px; padding: 6px 14px; border-radius: 999px; background: var(--cream); color: var(--ink); }
 .subnav a:hover, .subnav a.on { background: var(--c); color: #fff; }
+.field-nav { margin: 24px auto 0; max-width: 760px; padding: clamp(16px, 4vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--cream); scroll-margin-top: 115px; }
+.field-nav h2 { margin: 0 0 12px; color: var(--c); font: 900 25px var(--f-round); }
+.field-nav h3 { margin: 18px 0 8px; font: 900 15px var(--f-round); }
+.field-nav label { display: block; margin-bottom: 6px; font-weight: 700; }
+.field-nav select { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--ink-2); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.field-nav__actions, .field-nav__nearby { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.field-nav .btn { min-height: 44px; }
+.field-nav p { margin: 12px 0 0; font-size: 13px; }
 html { scroll-padding-top: 120px; }
 
 .sec#sec-plan { padding-top: clamp(36px, 5vw, 64px); }
@@ -549,6 +557,8 @@ details[open] > summary .chev::after { transform: translate(-50%, -50%) rotate(0
 .today:hover { background: var(--c2); color: #fff; }
 .hero__go { display: inline-flex; margin-top: 18px; text-decoration: none; background: var(--sun); color: var(--ink); font-family: var(--f-round); font-weight: 900; font-size: 15px; padding: 10px 22px; border-radius: 999px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); }
 .hero__go:hover { background: #fff; }
+.hero__actions { display: flex; flex-wrap: wrap; column-gap: 10px; }
+.hero__actions a + a { background: #fff; }
 @media (max-width: 720px) { .hero--day { min-height: 76vh; } .hero--day .hero__sticker { top: 70px; } }
 
 /* ホテル */
@@ -593,6 +603,8 @@ details[open] > summary .chev::after { transform: translate(-50%, -50%) rotate(0
 .walk { list-style: none; margin: -2px 0 10px; padding-left: 92px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
 .walk span { display: inline-block; background: var(--bg); padding: 2px 10px; border-radius: 999px; border: 1.5px dashed var(--line); }
 .walk.far span { border-color: var(--c); color: var(--c); }
+.walk__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+.walk__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) { .walk { padding-left: 14px; } }
 
 /* 表紙：今日・予約リスト */
@@ -746,6 +758,7 @@ body[data-page="index"] .wrap > details.panel { margin-top: 18px; }
 .nowbar a { color: #fff; text-decoration: none; display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
 .nowbar a small { font-weight: 700; font-size: 11px; letter-spacing: .08em; background: var(--c); border-radius: 999px; padding: 1px 8px; flex: none; }
 .nowbar a.nb-next small { background: #fff; color: var(--ink); }
+.nowbar a.nb-directions { align-items: center; min-height: 44px; border-top: 1px solid rgba(255,255,255,.35); text-decoration: underline; text-underline-offset: 3px; }
 .nowbar em { font-style: normal; opacity: .75; font-size: 12px; margin-left: auto; flex: none; }
 .tl2 li.it.is-now > .acc { outline: 3px solid var(--c); outline-offset: 2px; border-radius: 18px; }
 .tl2 li.it.is-now time::after { content: "いま"; display: inline-block; vertical-align: middle; font-size: 10px; line-height: 1.6; background: var(--c); color: #fff; border-radius: 999px; padding: 0 7px; margin-left: 6px; }

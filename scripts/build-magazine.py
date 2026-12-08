@@ -18,6 +18,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "magazine"
@@ -298,8 +299,31 @@ def maps_link(s):
     if s.get("coords"):
         la, lo = s["coords"]
         return f"https://www.google.com/maps/search/?api=1&query={la},{lo}"
-    from urllib.parse import quote
     return "https://www.google.com/maps/search/?api=1&query=" + quote(s.get("query") or s["name"])
+
+
+def spot_waypoint(spot):
+    if spot.get("coords"):
+        return ",".join(map(str, spot["coords"]))
+    return spot.get("query") or spot["name"]
+
+
+def directions_link(destination, mode, origin=None):
+    params = {"api": "1", "destination": spot_waypoint(destination)}
+    if mode:
+        params["travelmode"] = mode
+    if origin:
+        params["origin"] = spot_waypoint(origin)
+    return "https://www.google.com/maps/dir/?" + urlencode(params)
+
+
+def segment_links(origin, destination):
+    links = []
+    for mode, label in (("walking", "徒歩"), ("transit", "公共交通")):
+        description = f'{origin["name"]}から{destination["name"]}への{label}経路をGoogleマップで開く'
+        links.append(f'<a href="{e(directions_link(destination, mode, origin))}" target="_blank" rel="noopener" '
+                     f'aria-label="{e(description)}">{label} ↗</a>')
+    return f'<div class="walk__links">{"".join(links)}</div>'
 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -436,7 +460,10 @@ def spot_detail(sid, f):
     rows += booking_lines(s)
     rows += [("近く", s.get("nearby")), ("食べる", s.get("food")), ("買う", s.get("souvenir"))]
     dl = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in rows if v)
-    btns = [f'<a class="btn" href="{e(maps_link(s))}" target="_blank" rel="noopener">📍 Googleマップ</a>']
+    btns = [
+        f'<a class="btn" href="{e(maps_link(s))}" target="_blank" rel="noopener">📍 Googleマップ</a>',
+        f'<a class="btn" href="{e(directions_link(s, None))}" target="_blank" rel="noopener">現在地からの経路 ↗</a>',
+    ]
     if s.get("official"):
         btns.append(f'<a class="btn main" href="{e(s["official"])}" target="_blank" rel="noopener">公式・予約 ↗</a>')
     right = f'<dl class="info">{dl}</dl><div class="btns">{"".join(btns)}</div>'
@@ -494,6 +521,48 @@ def dist_km(a, b):
 
 CITY_NAMES = {"venice": "ヴェネツィア", "rome": "ローマ", "barcelona": "バルセロナ", "paris": "パリ"}
 CITY_LANG = {"venice": "it", "rome": "it", "barcelona": "es", "paris": "fr"}
+FIELD_CITIES = {
+    city["id"]: city
+    for city in json.loads((ROOT / "assets/companion-data.json").read_text())["cities"]
+}
+FIELD_CITIES["normandy"] = FIELD_CITIES["paris"]
+
+
+def field_navigation(day):
+    city = FIELD_CITIES.get(day["theme"])
+    if not city:
+        return ""
+    stops = [
+        (i, time, title, SPOTS[sid])
+        for i, (time, kind, title, _, sid) in enumerate(day["timeline"], 1)
+        if sid in SPOTS and kind not in MOVE_KINDS
+    ]
+    if not stops:
+        return ""
+    options = "".join(
+        f'<option value="t{i}" data-waypoint="{e(spot_waypoint(spot))}" '
+        f'data-directions="{e(directions_link(spot, None))}">{e(time)} {e(title)}</option>'
+        for i, time, title, spot in stops
+    )
+    first = stops[0][3]
+    links = []
+    for key, label in (("toilet", "公衆トイレ"), ("cafe", "カフェ・休憩"), ("pharmacy", "薬局"), ("grocery", "スーパー")):
+        term = city[key]
+        query = urlencode({"api": "1", "query": f"{term} near {spot_waypoint(first)}"})
+        links.append(f'<a class="btn" href="https://www.google.com/maps/search/?{e(query)}" '
+                     f'data-nearby="{e(term)}" target="_blank" rel="noopener">{label} ↗</a>')
+    return f"""<section class="field-nav" id="sec-field">
+<h2>現地ナビ</h2>
+<label for="field-stop">目的地・周辺を探す場所</label>
+<select id="field-stop" data-field-stop>{options}</select>
+<div class="field-nav__actions">
+<a class="btn main" data-field-directions href="{e(directions_link(first, None))}" target="_blank" rel="noopener">現在地からの経路 ↗</a>
+<a class="btn" data-field-detail href="#t{stops[0][0]}" data-open="t{stops[0][0]}">日程・予約情報へ</a>
+</div>
+<h3>選んだ場所の近くを探す</h3>
+<div class="field-nav__nearby">{"".join(links)}</div>
+<p>経路・周辺検索はGoogleマップで開きます。通信が必要です。</p>
+</section>"""
 
 
 def hotel_phrase(city):
@@ -811,6 +880,8 @@ def day_page(day):
     rise, sset = sun_times(d, lat, lon, tz)
     used = []
     feats = {f["id"]: f for f in day["features"]}
+    field_nav = field_navigation(day)
+    hero_field = '<a class="hero__go" href="#sec-field" data-open="sec-field">現地ナビへ ↓</a>' if field_nav else ""
 
     def use(k):
         if k and pinfo(k) and k not in used:
@@ -831,7 +902,7 @@ def day_page(day):
 <span class="hero__pill"><b>DAY {n:02d}</b>{d.month}月{d.day}日（{WEEK_JA[wd]}）· {e(day['stay'])}</span>
 <p class="hero__city">{e(day['local'])}</p>
 <h1 class="hero__copy">{day['title']}</h1>
-<a class="hero__go" href="#sec-plan" data-open="sec-plan">今日の日程へ ↓</a>
+<div class="hero__actions"><a class="hero__go" href="#sec-plan" data-open="sec-plan">今日の日程へ ↓</a>{hero_field}</div>
 </div></section>"""
 
     # ---- 今日のルート（写真の帯）
@@ -860,23 +931,28 @@ def day_page(day):
 
     # ---- 日程（アコーディオン）
     rows = []
-    prev = None  # (座標, 名前) 直前のスポット。移動の項目でリセット
+    prev = None  # 座標がある直前のスポット。移動の項目でリセット
     ride = "水上バス・水上タクシー" if theme == "venice" else "地下鉄・タクシー"
     for i, (t, kind, title, note, sid) in enumerate(day["timeline"], 1):
-        here = SPOTS.get(sid, {}).get("coords") if sid else None
-        if here and prev:
-            km = dist_km(prev[0], here)
+        spot = SPOTS.get(sid, {})
+        here = spot.get("coords")
+        if here and prev and kind not in MOVE_KINDS and prev["id"] != sid:
+            km = dist_km(prev["coords"], here)
+            name = e(prev["name"])
+            cls = "walk"
             if km < 0.15:
-                rows.append(f'<li class="walk"><span>🚶 {e(prev[1])}のすぐ近く</span></li>')
+                estimate = f'🚶 {name}のすぐ近く'
             elif km * 1.3 <= 1.9 or (kind in ("walk", "shop") and km * 1.3 <= 3):  # 街歩きの予定は歩く前提
                 mins = max(3, round(km * 1.3 / 4.5 * 60))
-                rows.append(f'<li class="walk"><span>🚶 {e(prev[1])}から 徒歩 約{mins}分（{km * 1.3:.1f}km）</span></li>')
+                estimate = f'🚶 {name}から 徒歩 約{mins}分（{km * 1.3:.1f}km）'
             else:
-                rows.append(f'<li class="walk far"><span>🚇 {e(prev[1])}から 約{km:.1f}km（直線・徒歩なら{round(km * 1.3 / 4.5 * 60)}分）・{ride}が便利</span></li>')
+                cls += " far"
+                estimate = f'🚇 {name}から 約{km:.1f}km（直線・徒歩なら{round(km * 1.3 / 4.5 * 60)}分）・{ride}が便利'
+            rows.append(f'<li class="{cls}"><span>{estimate}</span>{segment_links(prev, spot)}</li>')
         if kind in MOVE_KINDS:
             prev = None
         elif here:
-            prev = (here, SPOTS[sid]["name"])
+            prev = spot
         k = use(tl_photo_key(n, t, sid))
         thumb = f'<span class="th"><img src="{e(purl(k, 500))}" alt="" loading="lazy"></span>' if k and pinfo(k) else '<span class="th none"></span>'
         chips = []
@@ -908,7 +984,8 @@ def day_page(day):
                 body = (f'<label class="bookme"><input type="checkbox" data-book-toggle="{sid}">'
                         f'<span>🎟 予約済みにする<small>チケットを買ったらチェック。この端末に保存</small></span></label>') + body
             star = " star" if sid in feats else ""
-            rows.append(f'<li class="it{move}{star}" id="t{i}"{bk}><details class="acc"><summary>{summ}<span class="chev" aria-hidden="true"></span></summary>'
+            nav_url = e(directions_link(spot, None))
+            rows.append(f'<li class="it{move}{star}" id="t{i}"{bk} data-directions="{nav_url}"><details class="acc"><summary>{summ}<span class="chev" aria-hidden="true"></span></summary>'
                         f'<div class="acc__body">{body}<button type="button" class="acc__close" data-close>閉じる ▲</button></div></details></li>')
         elif k and pinfo(k):
             rows.append(f'<li class="it{move}" id="t{i}"><details class="acc"><summary>{summ}<span class="chev" aria-hidden="true"></span></summary>'
@@ -923,7 +1000,7 @@ def day_page(day):
                 f'<span class="sec__sub">時刻は予約前の目安。予約した時刻・列車・便に合わせて組み直す。</span></div>{nowbar}{sunbar}{tools}<ol class="tl2">{"".join(rows)}</ol></section>')
 
     panels = []
-    nav = [("sec-plan", "🗓", "日程")]
+    nav = ([("sec-field", "📍", "現地ナビ")] if field_nav else []) + [("sec-plan", "🗓", "日程")]
     # ---- 地図
     if theme != "sky":
         panels.append(panel("sec-map", "🗺", "地図", "Map", map_html(theme, 460, f"{cname}の地図"), cname, open_=True))
@@ -1080,7 +1157,7 @@ def day_page(day):
 </footer>"""
 
     body = (f'<body data-theme="{theme}" data-page="{ED['prefix']}day{n:02d}" data-root="{ED['root']}" data-edition="{ED['key']}">{mast(n)}<main>{hero}{strip}'
-            f'<div class="wrap">{intro}</div>{subnav}<div class="wrap">{timeline}<div class="panels">{"".join(panels)}</div>{offline}{pager}{foot}</div></main>'
+            f'<div class="wrap">{intro}</div>{subnav}<div class="wrap">{field_nav}{timeline}<div class="panels">{"".join(panels)}</div>{offline}{pager}{foot}</div></main>'
             f'{HOTEL_DIALOG if HOTEL_CITY.get(n) else ""}'
             f'<a class="totop" href="#" aria-label="ページの先頭へ">↑</a>'
             f'<script src="{ED['root']}assets/magazine.js?v={JS_V}" defer></script></body></html>')

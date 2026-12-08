@@ -597,6 +597,26 @@
 
   // ---------- いま・次（旅行中、その日のページで）
   var plan = document.querySelector("[data-now-date]"), nowbar = document.querySelector("[data-nowbar]");
+  var fieldStop = document.querySelector("[data-field-stop]");
+  var fieldDirections = document.querySelector("[data-field-directions]");
+  var fieldDetail = document.querySelector("[data-field-detail]");
+  var fieldNearby = document.querySelectorAll("[data-nearby]");
+  var fieldChosen = false;
+  function updateFieldLinks() {
+    var option = fieldStop.selectedOptions[0];
+    if (!option) return;
+    fieldDirections.href = option.dataset.directions;
+    fieldDetail.href = "#" + option.value;
+    fieldDetail.dataset.open = option.value;
+    fieldNearby.forEach(function (link) {
+      var params = new URLSearchParams({ api: "1", query: link.dataset.nearby + " near " + option.dataset.waypoint });
+      link.href = "https://www.google.com/maps/search/?" + params;
+    });
+  }
+  if (fieldStop) fieldStop.addEventListener("change", function () {
+    fieldChosen = true;
+    updateFieldLinks();
+  });
   function paintNow() {
     if (!plan || !nowbar) return;
     var tz = plan.getAttribute("data-now-tz"), n = localNow(tz);
@@ -608,12 +628,32 @@
     if (n.date !== plan.getAttribute("data-now-date") || !items.length) { nowbar.hidden = true; return; }
     var cur = null, nxt = null;
     items.forEach(function (x) { if (x.mins <= n.mins) cur = x; else if (!nxt) nxt = x; });
+    if (fieldStop && !fieldChosen) {
+      var available = items.filter(function (x) {
+        return Array.from(fieldStop.options).some(function (option) { return option.value === x.li.id; });
+      });
+      var target = available.find(function (x) { return x.mins > n.mins; }) || available[available.length - 1];
+      if (target) {
+        fieldStop.value = target.li.id;
+        updateFieldLinks();
+      }
+    }
     items.forEach(function (x) { if (cur && x.mins < cur.mins) x.li.classList.add("is-done"); });
     var html = "";
     if (cur) { cur.li.classList.add("is-now"); html += '<a href="#' + cur.li.id + '"><small>いま</small><span>' + cur.t + " " + cur.title + "</span></a>"; }
     if (nxt) { nxt.li.classList.add("is-next"); var left = nxt.mins - n.mins; html += '<a class="nb-next" href="#' + nxt.li.id + '"><small>つぎ</small><span>' + nxt.t + " " + nxt.title + "</span><em>あと" + (left >= 60 ? Math.floor(left / 60) + "時間" : "") + (left % 60) + "分</em></a>"; }
     else html += '<a class="nb-next" href="#sec-memo"><small>つぎ</small><span>今日の予定はおしまい。おつかれさま！</span></a>';
     nowbar.innerHTML = html + (n.test ? '<a><small>試験</small><span>?now= で表示中</span></a>' : "");
+    var directions = nxt && nxt.li.dataset.directions;
+    if (directions) {
+      var link = document.createElement("a");
+      link.className = "nb-directions";
+      link.href = directions;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "現在地から「" + nxt.title + "」へ ↗";
+      nowbar.appendChild(link);
+    }
     nowbar.hidden = false;
     return (cur || nxt || {}).li || null;
   }
