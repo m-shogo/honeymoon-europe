@@ -528,29 +528,89 @@ FIELD_CITIES = {
 FIELD_CITIES["normandy"] = FIELD_CITIES["paris"]
 
 
+FIELD_TRANSPORT = {
+    1: {"19:30": ("羽田空港 第3ターミナル", "Haneda Airport Terminal 3, Tokyo")},
+    2: {"11:10": ("ヴェネツィア空港（VCE）", "Venice Marco Polo Airport, Venezia")},
+    4: {"09:30": ("ヴェネツィア・サンタ・ルチア駅", "Venezia Santa Lucia, Venezia"),
+        "14:30": ("ローマ・テルミニ駅", "Roma Termini, Roma")},
+    6: {"10:00": ("ローマ・テルミニ駅", "Roma Termini, Roma"),
+        "11:00": ("フィウミチーノ空港（FCO）", "Rome Fiumicino Airport, Fiumicino"),
+        "14:25": ("バルセロナ空港（BCN）", "Barcelona El Prat Airport, Barcelona")},
+    9: {"11:30": ("バルセロナ空港（BCN）", "Barcelona El Prat Airport, Barcelona"),
+        "17:40": ("シャルル・ド・ゴール空港（CDG）", "Paris Charles de Gaulle Airport, Roissy-en-France")},
+    10: {"07:10": ("マイバス集合場所（候補）", "18 Rue des Pyramides, 75001 Paris")},
+    12: {"18:00": ("シャルル・ド・ゴール空港（CDG）", "Paris Charles de Gaulle Airport, Roissy-en-France")},
+    13: {"19:55": ("羽田空港", "Haneda Airport, Tokyo")},
+}
+FIELD_PHRASES = {
+    "venice": ("it", "Dov’è il bagno?"),
+    "rome": ("it", "Dov’è il bagno?"),
+    "barcelona": ("es", "¿Dónde está el baño?"),
+    "paris": ("fr", "Où sont les toilettes ?"),
+    "normandy": ("fr", "Où sont les toilettes ?"),
+}
+
+
 def field_navigation(day):
-    city = FIELD_CITIES.get(day["theme"])
-    if not city:
-        return ""
-    stops = [
-        (i, time, title, SPOTS[sid])
-        for i, (time, kind, title, _, sid) in enumerate(day["timeline"], 1)
-        if sid in SPOTS and kind not in MOVE_KINDS
-    ]
+    theme = day["theme"]
+    city = FIELD_CITIES.get(theme)
+    transport = FIELD_TRANSPORT.get(day["n"], {})
+    stops = []
+    reservations = []
+    for i, (time, kind, title, _, sid) in enumerate(day["timeline"], 1):
+        if not re.fullmatch(r"\d{2}:\d{2}", time):
+            continue
+        spot = SPOTS.get(sid)
+        transfer = transport.get(time)
+        if transfer:
+            dest, address = transfer
+            stops.append((i, time, dest, {"name": dest, "query": address}, True))
+        elif spot and kind not in MOVE_KINDS:
+            stops.append((i, time, title, spot, False))
+        if (sid and bookable(sid)) or transfer:
+            reservations.append(f'<li><a href="#t{i}" data-open="t{i}">{e(time)} {e(title)}</a></li>')
     if not stops:
         return ""
     options = "".join(
-        f'<option value="t{i}" data-waypoint="{e(spot_waypoint(spot))}" '
+        f'<option value="t{i}" data-time="{e(time)}" data-waypoint="{e(spot_waypoint(spot))}" '
         f'data-directions="{e(directions_link(spot, None))}">{e(time)} {e(title)}</option>'
-        for i, time, title, spot in stops
+        for i, time, title, spot, _ in stops
     )
     first = stops[0][3]
     links = []
-    for key, label in (("toilet", "公衆トイレ"), ("cafe", "カフェ・休憩"), ("pharmacy", "薬局"), ("grocery", "スーパー")):
-        term = city[key]
-        query = urlencode({"api": "1", "query": f"{term} near {spot_waypoint(first)}"})
-        links.append(f'<a class="btn" href="https://www.google.com/maps/search/?{e(query)}" '
-                     f'data-nearby="{e(term)}" target="_blank" rel="noopener">{label} ↗</a>')
+    if city:
+        for key, label in (("toilet", "公衆トイレ"), ("cafe", "カフェ・休憩"), ("pharmacy", "薬局"), ("grocery", "スーパー")):
+            term = city[key]
+            query = urlencode({"api": "1", "query": f"{term} near {spot_waypoint(first)}"})
+            links.append(f'<a class="btn" href="https://www.google.com/maps/search/?{e(query)}" '
+                         f'data-nearby="{e(term)}" target="_blank" rel="noopener">{label} ↗</a>')
+    nearby = ""
+    if links:
+        lang, phrase = FIELD_PHRASES[theme]
+        official = (f'<a class="btn" href="{e(city["toiletOfficial"])}" target="_blank" rel="noopener">公式のトイレ案内 ↗</a>'
+                    if theme != "normandy" else "")
+        nearby = f"""<h3>選んだ場所の近くを探す</h3>
+<div class="field-nav__nearby">{"".join(links)}{official}</div>
+<details class="field-nav__details"><summary>「トイレはどこ？」を見せる</summary>
+<p class="field-nav__phrase" lang="{lang}">{e(phrase)}</p></details>"""
+    transfer_list = "".join(
+        f'<li><a href="{e(directions_link(spot, None))}" target="_blank" rel="noopener">{e(title)} ↗</a>'
+        f'<small>{e(spot_waypoint(spot))}</small></li>'
+        for _, _, title, spot, is_transfer in stops if is_transfer
+    )
+    transport_html = (f'<details class="field-nav__details"><summary>駅・空港・集合場所</summary>'
+                      f'<ul class="field-nav__list">{transfer_list}</ul>'
+                      '<p>予約票で駅名・ターミナル・集合場所を確認してください。</p></details>') if transfer_list else ""
+    if day["n"] == 10 and transfer_list:
+        transport_html = transport_html.replace(
+            '</details>', '<p><a href="https://www.mybus-europe.jp/eBroucher.do?cityCode=PAR&amp;countryCode=FR&amp;itemCode=JPFR0108" target="_blank" rel="noopener">マイバス公式の集合案内 ↗</a></p></details>')
+    booked = "".join(reservations)
+    booked = (f'<ul class="field-nav__list">{booked}</ul><p>掲載時刻は予定です。確定した時刻は下のメモへ。</p>'
+              if booked else "")
+    hotel = ('<div data-field-hotel><p data-field-hotel-address></p>'
+             '<div class="field-nav__actions"><button class="btn" type="button" data-field-hotel-open>ホテル住所カード</button>'
+             '<a class="btn" data-field-hotel-route target="_blank" rel="noopener" hidden>ホテルに戻る ↗</a></div></div>'
+             if HOTEL_CITY.get(day["n"]) else "")
     return f"""<section class="field-nav" id="sec-field">
 <h2>現地ナビ</h2>
 <label for="field-stop">目的地・周辺を探す場所</label>
@@ -559,8 +619,19 @@ def field_navigation(day):
 <a class="btn main" data-field-directions href="{e(directions_link(first, None))}" target="_blank" rel="noopener">現在地からの経路 ↗</a>
 <a class="btn" data-field-detail href="#t{stops[0][0]}" data-open="t{stops[0][0]}">日程・予約情報へ</a>
 </div>
-<h3>選んだ場所の近くを探す</h3>
-<div class="field-nav__nearby">{"".join(links)}</div>
+<div class="field-nav__actions" aria-label="この場所の進捗">
+<button class="btn" type="button" data-field-status="next" aria-pressed="false">次はここ</button>
+<button class="btn" type="button" data-field-status="done" aria-pressed="false">行った</button>
+<button class="btn" type="button" data-field-status="skip" aria-pressed="false">今日は飛ばす</button>
+</div><p data-field-feedback role="status"></p>
+<details class="field-nav__details" open><summary>今日の予約・帰り道</summary>
+{booked}
+<label for="field-bookings">予約時刻・集合場所のメモ</label>
+<textarea id="field-bookings" data-memo="field-bookings" rows="2" maxlength="800" placeholder="例：15:30入場、北側の入口に集合"></textarea>
+<p>この端末に保存します。予約番号は入力せず、QRコードは公式アプリや写真に保存してください。</p>
+{hotel}</details>
+{transport_html}
+{nearby}
 <p>経路・周辺検索はGoogleマップで開きます。通信が必要です。</p>
 </section>"""
 

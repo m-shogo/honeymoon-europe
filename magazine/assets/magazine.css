@@ -423,6 +423,15 @@ p { margin: 0 0 1em; }
 .field-nav__actions, .field-nav__nearby { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .field-nav .btn { min-height: 44px; }
 .field-nav p { margin: 12px 0 0; font-size: 13px; }
+.field-nav .btn[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.field-nav .btn[hidden] { display: none; }
+.field-nav__details { margin-top: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.field-nav__details summary { cursor: pointer; font-weight: 900; padding: 7px 0; }
+.field-nav__details textarea { width: 100%; padding: 10px; border: 1px solid var(--ink-2); border-radius: 10px; font: inherit; font-size: 16px; }
+.field-nav__list { margin: 8px 0; padding-left: 22px; }
+.field-nav__list li { margin-bottom: 8px; }
+.field-nav__list small { display: block; }
+.field-nav p.field-nav__phrase { font-size: clamp(24px, 6vw, 38px); font-weight: 900; }
 html { scroll-padding-top: 120px; }
 
 .sec#sec-plan { padding-top: clamp(36px, 5vw, 64px); }

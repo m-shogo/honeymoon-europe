@@ -18,6 +18,10 @@
       clearTimeout(t);
       t = setTimeout(function () { store.set(key, area.value); }, 300);
     });
+    if (area.id === "field-bookings") area.addEventListener("change", function () {
+      clearTimeout(t);
+      store.set(key, area.value);
+    });
   });
 
   // 写真の帯・ページ内メニューから、その場所／欄を開いて移動
@@ -229,12 +233,29 @@
       if (lab) lab.textContent = h.name ? h.name : "ホテルを登録する";
       chip.classList.toggle("set", !!h.name);
     });
+    var fieldHotel = document.querySelector("[data-field-hotel]");
+    var hotelChip = document.querySelector("[data-hotel]");
+    if (fieldHotel && hotelChip) {
+      var hotel = readHotel(hotelChip.dataset.hotel);
+      var address = [hotel.name, hotel.addr].filter(Boolean).join(" · ");
+      var route = fieldHotel.querySelector("[data-field-hotel-route]");
+      fieldHotel.querySelector("[data-field-hotel-address]").textContent = address || "ホテル住所を登録できます。";
+      route.hidden = !address;
+      if (address) route.href = "https://www.google.com/maps/dir/?" + new URLSearchParams({
+        api: "1", destination: [hotel.name, hotel.addr, hotelChip.dataset.cityName].filter(Boolean).join(", ")
+      });
+      else route.removeAttribute("href");
+    }
   }
   labelHotels();
   if (dlg) {
     var curChip = null;
     var form = dlg.querySelector("form");
     var v = function (k) { return dlg.querySelector('[data-v="' + k + '"]'); };
+    var fieldHotelOpen = document.querySelector("[data-field-hotel-open]");
+    if (fieldHotelOpen) fieldHotelOpen.addEventListener("click", function () {
+      document.querySelector("[data-hotel]").click();
+    });
     function showView() {
       var c = curChip.getAttribute("data-hotel"), h = readHotel(c);
       v("city").textContent = curChip.getAttribute("data-city-name") + "のホテル";
@@ -601,7 +622,32 @@
   var fieldDirections = document.querySelector("[data-field-directions]");
   var fieldDetail = document.querySelector("[data-field-detail]");
   var fieldNearby = document.querySelectorAll("[data-nearby]");
-  var fieldChosen = false;
+  var fieldButtons = document.querySelectorAll("[data-field-status]");
+  var fieldFeedback = document.querySelector("[data-field-feedback]");
+  var fieldKey = "techo:" + page + ":field-progress";
+  var fieldChosen = false, progress = {};
+  if (fieldStop) {
+    try {
+      var savedProgress = JSON.parse(store.get(fieldKey) || "{}");
+      Array.from(fieldStop.options).forEach(function (option) {
+        var saved = savedProgress && savedProgress[option.value];
+        if (["next", "done", "skip"].includes(saved)) progress[option.value] = saved;
+      });
+    } catch (e) { /* An unreadable record can be recreated. */ }
+  }
+  function chooseFieldStop(mins) {
+    if (!fieldStop || fieldChosen) return;
+    var options = Array.from(fieldStop.options);
+    var pending = options.filter(function (option) { return !progress[option.value]; });
+    var next = options.find(function (option) { return progress[option.value] === "next"; });
+    if (!next && mins !== undefined) next = pending.find(function (option) {
+      var time = option.dataset.time.split(":");
+      return +time[0] * 60 + +time[1] > mins;
+    });
+    next = next || pending[0];
+    if (next) fieldStop.value = next.value;
+    updateFieldLinks();
+  }
   function updateFieldLinks() {
     var option = fieldStop.selectedOptions[0];
     if (!option) return;
@@ -612,10 +658,30 @@
       var params = new URLSearchParams({ api: "1", query: link.dataset.nearby + " near " + option.dataset.waypoint });
       link.href = "https://www.google.com/maps/search/?" + params;
     });
+    fieldButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(progress[option.value] === button.dataset.fieldStatus));
+    });
   }
   if (fieldStop) fieldStop.addEventListener("change", function () {
     fieldChosen = true;
+    fieldFeedback.textContent = "";
     updateFieldLinks();
+  });
+  fieldButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = fieldStop.value, status = button.dataset.fieldStatus;
+      var title = fieldStop.selectedOptions[0].textContent;
+      var clear = progress[id] === status;
+      if (status === "next") {
+        Object.keys(progress).forEach(function (key) { if (progress[key] === "next") delete progress[key]; });
+      }
+      if (clear) delete progress[id];
+      else progress[id] = status;
+      store.set(fieldKey, JSON.stringify(progress));
+      fieldChosen = false;
+      paintNow();
+      fieldFeedback.textContent = title + (clear ? " の記録を取り消しました。" : " を「" + button.textContent + "」にしました。");
+    });
   });
   function paintNow() {
     if (!plan || !nowbar) return;
@@ -625,26 +691,26 @@
       return m ? { li: li, mins: +m[1] * 60 + +m[2], t: tm.textContent.trim(), title: (li.querySelector(".ttl") || {}).textContent || "" } : null;
     }).filter(Boolean);
     items.forEach(function (x) { x.li.classList.remove("is-now", "is-next", "is-done"); });
-    if (n.date !== plan.getAttribute("data-now-date") || !items.length) { nowbar.hidden = true; return; }
+    var isToday = n.date === plan.getAttribute("data-now-date");
+    chooseFieldStop(isToday ? n.mins : undefined);
+    if (!isToday || !items.length) { nowbar.hidden = true; return; }
     var cur = null, nxt = null;
-    items.forEach(function (x) { if (x.mins <= n.mins) cur = x; else if (!nxt) nxt = x; });
-    if (fieldStop && !fieldChosen) {
-      var available = items.filter(function (x) {
-        return Array.from(fieldStop.options).some(function (option) { return option.value === x.li.id; });
-      });
-      var target = available.find(function (x) { return x.mins > n.mins; }) || available[available.length - 1];
-      if (target) {
-        fieldStop.value = target.li.id;
-        updateFieldLinks();
-      }
-    }
+    items.forEach(function (x) {
+      if (x.mins <= n.mins) cur = x;
+      else if (!nxt && !progress[x.li.id]) nxt = x;
+    });
+    nxt = items.find(function (x) { return progress[x.li.id] === "next"; }) || nxt;
     items.forEach(function (x) { if (cur && x.mins < cur.mins) x.li.classList.add("is-done"); });
     var html = "";
     if (cur) { cur.li.classList.add("is-now"); html += '<a href="#' + cur.li.id + '"><small>いま</small><span>' + cur.t + " " + cur.title + "</span></a>"; }
-    if (nxt) { nxt.li.classList.add("is-next"); var left = nxt.mins - n.mins; html += '<a class="nb-next" href="#' + nxt.li.id + '"><small>つぎ</small><span>' + nxt.t + " " + nxt.title + "</span><em>あと" + (left >= 60 ? Math.floor(left / 60) + "時間" : "") + (left % 60) + "分</em></a>"; }
+    if (nxt) { nxt.li.classList.add("is-next"); var left = nxt.mins - n.mins; html += '<a class="nb-next" href="#' + nxt.li.id + '"><small>つぎ</small><span>' + nxt.t + " " + nxt.title + "</span>" + (left > 0 ? "<em>あと" + (left >= 60 ? Math.floor(left / 60) + "時間" : "") + (left % 60) + "分</em>" : "") + "</a>"; }
     else html += '<a class="nb-next" href="#sec-memo"><small>つぎ</small><span>今日の予定はおしまい。おつかれさま！</span></a>';
     nowbar.innerHTML = html + (n.test ? '<a><small>試験</small><span>?now= で表示中</span></a>' : "");
     var directions = nxt && nxt.li.dataset.directions;
+    if (!directions && nxt && fieldStop) {
+      var option = Array.from(fieldStop.options).find(function (item) { return item.value === nxt.li.id; });
+      if (option) directions = option.dataset.directions;
+    }
     if (directions) {
       var link = document.createElement("a");
       link.className = "nb-directions";

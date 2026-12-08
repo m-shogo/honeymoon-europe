@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#283a6b">
 <title>DAY 09 2/8（月）Paris｜ふたりの欧州手帖</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/magazine.css?v=040a3ae4">
+<link rel="stylesheet" href="assets/magazine.css?v=3dbc75ad">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -43,13 +43,27 @@
 </div></div></div><nav class="subnav" aria-label="このページの中"><div class="subnav__in"><a href="#sec-field" data-open="sec-field"><span>📍</span>現地ナビ</a><a href="#sec-plan" data-open="sec-plan"><span>🗓</span>日程</a><a href="#sec-map" data-open="sec-map"><span>🗺</span>地図</a><a href="#sec-hotels" data-open="sec-hotels"><span>🏨</span>ホテル</a><a href="#sec-food" data-open="sec-food"><span>🍝</span>食べる</a><a href="#sec-gift" data-open="sec-gift"><span>🎁</span>お土産</a><a href="#sec-tips" data-open="sec-tips"><span>💡</span>注意</a><a href="#sec-hours" data-open="sec-hours"><span>🕘</span>営業</a><a href="#sec-rain" data-open="sec-rain"><span>☔</span>雨の日</a><a href="#sec-transit" data-open="sec-transit"><span>🚇</span>交通</a><a href="#sec-money" data-open="sec-money"><span>💶</span>お金</a><a href="#sec-sos" data-open="sec-sos"><span>🆘</span>緊急</a><a href="#sec-talk" data-open="sec-talk"><span>🗣</span>会話</a><a href="#sec-photos" data-open="sec-photos"><span>📷</span>写真</a><a href="#sec-memo" data-open="sec-memo"><span>✏️</span>メモ</a></div></nav><div class="wrap"><section class="field-nav" id="sec-field">
 <h2>現地ナビ</h2>
 <label for="field-stop">目的地・周辺を探す場所</label>
-<select id="field-stop" data-field-stop><option value="t1" data-waypoint="41.38173,2.17158" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=41.38173%2C2.17158">09:00 ボケリア市場で最後の買い物</option></select>
+<select id="field-stop" data-field-stop><option value="t1" data-time="09:00" data-waypoint="41.38173,2.17158" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=41.38173%2C2.17158">09:00 ボケリア市場で最後の買い物</option><option value="t3" data-time="11:30" data-waypoint="Barcelona El Prat Airport, Barcelona" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=Barcelona+El+Prat+Airport%2C+Barcelona">11:30 バルセロナ空港（BCN）</option><option value="t5" data-time="17:40" data-waypoint="Paris Charles de Gaulle Airport, Roissy-en-France" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=Paris+Charles+de+Gaulle+Airport%2C+Roissy-en-France">17:40 シャルル・ド・ゴール空港（CDG）</option></select>
 <div class="field-nav__actions">
 <a class="btn main" data-field-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=41.38173%2C2.17158" target="_blank" rel="noopener">現在地からの経路 ↗</a>
 <a class="btn" data-field-detail href="#t1" data-open="t1">日程・予約情報へ</a>
 </div>
+<div class="field-nav__actions" aria-label="この場所の進捗">
+<button class="btn" type="button" data-field-status="next" aria-pressed="false">次はここ</button>
+<button class="btn" type="button" data-field-status="done" aria-pressed="false">行った</button>
+<button class="btn" type="button" data-field-status="skip" aria-pressed="false">今日は飛ばす</button>
+</div><p data-field-feedback role="status"></p>
+<details class="field-nav__details" open><summary>今日の予約・帰り道</summary>
+<ul class="field-nav__list"><li><a href="#t3" data-open="t3">11:30 空港へ（電車かOP送迎）</a></li><li><a href="#t5" data-open="t5">17:40 パリ・シャルル・ド・ゴール空港 到着</a></li></ul><p>掲載時刻は予定です。確定した時刻は下のメモへ。</p>
+<label for="field-bookings">予約時刻・集合場所のメモ</label>
+<textarea id="field-bookings" data-memo="field-bookings" rows="2" maxlength="800" placeholder="例：15:30入場、北側の入口に集合"></textarea>
+<p>この端末に保存します。予約番号は入力せず、QRコードは公式アプリや写真に保存してください。</p>
+<div data-field-hotel><p data-field-hotel-address></p><div class="field-nav__actions"><button class="btn" type="button" data-field-hotel-open>ホテル住所カード</button><a class="btn" data-field-hotel-route target="_blank" rel="noopener" hidden>ホテルに戻る ↗</a></div></div></details>
+<details class="field-nav__details"><summary>駅・空港・集合場所</summary><ul class="field-nav__list"><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Barcelona+El+Prat+Airport%2C+Barcelona" target="_blank" rel="noopener">バルセロナ空港（BCN） ↗</a><small>Barcelona El Prat Airport, Barcelona</small></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Paris+Charles+de+Gaulle+Airport%2C+Roissy-en-France" target="_blank" rel="noopener">シャルル・ド・ゴール空港（CDG） ↗</a><small>Paris Charles de Gaulle Airport, Roissy-en-France</small></li></ul><p>予約票で駅名・ターミナル・集合場所を確認してください。</p></details>
 <h3>選んだ場所の近くを探す</h3>
-<div class="field-nav__nearby"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=toilettes+publiques+sanisette+near+41.38173%2C2.17158" data-nearby="toilettes publiques sanisette" target="_blank" rel="noopener">公衆トイレ ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=caf%C3%A9+near+41.38173%2C2.17158" data-nearby="café" target="_blank" rel="noopener">カフェ・休憩 ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=pharmacie+near+41.38173%2C2.17158" data-nearby="pharmacie" target="_blank" rel="noopener">薬局 ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=supermarch%C3%A9+near+41.38173%2C2.17158" data-nearby="supermarché" target="_blank" rel="noopener">スーパー ↗</a></div>
+<div class="field-nav__nearby"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=toilettes+publiques+sanisette+near+41.38173%2C2.17158" data-nearby="toilettes publiques sanisette" target="_blank" rel="noopener">公衆トイレ ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=caf%C3%A9+near+41.38173%2C2.17158" data-nearby="café" target="_blank" rel="noopener">カフェ・休憩 ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=pharmacie+near+41.38173%2C2.17158" data-nearby="pharmacie" target="_blank" rel="noopener">薬局 ↗</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=supermarch%C3%A9+near+41.38173%2C2.17158" data-nearby="supermarché" target="_blank" rel="noopener">スーパー ↗</a><a class="btn" href="https://www.paris.fr/pages/les-toilettes-publiques-a-paris-27216" target="_blank" rel="noopener">公式のトイレ案内 ↗</a></div>
+<details class="field-nav__details"><summary>「トイレはどこ？」を見せる</summary>
+<p class="field-nav__phrase" lang="fr">Où sont les toilettes ?</p></details>
 <p>経路・周辺検索はGoogleマップで開きます。通信が必要です。</p>
 </section><section class="sec" id="sec-plan" data-now-date="2027-02-08" data-now-tz="Europe/Paris"><div class="sec__head"><span class="sec__en">Schedule</span><h2 class="sec__title">今日の日程</h2><span class="sec__sub">時刻は予約前の目安。予約した時刻・列車・便に合わせて組み直す。</span></div><div class="nowbar" data-nowbar hidden></div><div class="sunbar"><span>☀ 08:12</span><span class="sunbar__bar" style="--rise:34.2%;--set:74.8%"></span><span>☾ 17:57</span></div><div class="tl-tools"><span>★ は今日の見どころ。タップで写真・歴史・映画・料金がひらく。🚶の時間は直線距離からの目安</span><button type="button" class="btn" data-toggle-all>すべて開く</button></div><ol class="tl2"><li class="it" id="t1" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=41.38173%2C2.17158"><details class="acc"><summary><time>09:00</time><span class="th"><img src="https://upload.wikimedia.org/wikipedia/commons/b/be/La_Boqueria.JPG" alt="" loading="lazy"></span><span class="tx"><span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10V6a3 3 0 016 0v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>SHOP</span><b class="ttl">ボケリア市場で最後の買い物</b><span class=nt>月曜は営業日。日曜に買えなかったお土産をここで。</span><span class=chips><span class="badge">⏱ 30〜60分</span>
 <span class="badge free">入場無料</span>
@@ -96,4 +110,4 @@
 <p class="hdlg__note">この端末のブラウザにだけ保存されます。予約番号やパスポート番号は入れないでください。</p>
 <div class="hdlg__btns"><button type="button" class="btn" data-hd="close">やめる</button><button type="button" class="btn main" data-hd="save">保存して表示</button></div>
 </form>
-</dialog><a class="totop" href="#" aria-label="ページの先頭へ">↑</a><script src="assets/magazine.js?v=8c306ca8" defer></script></body></html>
+</dialog><a class="totop" href="#" aria-label="ページの先頭へ">↑</a><script src="assets/magazine.js?v=08b08cde" defer></script></body></html>
