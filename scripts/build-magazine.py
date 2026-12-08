@@ -573,8 +573,10 @@ def field_navigation(day):
         return ""
     options = "".join(
         f'<option value="t{i}" data-time="{e(time)}" data-waypoint="{e(spot_waypoint(spot))}" '
+        f'data-walk-city="{e(spot.get("city") or CITY[theme][0]) if not is_transfer else ""}" '
+        f'data-walk-name="{e(spot["name"])}" '
         f'data-directions="{e(directions_link(spot, None))}">{e(time)} {e(title)}</option>'
-        for i, time, title, spot, _ in stops
+        for i, time, title, spot, is_transfer in stops
     )
     first = stops[0][3]
     links = []
@@ -624,6 +626,7 @@ def field_navigation(day):
 <button class="btn" type="button" data-field-status="done" aria-pressed="false">行った</button>
 <button class="btn" type="button" data-field-status="skip" aria-pressed="false">今日は飛ばす</button>
 </div><p data-field-feedback role="status"></p>
+<div class="field-nav__details" data-field-walk hidden></div>
 <details class="field-nav__details" open><summary>今日の予約・帰り道</summary>
 {booked}
 <label for="field-bookings">予約時刻・集合場所のメモ</label>

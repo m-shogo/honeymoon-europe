@@ -624,6 +624,7 @@
   var fieldNearby = document.querySelectorAll("[data-nearby]");
   var fieldButtons = document.querySelectorAll("[data-field-status]");
   var fieldFeedback = document.querySelector("[data-field-feedback]");
+  var fieldWalk = document.querySelector("[data-field-walk]");
   var fieldKey = "techo:" + page + ":field-progress";
   var fieldChosen = false, progress = {};
   if (fieldStop) {
@@ -667,6 +668,59 @@
     fieldFeedback.textContent = "";
     updateFieldLinks();
   });
+  function updateDayWalk() {
+    if (!fieldWalk) return;
+    var groups = [];
+    Array.from(fieldStop.options).forEach(function (option) {
+      var city = option.dataset.walkCity;
+      if (!city || progress[option.value] === "skip") return;
+      var group = groups[groups.length - 1];
+      if (!group || group.city !== city) {
+        group = { city: city, stops: [] };
+        groups.push(group);
+      }
+      var previous = group.stops[group.stops.length - 1];
+      if (!previous || previous.dataset.waypoint !== option.dataset.waypoint) group.stops.push(option);
+    });
+    var routes = [];
+    groups.forEach(function (group) {
+      // スマホブラウザでは出発地・目的地の間に最大3地点。
+      for (var start = 0; start < group.stops.length - 1; start += 4) {
+        routes.push(group.stops.slice(start, start + 5));
+      }
+    });
+    fieldWalk.replaceChildren();
+    fieldWalk.hidden = routes.length === 0;
+    if (!routes.length) return;
+    var heading = document.createElement("h3");
+    heading.textContent = "今日の徒歩ルート";
+    fieldWalk.appendChild(heading);
+    routes.forEach(function (stops, index) {
+      var origin = stops[0].dataset, destination = stops[stops.length - 1].dataset;
+      var params = new URLSearchParams({
+        api: "1", travelmode: "walking", origin: origin.waypoint, destination: destination.waypoint
+      });
+      var waypoints = stops.slice(1, -1).map(function (stop) { return stop.dataset.waypoint; });
+      if (waypoints.length) params.set("waypoints", waypoints.join("|"));
+      var row = document.createElement("div");
+      row.className = "field-nav__actions";
+      var link = document.createElement("a");
+      link.className = "btn";
+      link.href = "https://www.google.com/maps/dir/?" + params;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = routes.length === 1 ? "観光地をこの順番でGoogleマップに開く ↗"
+        : "ルート " + (index + 1) + " · " + origin.walkName + " → " + destination.walkName + " ↗";
+      row.appendChild(link);
+      fieldWalk.appendChild(row);
+    });
+    var note = document.createElement("p");
+    note.textContent = routes.length === 1
+      ? "最初の観光地から最後の観光地までの徒歩時間を、Googleマップで確認できます。"
+      : "市内の徒歩ルートを分けて表示しています。各ルートの徒歩時間はGoogleマップで確認できます。";
+    fieldWalk.appendChild(note);
+  }
+  updateDayWalk();
   fieldButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       var id = fieldStop.value, status = button.dataset.fieldStatus;
@@ -679,6 +733,7 @@
       else progress[id] = status;
       store.set(fieldKey, JSON.stringify(progress));
       fieldChosen = false;
+      updateDayWalk();
       paintNow();
       fieldFeedback.textContent = title + (clear ? " の記録を取り消しました。" : " を「" + button.textContent + "」にしました。");
     });
