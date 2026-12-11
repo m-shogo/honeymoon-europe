@@ -36,6 +36,24 @@ try{
     const overflow=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,win:window.innerWidth}));
     assert.ok(overflow.doc<=overflow.win+1,JSON.stringify({width,overflow}));
     await page.screenshot({path:shotDir+'/'+width+'-overview.png'});
+    await page.locator('[data-scenario="save"]').click();
+    assert.equal(await page.locator('#together-total').innerText(),'228,411円');
+    assert.equal(await page.locator('#budget-total').innerText(),'228,411円');
+    await page.locator('[data-scenario="hybrid"]').click();
+    assert.equal(await page.locator('#together-total').innerText(),'260,411円');
+    await page.locator('[data-pair-plan="santina-his"]').click();
+    assert.equal(await page.locator('#together-total').innerText(),'268,510円');
+    assert.equal(await page.locator('[data-pair-plan="santina-his"]').getAttribute('aria-pressed'),'true');
+    await page.locator('#copy-together').click();
+    await page.waitForFunction(()=>document.getElementById('share-status').textContent.length>0);
+    await page.locator('#together-result').screenshot({path:shotDir+'/'+width+'-together-result.png'});
+    await page.locator('.pair-city').first().screenshot({path:shotDir+'/'+width+'-couple-compare.png'});
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#together-total').innerText(),'268,510円');
+    await page.locator('#clear-budget').click();
+    assert.equal(await page.locator('#together-total').innerText(),'0円');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'couple guide page overflow');
+
     await page.locator('[data-filter="all"]').click();
     assert.equal(await page.locator('.ticket:visible').count(),25);
     await page.locator('#ticket-search').fill('エッフェル塔');
