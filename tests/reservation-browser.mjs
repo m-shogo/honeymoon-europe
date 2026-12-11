@@ -19,7 +19,7 @@ const browser=await chromium.launch({headless:true});
 const shotDir='test-artifacts/reservation';
 await mkdir(shotDir,{recursive:true});
 try{
-  for(const width of [1440,768,390,320]){
+  for(const width of [1440,1280,768,390,320]){
     const context=await browser.newContext({viewport:{width,height:width>=768?1000:844},deviceScaleFactor:1});
     const page=await context.newPage(),errors=[];
     page.on('pageerror',err=>errors.push(err.message));
@@ -41,6 +41,10 @@ try{
     await page.locator('#ticket-search').fill('エッフェル塔');
     assert.equal(await page.locator('.ticket:visible').count(),1);
     await page.locator('#ticket-search').fill('');
+    await page.locator('#ticket-order').selectOption('date');
+    assert.equal(await page.locator('.ticket:visible').first().getAttribute('id'),'ticket-0');
+    await page.locator('#ticket-order').selectOption('priority');
+    assert.equal(await page.locator('.ticket:visible').first().getAttribute('id'),'ticket-10');
     await page.locator('#ticket-city').selectOption('rome');
     assert.ok(await page.locator('.ticket:visible').count()>0);
     await page.locator('#ticket-city').selectOption('all');
@@ -58,6 +62,10 @@ try{
     assert.equal(await page.locator('.hotel:visible').count(),7);
     await page.locator('#hotel-sort').selectOption('price');
     assert.equal(await page.locator('#barcelona .hotel').first().getAttribute('id'),'BCN00522');
+    assert.equal(await page.locator('#barcelona tbody tr').first().locator('a').getAttribute('href'),'#BCN00522');
+    await page.locator('#availability-BCN00522').selectOption('available');
+    assert.equal(await page.locator('#hotel-status-count').innerText(),'1 / 14軒 記録済み');
+    assert.match(await page.locator('[data-scan-availability=BCN00522]').innerText(),/手入力/);
     await page.locator('#barcelona .hotel').first().locator('.hotel-more > summary').click();
     assert.ok(await page.locator('#BCN00522 .hotel-more').evaluate(el=>el.open));
     await page.locator('#barcelona [data-compare="BCN00522"]').check();
@@ -72,6 +80,13 @@ try{
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('#budget-total').innerText(),'286,900円');
     assert.equal(await page.locator('#compare-count').innerText(),'2');
+    assert.equal(await page.locator('#availability-BCN00522').inputValue(),'available');
+    await page.locator('#compare-open').click();
+    await page.locator('#compare-body .compare-item').first().getByRole('button',{name:'比較から外す'}).click();
+    assert.equal(await page.locator('#compare-count').innerText(),'1');
+    await page.locator('#compare-clear').click();
+    assert.equal(await page.locator('#compare-count').innerText(),'0');
+    await page.locator('#compare-close').click();
     await page.locator('#clear-budget').click();
     assert.equal(await page.locator('#budget-total').innerText(),'0円');
     await page.goto(url+'#BCN00281');
