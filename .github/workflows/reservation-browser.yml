@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'reservation-magazine.html'
+      - 'tour-comparison.html'
       - 'tests/reservation-browser.mjs'
       - '.github/workflows/reservation-browser.yml'
   pull_request:
     paths:
       - 'reservation-magazine.html'
+      - 'tour-comparison.html'
       - 'tests/reservation-browser.mjs'
       - '.github/workflows/reservation-browser.yml'
   workflow_dispatch:
