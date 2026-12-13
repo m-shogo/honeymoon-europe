@@ -114,6 +114,40 @@ try{
     const after=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
     assert.ok(after,'page-level overflow after interaction at '+width);
     console.log('PASS '+width+'px: counts, filters, persistence, budget, sorting, compare, deep link, overflow');
+    // Official/HIS desk: visual width, navigation, filters and v1 storage migration.
+    await page.goto(url.replace('/reservation-magazine.html','/tour-comparison.html'),{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.desk-item').count(),43);
+    assert.equal(await page.locator('.desk-item:visible').count(),43);
+    assert.equal(await page.locator('.summary-grid a').count(),4);
+    assert.equal(await page.locator('.desk-item .offer a').count(),86);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tour desk overflow at '+width);
+    await page.screenshot({path:shotDir+'/'+width+'-tour-overview.png'});
+    await page.locator('#tour-13').screenshot({path:shotDir+'/'+width+'-tour-compare.png'});
+    await page.locator('#city-filter').selectOption('バルセロナ');
+    assert.ok(await page.locator('.desk-item:visible').count()>0);
+    assert.equal(await page.locator('.desk-item:visible:not([data-city="バルセロナ"])').count(),0);
+    await page.locator('#q').fill('サグラダ');
+    assert.equal(await page.locator('.desk-item:visible').count(),2);
+    await page.locator('#reset').click();
+    await page.locator('[data-filter="サブ"]').click();
+    assert.equal(await page.locator('.desk-item:visible').count(),14);
+    await page.locator('[data-filter="all"]').click();
+    await page.locator('#tour-13 [data-choice]').selectOption({label:'個人'});
+    await page.locator('#tour-13 [data-done]').check();
+    assert.equal(await page.locator('#done').innerText(),'1 / 43件 予約済み');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('honeymoon-tour-desk-v1-choice-13')),'個人');
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#tour-13 [data-choice]').inputValue(),'個人');
+    assert.ok(await page.locator('#tour-13 [data-done]').isChecked());
+    await page.locator('[data-filter="todo"]').click();
+    assert.equal(await page.locator('.desk-item:visible').count(),42);
+    await page.locator('.summary-grid a[href="#tour-13"]').click();
+    assert.ok(await page.locator('#tour-13').isVisible());
+    assert.equal(await page.locator('.desk-item:visible').count(),43);
+    await page.locator('#tour-13 [data-done]').uncheck();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tour desk overflow after interaction at '+width);
+    assert.equal(errors.length,0,errors.join('\n'));
+    console.log('PASS '+width+'px: tour comparison, filters, deep link and persistence');
     await context.close();
   }
 }finally{await browser.close();await new Promise(r=>server.close(r));}
