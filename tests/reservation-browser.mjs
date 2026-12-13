@@ -127,7 +127,7 @@ try{
     assert.ok(await page.locator('.desk-item:visible').count()>0);
     assert.equal(await page.locator('.desk-item:visible:not([data-city="バルセロナ"])').count(),0);
     await page.locator('#q').fill('サグラダ');
-    assert.equal(await page.locator('.desk-item:visible').count(),2);
+    assert.equal(await page.locator('.desk-item:visible').count(),3);
     await page.locator('#reset').click();
     await page.locator('[data-filter="サブ"]').click();
     assert.equal(await page.locator('.desk-item:visible').count(),14);
