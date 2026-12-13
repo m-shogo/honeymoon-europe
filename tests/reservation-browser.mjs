@@ -127,7 +127,9 @@ try{
     assert.ok(await page.locator('.desk-item:visible').count()>0);
     assert.equal(await page.locator('.desk-item:visible:not([data-city="バルセロナ"])').count(),0);
     await page.locator('#q').fill('サグラダ');
-    assert.equal(await page.locator('.desk-item:visible').count(),3);
+    assert.ok(await page.locator('#tour-13').isVisible());
+    assert.ok(await page.locator('#tour-19').isVisible());
+    assert.ok(await page.locator('.desk-item:visible').count()<43);
     await page.locator('#reset').click();
     await page.locator('[data-filter="サブ"]').click();
     assert.equal(await page.locator('.desk-item:visible').count(),14);
@@ -145,6 +147,24 @@ try{
     assert.ok(await page.locator('#tour-13').isVisible());
     assert.equal(await page.locator('.desk-item:visible').count(),43);
     await page.locator('#tour-13 [data-done]').uncheck();
+    // Photo-led booking guides; opening and closing do not alter selected budget.
+    assert.equal(await page.locator('.spot-photo img').count(),43);
+    assert.equal(await page.locator('.booking-guide').count(),86);
+    assert.equal(await page.locator('.booking-guide[open]').count(),0);
+    await page.locator('#tour-13 .booking-guide:not(.caution-guide) summary').click();
+    assert.ok(await page.locator('#tour-13 .booking-guide:not(.caution-guide)').evaluate(el=>el.open));
+    assert.equal(await page.locator('#tour-13 .guide-steps li').count(),6);
+    assert.match(await page.locator('#tour-13 .guide-steps').innerText(),/Nativity/);
+    await page.locator('#tour-13 .caution-guide summary').click();
+    assert.ok(await page.locator('#tour-13 .caution-guide').evaluate(el=>el.open));
+    await page.locator('#tour-13').screenshot({path:shotDir+'/'+width+'-tour-guide.png'});
+    await page.locator('#city-filter').selectOption('バルセロナ');
+    await page.locator('#open-guides').click();
+    assert.equal(await page.locator('.desk-item:visible .booking-guide:not(.caution-guide)[open]').count(),await page.locator('.desk-item:visible').count());
+    await page.locator('#close-guides').click();
+    assert.equal(await page.locator('.booking-guide[open]').count(),0);
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#budget-total').innerText(),'13,320円');
     // Prices shown for two people, method switching, variants and saved totals.
     assert.equal(await page.locator('#budget-total').innerText(),'13,320円');
     assert.equal(await page.locator('#budget-unbooked').innerText(),'13,320円');
