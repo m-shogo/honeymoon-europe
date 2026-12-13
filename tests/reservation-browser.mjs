@@ -145,6 +145,35 @@ try{
     assert.ok(await page.locator('#tour-13').isVisible());
     assert.equal(await page.locator('.desk-item:visible').count(),43);
     await page.locator('#tour-13 [data-done]').uncheck();
+    // Prices shown for two people, method switching, variants and saved totals.
+    assert.equal(await page.locator('#budget-total').innerText(),'13,320円');
+    assert.equal(await page.locator('#budget-unbooked').innerText(),'13,320円');
+    await page.locator('#tour-13 [data-pick="h"]').click();
+    assert.equal(await page.locator('#budget-total').innerText(),'30,860円');
+    await page.locator('#tour-13 [data-pick="p"]').click();
+    await page.locator('#tour-13 [data-variant="13-p"]').selectOption('1');
+    assert.equal(await page.locator('#budget-total').innerText(),'9,620円');
+    await page.locator('#tour-2 [data-pick="p"]').click();
+    assert.equal(await page.locator('#budget-total').innerText(),'26,270円');
+    await page.locator('#tour-2 [data-done]').check();
+    assert.equal(await page.locator('#budget-booked').innerText(),'16,650円');
+    await page.locator('#rate').fill('190');
+    assert.equal(await page.locator('#budget-total').innerText(),'26,980円');
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#budget-total').innerText(),'26,980円');
+    assert.equal(await page.locator('#rate').inputValue(),'190');
+    await page.locator('#tour-6 [data-pick="p"]').click();
+    assert.match(await page.locator('#budget-warning').innerText(),/真実の口/);
+    assert.equal(await page.locator('#budget-total').innerText(),'26,980円');
+    await page.locator('#clear-selected').click();
+    assert.equal(await page.locator('#budget-total').innerText(),'17,100円');
+    await page.locator('#rate-reset').click();
+    await page.locator('#budget').scrollIntoViewIfNeeded();
+    await page.screenshot({path:shotDir+'/'+width+'-tour-budget.png'});
+    await page.locator('#tour-2 [data-done]').uncheck();
+    await page.locator('#clear-selected').click();
+    assert.equal(await page.locator('#budget-total').innerText(),'0円');
+
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tour desk overflow after interaction at '+width);
     assert.equal(errors.length,0,errors.join('\n'));
     console.log('PASS '+width+'px: tour comparison, filters, deep link and persistence');
