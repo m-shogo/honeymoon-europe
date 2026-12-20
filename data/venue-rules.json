@@ -169,5 +169,14 @@
     "url": "https://www.comune.venezia.it/it/node/16768",
     "last_checked": "2026-11-13",
     "subject_to_change": true
+  },
+  {
+    "spot_id": "094",
+    "hours": "火〜土 10:00〜18:00（17:30退場案内。イベントで変動）",
+    "closed": "日・月は通常見学なし。イベントによる変更あり",
+    "booking": "個人見学希望。2027-02-06の営業・入場方法・現行料金は未確認。闘牛観戦ではなく旧闘牛場・博物館見学",
+    "url": "https://www.monumentalbarcelona.com/language/es/home/",
+    "last_checked": "2026-12-20",
+    "subject_to_change": true
   }
 ]
