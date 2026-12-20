@@ -39,7 +39,8 @@
     ],
     "desired_spot_ids": [
       "063",
-      "064"
+      "064",
+      "094"
     ],
     "keep_original_47_immutable": true,
     "city_walks_markets_shopping_souvenirs": true,
@@ -58,7 +59,8 @@
       "凱旋門",
       "モン・サン＝ミッシェル",
       "ディズニーランド・パリ",
-      "ゴンドラ"
+      "ゴンドラ",
+      "モヌメンタル闘牛場（旧闘牛場・博物館）"
     ]
   },
   "long_haul_flights": [
